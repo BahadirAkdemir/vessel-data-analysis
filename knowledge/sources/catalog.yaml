@@ -1,0 +1,3270 @@
+# Source catalog: one record per source. Master list for the knowledge base.
+# Schema and field meanings: knowledge/README.md §10.
+#
+# verification.status:
+#   verified                     identifier resolved and title matched (doi.org / arXiv API)
+#   metadata-from-publisher-pdf  no identifier confirmed yet; metadata read from the publisher PDF
+#   unverified                   not yet checked (no DOI, or standards whose version must be confirmed)
+# priority: A / A- / B+ / B, or null = not yet rated (sources taken from a bibliography but not read).
+# assessment fields (direct/ sources only): null = not yet assessed.
+# origin: design-doc = initial design research; bagis-reading-list = BAGİS archive PDFs (read);
+#         bagis-bibliography = BAGİS application literature review (not yet read).
+# Generated 2026-12-01; edit by hand from now on.
+
+sources:
+- id: zaman-2023-waypoints
+  title: Interpolation-Based Inference of Vessel Trajectory Waypoints from Sparse AIS Data in Maritime
+  kind: paper
+  area: imputation
+  relation: direct
+  priority: A-
+  folder: direct/classical-interpolation
+  year: 2023
+  authors:
+  - Zaman, Bakht
+  - Marijan, Dusica
+  - Kholodna, Tetyana
+  venue: Journal of Marine Science and Engineering
+  identifiers:
+    doi: 10.3390/jmse11030615
+  origin:
+  - design-doc
+  summary: Compares linear and spline-like interpolation for sparse AIS waypoint inference, with synthetic missing-message
+    experiments.
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  assessment:
+    uses_future_endpoint: null
+    gap_generation: null
+    split_unit: null
+    geodesic_metric: null
+    physical_constraints: null
+    code_available: null
+    dataset_available: null
+    reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: goh-2026-reconstruction-framework
+  title: Data-driven AIS trajectory reconstruction framework for reliable ship trajectory prediction under sparse
+    and irregular data conditions
+  kind: paper
+  area: imputation
+  relation: direct
+  priority: B+
+  folder: direct/classical-interpolation
+  year: 2026
+  authors:
+  - Goh, Jie-Heng
+  - Teng, Yu
+  - Zhu, Tiantian
+  - Kang, Hooi-Siang
+  - Siow, Chee-Loon
+  - Soares, C. Guedes
+  venue: Ocean Engineering
+  identifiers:
+    doi: 10.1016/j.oceaneng.2026.127152
+  origin:
+  - design-doc
+  summary: Polynomial reconstruction followed by prediction; shows the boundary between reconstruction and downstream
+    prediction.
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  assessment:
+    uses_future_endpoint: null
+    gap_generation: null
+    split_unit: null
+    geodesic_metric: null
+    physical_constraints: null
+    code_available: null
+    dataset_available: null
+    reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: yan-2025-port-routes
+  title: Reconstructing trajectories and extracting shipping routes between ports based on AIS data
+  kind: paper
+  area: imputation
+  relation: direct
+  priority: B+
+  folder: direct/classical-interpolation
+  year: 2025
+  authors:
+  - Yan, Zhaojin
+  - Yang, Guanghao
+  - He, Rong
+  - Shi, Kai
+  - Yang, Hui
+  venue: Applied Ocean Research
+  identifiers:
+    doi: 10.1016/j.apor.2025.104709
+  origin:
+  - design-doc
+  summary: Reconstructs from position and COG at the gap endpoints; compares linear, cubic and B-spline interpolation.
+  license:
+    paper: CC BY-NC 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  assessment:
+    uses_future_endpoint: null
+    gap_generation: null
+    split_unit: null
+    geodesic_metric: null
+    physical_constraints: null
+    code_available: null
+    dataset_available: null
+    reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: hintzen-2010-hermite-trawl
+  title: Improved estimation of trawling tracks using cubic Hermite spline interpolation of position registration
+    data
+  kind: paper
+  area: imputation
+  relation: direct
+  priority: null
+  folder: direct/classical-interpolation
+  year: 2010
+  authors:
+  - Hintzen, Niels T.
+  - Piet, Gerjan J.
+  - Brunel, Thomas
+  venue: Fisheries Research
+  identifiers:
+    doi: 10.1016/j.fishres.2009.09.014
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  assessment:
+    uses_future_endpoint: null
+    gap_generation: null
+    split_unit: null
+    geodesic_metric: null
+    physical_constraints: null
+    code_available: null
+    dataset_available: null
+    reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: galdelli-2025-bf-bilstm
+  title: Data imputation in large and small-scale spatiotemporal time series gaps using BackForward Bi-LSTM
+  kind: paper
+  area: imputation
+  relation: direct
+  priority: null
+  folder: direct/deep-learning
+  year: 2025
+  authors:
+  - Galdelli, Alessandro
+  - Narang, Gagan
+  - Tomassini, Selene
+  - D’Agostino, Lorenzo
+  - Tassetti, Anna Nora
+  - Mancini, Adriano
+  venue: Journal of Big Data
+  identifiers:
+    doi: 10.1186/s40537-025-01163-0
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  assessment:
+    uses_future_endpoint: null
+    gap_generation: null
+    split_unit: null
+    geodesic_metric: null
+    physical_constraints: null
+    code_available: null
+    dataset_available: null
+    reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: li-2020-unet-reconstruction
+  title: AIS-Based Vessel Trajectory Reconstruction with U-Net Convolutional Networks
+  kind: paper
+  area: imputation
+  relation: direct
+  priority: null
+  folder: direct/deep-learning
+  year: 2020
+  authors:
+  - Li, Shichen
+  - Liang, Maohan
+  - Wu, Xinyi
+  - Liu, Zhao
+  - Liu, Ryan Wen
+  venue: 2020 IEEE 5th International Conference on Cloud Computing and Big Data Analytics (ICCCBDA)
+  identifiers:
+    doi: 10.1109/ICCCBDA49378.2020.9095616
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  assessment:
+    uses_future_endpoint: null
+    gap_generation: null
+    split_unit: null
+    geodesic_metric: null
+    physical_constraints: null
+    code_available: null
+    dataset_available: null
+    reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: li-2026-stacking-interpolation
+  title: A stacking-based ensemble learning model for intelligent ship trajectory interpolation
+  kind: paper
+  area: imputation
+  relation: direct
+  priority: null
+  folder: direct/deep-learning
+  year: 2026
+  authors:
+  - Li, Yuejin
+  - Guo, Shaoqing
+  - Chen, Pengfei
+  - Chen, Linying
+  - Mou, Junmin
+  venue: Reliability Engineering & System Safety
+  identifiers:
+    doi: 10.1016/j.ress.2025.111615
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  assessment:
+    uses_future_endpoint: null
+    gap_generation: null
+    split_unit: null
+    geodesic_metric: null
+    physical_constraints: null
+    code_available: null
+    dataset_available: null
+    reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: wang-2025-trajdiff
+  title: 'TrajDiff: A method for vessel trajectory imputation utilizing resampled conditional diffusion models'
+  kind: paper
+  area: imputation
+  relation: direct
+  priority: null
+  folder: direct/deep-learning
+  year: 2025
+  authors:
+  - Wang, Wentao
+  - Xiong, Wei
+  - Chen, Luo
+  - Chen, Hao
+  venue: Results in Engineering
+  identifiers:
+    doi: 10.1016/j.rineng.2025.107279
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  assessment:
+    uses_future_endpoint: null
+    gap_generation: null
+    split_unit: null
+    geodesic_metric: null
+    physical_constraints: null
+    code_available: null
+    dataset_available: null
+    reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: dobrkovic-2018-route-reconstruction
+  title: Maritime pattern extraction and route reconstruction from incomplete AIS data
+  kind: paper
+  area: imputation
+  relation: direct
+  priority: A
+  folder: direct/graph
+  year: 2018
+  authors:
+  - Dobrkovic, Andrej
+  - Iacob, Maria-Eugenia
+  - van Hillegersberg, Jos
+  venue: International Journal of Data Science and Analytics
+  identifiers:
+    doi: 10.1007/s41060-017-0092-8
+  origin:
+  - bagis-reading-list
+  summary: Clusters AIS positions with a genetic algorithm into a directed route graph (with quad-tree preprocessing)
+    that handles routes crossing regions with missing data; validated on Dutch inland waterways.
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from publisher PDF
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  assessment:
+    uses_future_endpoint: null
+    gap_generation: null
+    split_unit: null
+    geodesic_metric: null
+    physical_constraints: null
+    code_available: null
+    dataset_available: null
+    reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched; publisher PDF read (title, authors,
+      venue, licence)
+    checked_on: '2026-12-01'
+- id: magnussen-2023-daistin
+  title: 'DAISTIN: A Data-Driven AIS Trajectory Interpolation Method'
+  kind: paper
+  area: imputation
+  relation: direct
+  priority: A
+  folder: direct/graph
+  year: 2023
+  authors:
+  - Magnussen, Búgvi Benjamin
+  - Bläser, Nikolaj
+  - Lu, Hua
+  venue: Proceedings of the 18th International Symposium on Spatial and Temporal Data
+  identifiers:
+    doi: 10.1145/3609956.3609961
+  origin:
+  - design-doc
+  summary: Builds a graph from historical AIS points and fills the gap in a data-driven way. Foundational for long
+    gaps and route priors.
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  assessment:
+    uses_future_endpoint: null
+    gap_generation: null
+    split_unit: null
+    geodesic_metric: null
+    physical_constraints: null
+    code_available: null
+    dataset_available: null
+    reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: spiliopoulos-2026-habit
+  title: Data-Driven Trajectory Imputation for Vessel Mobility Analysis
+  kind: paper
+  area: imputation
+  relation: direct
+  priority: A
+  folder: direct/graph
+  year: 2026
+  authors:
+  - Spiliopoulos, Giannis
+  - Troupiotis-Kapeliaris, Alexandros
+  - Patroumpas, Kostas
+  - Liapis, Nikolaos
+  - Skoutas, Dimitrios
+  - Zissis, Dimitris
+  - Bikakis, Nikos
+  venue: OpenProceedings.org
+  identifiers:
+    doi: 10.48786/edbt.2026.55
+    arxiv: '2602.11890'
+  origin:
+  - design-doc
+  - bagis-bibliography
+  summary: 'HABIT: aggregate traffic graph over H3 cells plus shortest path; lightweight imputation for large data.'
+  license:
+    paper: null
+    code: GPL-3.0 (per design research; not re-verified)
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: https://github.com/M3-Archimedes/HABIT
+  assessment:
+    uses_future_endpoint: null
+    gap_generation: null
+    split_unit: null
+    geodesic_metric: null
+    physical_constraints: null
+    code_available: true
+    dataset_available: null
+    reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org; arXiv ID resolved via arXiv API; title matched
+    checked_on: '2026-12-01'
+- id: zaou-2026-inport-graph
+  title: Data-Driven Graph-Based Methods for In-Port AIS Vessel Trajectory Reconstruction
+  kind: paper
+  area: imputation
+  relation: direct
+  priority: A
+  folder: direct/graph
+  year: 2026
+  authors:
+  - Zaou, Evangelia
+  - Dimitriou, Neofytos
+  - Arandjelović, Ognjen
+  venue: Algorithms
+  identifiers:
+    doi: 10.3390/a19080692
+  origin:
+  - design-doc
+  summary: Extends DAISTIN to direction-aware graph reconstruction inside ports; treats intervals >3 min as gaps.
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  assessment:
+    uses_future_endpoint: null
+    gap_generation: null
+    split_unit: null
+    geodesic_metric: null
+    physical_constraints: null
+    code_available: null
+    dataset_available: null
+    reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: yu-2025-apf-astar
+  title: A Novel Trajectory Repairing Model Based on the Artificial Potential Field-Enhanced A* Algorithm for Small
+    Coastal Vessels
+  kind: paper
+  area: imputation
+  relation: direct
+  priority: null
+  folder: direct/graph
+  year: 2025
+  authors:
+  - Yu, Chengqiang
+  - Jiang, Zhonglian
+  - Zhang, Xinliang
+  - He, Wei
+  - Zhong, Cheng
+  venue: Journal of Marine Science and Engineering
+  identifiers:
+    doi: 10.3390/jmse13071200
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  assessment:
+    uses_future_endpoint: null
+    gap_generation: null
+    split_unit: null
+    geodesic_metric: null
+    physical_constraints: null
+    code_available: null
+    dataset_available: null
+    reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: liang-2024-aisclean
+  title: 'AISClean: AIS data-driven vessel trajectory reconstruction under uncertain conditions'
+  kind: paper
+  area: imputation
+  relation: direct
+  priority: A
+  folder: direct/historical-route
+  year: 2024
+  authors:
+  - Liang, Maohan
+  - Su, Jianlong
+  - Liu, Ryan Wen
+  - Lam, Jasmine Siu Lee
+  venue: Ocean Engineering
+  identifiers:
+    doi: 10.1016/j.oceaneng.2024.117987
+  origin:
+  - design-doc
+  summary: Noise detection plus long-term missing-segment reconstruction with a Geohash + DTW historical trajectory
+    prior.
+  license:
+    paper: CC BY-NC-ND 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  assessment:
+    uses_future_endpoint: null
+    gap_generation: null
+    split_unit: null
+    geodesic_metric: null
+    physical_constraints: null
+    code_available: null
+    dataset_available: null
+    reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+  notes:
+  - 'Leakage risk: near-identical routes in train and test make history-based results optimistic.'
+- id: tian-2025-imm-smoothing
+  title: Gradient-Descent-Based IMM Smoothing for AIS Trajectory Reconstruction
+  kind: paper
+  area: imputation
+  relation: direct
+  priority: A
+  folder: direct/kalman-state-space
+  year: 2025
+  authors:
+  - Tian, Yongxiao
+  - Liu, Yanghua
+  - Zhang, Xue
+  - Yan, Huaicheng
+  - Liu, Chun
+  venue: IEEE Transactions on Instrumentation and Measurement
+  identifiers:
+    doi: 10.1109/TIM.2025.3617409
+  origin:
+  - design-doc
+  summary: Interacting Multiple Model smoothing with a non-homogeneous Markov chain and adaptive covariance tuning.
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  assessment:
+    uses_future_endpoint: null
+    gap_generation: null
+    split_unit: null
+    geodesic_metric: null
+    physical_constraints: null
+    code_available: null
+    dataset_available: null
+    reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: guo-2021-kinematic
+  title: Improved kinematic interpolation for AIS trajectory reconstruction
+  kind: paper
+  area: imputation
+  relation: direct
+  priority: A
+  folder: direct/kinematic
+  year: 2021
+  authors:
+  - Guo, Shaoqing
+  - Mou, Junmin
+  - Chen, Linying
+  - Chen, Pengfei
+  venue: Ocean Engineering
+  identifiers:
+    doi: 10.1016/j.oceaneng.2021.109256
+  origin:
+  - design-doc
+  - bagis-bibliography
+  summary: Adds velocity and acceleration from forward/backward track points to classical interpolation. A strong,
+    explainable physics-based baseline.
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  assessment:
+    uses_future_endpoint: null
+    gap_generation: null
+    split_unit: null
+    geodesic_metric: null
+    physical_constraints: null
+    code_available: null
+    dataset_available: null
+    reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: choi-2026-baartr
+  title: 'BAARTR: Boundary-Aware Adaptive Regression for Kinematically Consistent Vessel Trajectory Reconstruction
+    from Sparse AIS'
+  kind: paper
+  area: imputation
+  relation: direct
+  priority: null
+  folder: direct/kinematic
+  year: 2026
+  authors:
+  - Choi, Hee-jong
+  - Kim, Joo-sung
+  - Lee, Dae-han
+  venue: Journal of Marine Science and Engineering
+  identifiers:
+    doi: 10.3390/jmse14020116
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  assessment:
+    uses_future_endpoint: null
+    gap_generation: null
+    split_unit: null
+    geodesic_metric: null
+    physical_constraints: null
+    code_available: null
+    dataset_available: null
+    reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: liu-2024-bidirectional-kinematic
+  title: Marine Trajectory Reconstruction Method Based on Navigation State Recognition and Bi-Directional Kinematic
+    Interpolation
+  kind: paper
+  area: imputation
+  relation: direct
+  priority: null
+  folder: direct/kinematic
+  year: 2024
+  authors:
+  - Liu, Yifei
+  - Shi, Zhangsong
+  - Fu, Bing
+  - Xu, Huihui
+  - Wu, Hao
+  venue: Journal of Marine Science and Engineering
+  identifiers:
+    doi: 10.3390/jmse12122164
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  assessment:
+    uses_future_endpoint: null
+    gap_generation: null
+    split_unit: null
+    geodesic_metric: null
+    physical_constraints: null
+    code_available: null
+    dataset_available: null
+    reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: liu-2026-vista
+  title: 'VISTA: Knowledge-Driven Vessel Trajectory Imputation with Repair Provenance'
+  kind: paper
+  area: imputation
+  relation: direct
+  priority: B
+  folder: direct/knowledge-driven
+  year: 2026
+  authors:
+  - Liu, Hengyu
+  - Li, Tianyi
+  - Wang, Haoyu
+  - Torp, Kristian
+  - Zhang, Tiancheng
+  - Li, Yushuai
+  - Jensen, Christian S.
+  venue: arXiv
+  identifiers:
+    arxiv: '2601.06940'
+  origin:
+  - design-doc
+  summary: Knowledge-driven vessel trajectory imputation with a data-derived knowledge graph and queryable repair
+    provenance.
+  license:
+    paper: null
+    code: LICENSE file present; type not verified
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: https://github.com/hyLiu1994/VISTA
+  assessment:
+    uses_future_endpoint: null
+    gap_generation: null
+    split_unit: null
+    geodesic_metric: null
+    physical_constraints: null
+    code_available: true
+    dataset_available: null
+    reproduced: 'no'
+  verification:
+    status: verified
+    method: arXiv ID resolved via arXiv API; title matched
+    checked_on: '2026-12-01'
+  notes:
+  - 'Design research listed the title as ''VISTA: Knowledge-Driven Interpretable Vessel Trajectory Imputation via
+    Large Language Models''; the current arXiv title (v2) differs.'
+- id: wu-2025-trajimpmc
+  title: Effective Ship Trajectory Imputation with Multiple Coastal Cameras
+  kind: paper
+  area: imputation
+  relation: direct
+  priority: A-
+  folder: direct/multimodal
+  year: 2025
+  authors:
+  - Wu, Song
+  - Torp, Kristian
+  - Troupiotis-Kapeliaris, Alexandros
+  - Zissis, Dimitris
+  - Zimányi, Esteban
+  - Sakr, Mahmoud
+  venue: 2025 26th IEEE International Conference on Mobile Data Management (MDM)
+  identifiers:
+    doi: 10.1109/MDM65600.2025.00038
+  origin:
+  - design-doc
+  summary: Fills AIS gaps with coastal-camera estimates, speed constraints and Kalman filters; open experiment package
+    with 1–6 h gap tasks.
+  license:
+    paper: null
+    code: LGPL-2.1 (per design research; not re-verified)
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: https://github.com/songwu0001/TrajImpMC
+  assessment:
+    uses_future_endpoint: null
+    gap_generation: null
+    split_unit: null
+    geodesic_metric: null
+    physical_constraints: null
+    code_available: true
+    dataset_available: null
+    reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: chen-2020-quality-control
+  title: Ship Trajectory Reconstruction from AIS Sensory Data via Data Quality Control and Prediction
+  kind: paper
+  area: imputation
+  relation: direct
+  priority: B
+  folder: direct/unsorted
+  year: 2020
+  authors:
+  - Chen, Xinqiang
+  - Ling, Jun
+  - Yang, Yongsheng
+  - Zheng, Hailin
+  - Xiong, Pengwen
+  - Postolache, Octavian
+  - Xiong, Yong
+  venue: Mathematical Problems in Engineering
+  identifiers:
+    doi: 10.1155/2020/7191296
+  origin:
+  - design-doc
+  summary: Early work combining AIS quality control with prediction/reconstruction. Historical baseline.
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  assessment:
+    uses_future_endpoint: null
+    gap_generation: null
+    split_unit: null
+    geodesic_metric: null
+    physical_constraints: null
+    code_available: null
+    dataset_available: null
+    reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+  notes:
+  - Method family not yet read; folder to be decided.
+- id: iala-g1050
+  title: 'IALA Guideline G1050: Management and monitoring of AIS information'
+  kind: standard
+  area: imputation
+  relation: background
+  priority: null
+  folder: maritime/ais-standard
+  year: null
+  authors:
+  - IALA
+  venue: IALA
+  identifiers: {}
+  origin:
+  - design-doc
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: unverified
+    method: null
+    checked_on: '2026-12-01'
+    notes: 'Standard: confirm version and URL against the issuing body before citing.'
+- id: iala-g1082
+  title: 'IALA Guideline G1082: An overview of AIS'
+  kind: standard
+  area: imputation
+  relation: background
+  priority: null
+  folder: maritime/ais-standard
+  year: null
+  authors:
+  - IALA
+  venue: IALA
+  identifiers: {}
+  origin:
+  - design-doc
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: unverified
+    method: null
+    checked_on: '2026-12-01'
+    notes: 'Standard: confirm version and URL against the issuing body before citing.'
+- id: imo-msc-570-109
+  title: 'Resolution MSC.570(109): Revised performance standards for AIS'
+  kind: standard
+  area: imputation
+  relation: background
+  priority: null
+  folder: maritime/ais-standard
+  year: 2024
+  authors:
+  - IMO
+  venue: International Maritime Organization
+  identifiers: {}
+  origin:
+  - design-doc
+  summary: Adopted 2024-12-06; new thresholds for certain new installations from 2029-01-01.
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: unverified
+    method: null
+    checked_on: '2026-12-01'
+    notes: 'Standard: confirm version and URL against the issuing body before citing.'
+- id: imo-solas-v19
+  title: 'SOLAS Chapter V, Regulation 19: Carriage requirements for shipborne navigational systems and equipment'
+  kind: standard
+  area: imputation
+  relation: background
+  priority: null
+  folder: maritime/ais-standard
+  year: null
+  authors:
+  - IMO
+  venue: International Maritime Organization
+  identifiers: {}
+  origin:
+  - design-doc
+  summary: AIS carriage requirement and broadcast information.
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: unverified
+    method: null
+    checked_on: '2026-12-01'
+    notes: 'Standard: confirm version and URL against the issuing body before citing.'
+- id: itu-r-m1371-6
+  title: 'ITU-R M.1371-6: Technical characteristics for an automatic identification system using time division multiple
+    access in the VHF maritime mobile frequency band'
+  kind: standard
+  area: imputation
+  relation: background
+  priority: null
+  folder: maritime/ais-standard
+  year: 2026
+  authors:
+  - ITU-R
+  venue: International Telecommunication Union
+  identifiers:
+    url: https://www.itu.int/rec/R-REC-M.1371
+  origin:
+  - design-doc
+  summary: 'Canonical AIS semantics: messages, station types, Class A/B operation, reporting schedules. Version
+    02/2026.'
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: unverified
+    method: null
+    checked_on: '2026-12-01'
+    notes: 'Standard: confirm version and URL against the issuing body before citing.'
+- id: karney-2013-geodesics
+  title: Algorithms for geodesics
+  kind: paper
+  area: imputation
+  relation: background
+  priority: null
+  folder: maritime/geodesy
+  year: 2013
+  authors:
+  - Karney, Charles F. F.
+  venue: Journal of Geodesy
+  identifiers:
+    doi: 10.1007/s00190-012-0578-z
+    arxiv_unverified: '1109.4448'
+  origin:
+  - design-doc
+  summary: Robust ellipsoidal direct/inverse geodesics; companion GeographicLib (MIT).
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: cao-2018-brits
+  title: 'BRITS: Bidirectional Recurrent Imputation for Time Series'
+  kind: paper
+  area: imputation
+  relation: neighbor
+  priority: null
+  folder: neighbor/deep-imputation
+  year: 2018
+  authors:
+  - Cao, Wei
+  - Wang, Dong
+  - Li, Jian
+  - Zhou, Hao
+  - Li, Lei
+  - Li, Yitan
+  venue: NeurIPS 2018
+  identifiers:
+    arxiv: '1805.10572'
+  origin:
+  - design-doc
+  summary: Bidirectional recurrent imputation with time-delta inputs; fits the two-sided structure of gap filling.
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: arXiv ID resolved via arXiv API; title matched
+    checked_on: '2026-12-01'
+- id: tashiro-2021-csdi
+  title: 'CSDI: Conditional Score-based Diffusion Models for Probabilistic Time Series Imputation'
+  kind: paper
+  area: imputation
+  relation: neighbor
+  priority: null
+  folder: neighbor/diffusion
+  year: 2021
+  authors:
+  - Tashiro, Yusuke
+  - Song, Jiaming
+  - Song, Yang
+  - Ermon, Stefano
+  venue: NeurIPS 2021
+  identifiers:
+    arxiv: '2107.03502'
+  origin:
+  - design-doc
+  summary: Score-based diffusion conditioned on observed values for probabilistic time-series imputation. Not AIS-specific.
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: arXiv ID resolved via arXiv API; title matched
+    checked_on: '2026-12-01'
+- id: rasmussen-2006-gpml
+  title: Gaussian Processes for Machine Learning
+  kind: book
+  area: imputation
+  relation: neighbor
+  priority: null
+  folder: neighbor/gaussian-process
+  year: 2006
+  authors:
+  - Rasmussen, Carl E.
+  - Williams, Christopher K. I.
+  venue: MIT Press
+  identifiers:
+    isbn: 978-0-262-18253-9
+    url: http://gaussianprocess.org/gpml/
+  origin:
+  - design-doc
+  summary: Irregular observations, uncertainty-aware interpolation, kernels, derivative observations.
+  license:
+    paper: Copyright MIT Press; free to read online, not redistributable
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: unverified
+    method: null
+    checked_on: '2026-12-01'
+- id: rong-2019-gp-uncertainty
+  title: Ship trajectory uncertainty prediction based on a Gaussian Process model
+  kind: paper
+  area: imputation
+  relation: neighbor
+  priority: null
+  folder: neighbor/gaussian-process
+  year: 2019
+  authors:
+  - Rong, H.
+  - Teixeira, A.P.
+  - Guedes Soares, C.
+  venue: Ocean Engineering
+  identifiers:
+    doi: 10.1016/j.oceaneng.2019.04.024
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+  notes:
+  - Trajectory *prediction* with uncertainty (forecasting, not imputation).
+- id: rubanova-2019-latent-ode
+  title: Latent ODEs for Irregularly-Sampled Time Series
+  kind: paper
+  area: imputation
+  relation: neighbor
+  priority: null
+  folder: neighbor/irregular-time-series
+  year: 2019
+  authors:
+  - Rubanova, Yulia
+  - Chen, Ricky T. Q.
+  - Duvenaud, David
+  venue: NeurIPS 2019
+  identifiers:
+    arxiv: '1907.03907'
+  origin:
+  - design-doc
+  summary: Continuous-time hidden dynamics for arbitrary observation gaps; can also model observation times.
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: arXiv ID resolved via arXiv API; title matched
+    checked_on: '2026-12-01'
+- id: little-2019-missing-data
+  title: Statistical Analysis with Missing Data, Third Edition
+  kind: book
+  area: imputation
+  relation: neighbor
+  priority: null
+  folder: neighbor/missing-data
+  year: 2019
+  authors:
+  - Little, Roderick
+  - Rubin, Donald
+  venue: Wiley Series in Probability and Statistics
+  identifiers:
+    doi: 10.1002/9781119482260
+  origin:
+  - design-doc
+  summary: MCAR/MAR/MNAR, likelihood, multiple imputation; theory for benchmark mask generation.
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+    notes: Automatic title match below threshold because of formatting (edition / underscore); checked by hand.
+- id: alahi-2016-social-lstm
+  title: 'Social LSTM: Human Trajectory Prediction in Crowded Spaces'
+  kind: paper
+  area: imputation
+  relation: neighbor
+  priority: null
+  folder: neighbor/spatial-trajectories
+  year: 2016
+  authors:
+  - Alahi, Alexandre
+  - Goel, Kratarth
+  - Ramanathan, Vignesh
+  - Robicquet, Alexandre
+  - Fei-Fei, Li
+  - Savarese, Silvio
+  venue: 2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+  identifiers:
+    doi: 10.1109/CVPR.2016.110
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+  notes:
+  - Human trajectory forecasting; forecasting, not imputation.
+- id: brodsky-2018-h3
+  title: 'H3: Uber''s hexagonal hierarchical spatial index'
+  kind: web
+  area: imputation
+  relation: background
+  priority: null
+  folder: neighbor/spatial-trajectories
+  year: 2018
+  authors:
+  - Brodsky, I.
+  venue: Uber Blog
+  identifiers:
+    url: https://www.uber.com/blog/h3/
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: unverified
+    method: null
+    checked_on: '2026-12-01'
+- id: zaman-2024-korean-prediction
+  title: 'Deep learning innovations in South Korean maritime navigation: Enhancing vessel trajectories prediction
+    with AIS data'
+  kind: paper
+  area: imputation
+  relation: neighbor
+  priority: null
+  folder: neighbor/spatial-trajectories
+  year: 2024
+  authors:
+  - Zaman, Umar
+  - Khan, Junaid
+  - Lee, Eunkyu
+  - Balobaid, Awatef Salim
+  - Aburasain, R. Y.
+  - Kim, Kyungsup
+  editors:
+  - Chaudhary, Sushank
+  venue: PLOS ONE
+  identifiers:
+    doi: 10.1371/journal.pone.0310385
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+  notes:
+  - Vessel trajectory prediction (forecasting, not imputation).
+- id: zheng-2011-spatial-trajectories
+  title: Computing with Spatial Trajectories
+  kind: book
+  area: imputation
+  relation: neighbor
+  priority: null
+  folder: neighbor/spatial-trajectories
+  year: 2011
+  authors: null
+  editors:
+  - Zheng, Yu
+  - Zhou, Xiaofang
+  venue: Springer New York
+  identifiers:
+    doi: 10.1007/978-1-4614-1629-6
+    isbn: 978-1-4614-1628-9
+  origin:
+  - design-doc
+  summary: Trajectory preprocessing, uncertainty, indexing, pattern mining.
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: durbin-2012-state-space
+  title: Time Series Analysis by State Space Methods
+  kind: book
+  area: imputation
+  relation: neighbor
+  priority: null
+  folder: neighbor/state-space
+  year: 2012
+  authors:
+  - Durbin, James
+  - Koopman, Siem Jan
+  venue: Oxford University Press
+  identifiers:
+    doi: 10.1093/acprof:oso/9780199641178.001.0001
+    isbn: 978-0-19-964117-8
+  origin:
+  - design-doc
+  summary: Kalman filtering/smoothing, state-space likelihood, nonlinear models, particle filtering.
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: hu-2025-gaf-prototype
+  title: Fishing vessel behavior pattern recognition using AIS sub-trajectory prototype learning based on Gramian
+    Angular Field
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: B
+  folder: fisheries/activity-detection
+  year: 2026
+  authors:
+  - Hu, Songtao
+  - Chen, Guanyu
+  - Zhou, Rui
+  - Qin, Xinghan
+  - Wang, Xiaokang
+  venue: Complex & Intelligent Systems
+  identifiers:
+    doi: 10.1007/s40747-025-02187-y
+  origin:
+  - bagis-reading-list
+  summary: Prototype learning (deep subspace clustering) over AIS sub-trajectories encoded with Gramian Angular
+    Fields; recognises stopping, loitering, fishing and sailing; hierarchical transformer forecasts 10 and 60 min
+    ahead.
+  license:
+    paper: CC BY-NC-ND 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from publisher PDF
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched; publisher PDF read (title, authors,
+      venue, licence)
+    checked_on: '2026-12-01'
+- id: desouza-2016-fishing-patterns
+  title: Improving Fishing Pattern Detection from Satellite AIS Using Data Mining and Machine Learning
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: null
+  folder: fisheries/activity-detection
+  year: 2016
+  authors:
+  - de Souza, Erico N.
+  - Boerder, Kristina
+  - Matwin, Stan
+  - Worm, Boris
+  editors:
+  - Tsikliras, Athanassios C.
+  venue: PLOS ONE
+  identifiers:
+    doi: 10.1371/journal.pone.0158248
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: ferreira-2022-semi-supervised
+  title: A Semi-Supervised Methodology for Fishing Activity Detection Using the Geometry behind the Trajectory of
+    Multiple Vessels
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: null
+  folder: fisheries/activity-detection
+  year: 2022
+  authors:
+  - Ferreira, Martha Dais
+  - Spadon, Gabriel
+  - Soares, Amilcar
+  - Matwin, Stan
+  venue: Sensors
+  identifiers:
+    doi: 10.3390/s22166063
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: han-2025-activity-framework
+  title: A comprehensive framework incorporating deep learning for analyzing fishing vessel activity using automatic
+    identification system data
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: null
+  folder: fisheries/activity-detection
+  year: 2025
+  authors:
+  - Han, Fangcheng
+  - Liu, Yang
+  - Tian, Hao
+  - Li, Jianchao
+  - Tian, Yongjun
+  editors:
+  - Salman, Ahmad
+  venue: ICES Journal of Marine Science
+  identifiers:
+    doi: 10.1093/icesjms/fsae166
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+  notes:
+  - Fishing-effort aggregation by summing time between fishing-state transitions.
+- id: jiang-2026-vms-behaviour
+  title: A novel method for pattern recognition of fishing vessel behavior using VMS data
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: null
+  folder: fisheries/activity-detection
+  year: 2026
+  authors:
+  - Jiang, Dapeng
+  - Shi, Guoyou
+  - Ma, Lin
+  - Li, Weifeng
+  - Wang, Qingwu
+  - Zhu, Guibing
+  - Wang, Xinjian
+  venue: Ocean Engineering
+  identifiers:
+    doi: 10.1016/j.oceaneng.2025.123390
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: kroodsma-2018-global-footprint
+  title: Tracking the global footprint of fisheries
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: null
+  folder: fisheries/activity-detection
+  year: 2018
+  authors:
+  - Kroodsma, David A.
+  - Mayorga, Juan
+  - Hochberg, Timothy
+  - Miller, Nathan A.
+  - Boerder, Kristina
+  - Ferretti, Francesco
+  - Wilson, Alex
+  - Bergman, Bjorn
+  - White, Timothy D.
+  - Block, Barbara A.
+  - Woods, Paul
+  - Sullivan, Brian
+  - Costello, Christopher
+  - Worm, Boris
+  venue: Science
+  identifiers:
+    doi: 10.1126/science.aao5646
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: wang-2025-behaviour-limited-ais
+  title: A behavior recognition model for fishing vessels using limited AIS trajectory dataset
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: null
+  folder: fisheries/activity-detection
+  year: 2025
+  authors:
+  - Wang, Tianzhi
+  - Lyu, Feng
+  - Chen, Chao
+  - Jing, Qiang
+  - Han, Lei
+  venue: Intelligent Marine Technology and Systems
+  identifiers:
+    doi: 10.1007/s44295-025-00087-y
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: wu-2022-semantic-segmentation
+  title: Semantic Segmentation of AIS Trajectories for Detecting Complete Fishing Activities
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: null
+  folder: fisheries/activity-detection
+  year: 2022
+  authors:
+  - Wu, Song
+  - Zimanyi, Esteban
+  - Sakr, Mahmoud
+  - Torp, Kristian
+  venue: 2022 23rd IEEE International Conference on Mobile Data Management (MDM)
+  identifiers:
+    doi: 10.1109/MDM55031.2022.00092
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: rodriguez-2024-suspicious-anomalies
+  title: Identification of suspicious behavior through anomalies in the tracking data of fishing vessels
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: A
+  folder: fisheries/anomaly-violation
+  year: 2024
+  authors:
+  - Rodríguez, Jorge P.
+  - Irigoien, Xabier
+  - Duarte, Carlos M.
+  - Eguíluz, Víctor M.
+  venue: EPJ Data Science
+  identifiers:
+    doi: 10.1140/epjds/s13688-024-00459-0
+  origin:
+  - bagis-reading-list
+  summary: 'Anomalies in fishing-vessel AIS: silent anomalies (no data >24 h) occur mostly near land (87.1% within
+    100 km of the coast), suggesting silence as a proxy for illegal activity.'
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from publisher PDF
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched; publisher PDF read (title, authors,
+      venue, licence)
+    checked_on: '2026-12-01'
+- id: julian-2026-claisa
+  title: Anomaly detection for evolving maritime trajectories with continual learning
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: B
+  folder: fisheries/anomaly-violation
+  year: 2026
+  authors:
+  - Julian, Jack
+  - Koh, Yun Sing
+  - Bifet, Albert
+  venue: Data Mining and Knowledge Discovery
+  identifiers:
+    doi: 10.1007/s10618-026-01221-y
+  origin:
+  - bagis-reading-list
+  summary: 'CLAISA: adapter-based continual learning for anomaly detection on evolving maritime trajectories; up
+    to 32% lower error on synthetic datasets.'
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from publisher PDF
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched; publisher PDF read (title, authors,
+      venue, licence)
+    checked_on: '2026-12-01'
+- id: brown-2024-iuu-ml
+  title: Detecting Illegal, Unreported, and Unregulated Fishing through AIS Data and Machine Learning Approaches
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: null
+  folder: fisheries/anomaly-violation
+  year: 2024
+  authors:
+  - Brown, Samuel
+  - Katz, Danielle
+  - Korotovskikh, Dana
+  - Kullman, Stephen
+  venue: 2024 Systems and Information Engineering Design Symposium (SIEDS)
+  identifiers:
+    doi: 10.1109/SIEDS61124.2024.10534704
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: cope-2022-coastal-radar
+  title: Coastal radar as a tool for continuous and fine-scale monitoring of vessel activities of interest in the
+    vicinity of marine protected areas
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: null
+  folder: fisheries/anomaly-violation
+  year: 2022
+  authors:
+  - Cope, Samantha
+  - Tougher, Brendan
+  - Morten, Jessica
+  - Pukini, Cory
+  - Zetterlind, Virgil
+  editors:
+  - Paiva, Vitor Hugo Rodrigues
+  venue: PLOS ONE
+  identifiers:
+    doi: 10.1371/journal.pone.0269490
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: cope-2023-multisensor
+  title: 'Building a Practical Multi-Sensor Platform for Monitoring Vessel Activity near Marine Protected Areas:
+    Case Studies from Urban and Remote Locations'
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: null
+  folder: fisheries/anomaly-violation
+  year: 2023
+  authors:
+  - Cope, Samantha
+  - Tougher, Brendan
+  - Zetterlind, Virgil
+  - Gilfillan, Lisa
+  - Aldana, Andres
+  venue: Remote Sensing
+  identifiers:
+    doi: 10.3390/rs15133216
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: firmansyah-2025-two-stage-anomaly
+  title: 'Two-Stage Maritime Anomaly Detection: Unsupervised Outlier Filtering and Optimized Bidirectional LSTM
+    on Southeast Asian AIS Data'
+  kind: paper
+  area: fisheries
+  relation: neighbor
+  priority: null
+  folder: fisheries/anomaly-violation
+  year: 2025
+  authors:
+  - Afaf Firmansyah, Daffa
+  - Astuti, Erna Zuni
+  venue: Journal of Applied Informatics and Computing
+  identifiers:
+    doi: 10.30871/jaic.v9i6.11545
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY-SA 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: liang-2024-unsupervised-anomaly
+  title: Unsupervised maritime anomaly detection for intelligent situational awareness using AIS data
+  kind: paper
+  area: fisheries
+  relation: neighbor
+  priority: null
+  folder: fisheries/anomaly-violation
+  year: 2024
+  authors:
+  - Liang, Maohan
+  - Weng, Lingxuan
+  - Gao, Ruobin
+  - Li, Yan
+  - Du, Liang
+  venue: Knowledge-Based Systems
+  identifiers:
+    doi: 10.1016/j.knosys.2023.111313
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: lv-2025-anomalous-identities
+  title: An unsupervised deep learning approach for detecting anomalous identities of ships
+  kind: paper
+  area: fisheries
+  relation: neighbor
+  priority: null
+  folder: fisheries/anomaly-violation
+  year: 2025
+  authors:
+  - Lv, Xiangdong
+  - Shu, Nina
+  - Jiang, Ruhao
+  - Chang, Chao
+  - Wu, Tao
+  venue: Ocean Engineering
+  identifiers:
+    doi: 10.1016/j.oceaneng.2025.122144
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: rakesh-2026-illegal-fishing
+  title: Illegal Fishing Detection Based on the Anomalous AIS Signals Using Deep Learning
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: null
+  folder: fisheries/anomaly-violation
+  year: 2026
+  authors:
+  - Rakesh, T.
+  - Prasath, S. Krishna
+  - Illakiyavarshini, C.
+  venue: Advances in Intelligent Systems Research
+  identifiers:
+    doi: 10.2991/978-94-6239-616-6_89
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY-NC 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: coro-2023-hidden-hotspots
+  title: Estimating hidden fishing activity hotspots from vessel transmitted data
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: A
+  folder: fisheries/effort-catch
+  year: 2023
+  authors:
+  - Coro, Gianpaolo
+  - Sana, Lorenzo
+  - Ferrà, Carmen
+  - Bove, Pasquale
+  - Scarcella, Giuseppe
+  venue: Frontiers in Sustainable Food Systems
+  identifiers:
+    doi: 10.3389/fsufs.2023.1152226
+  origin:
+  - bagis-reading-list
+  summary: AIS/VMS big-data workflow that estimates potential unreported fishing-activity hotspots hidden in transmission
+    gaps (coverage limits, saturated bands, weather, voluntary switch-offs).
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from publisher PDF
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched; publisher PDF read (title, authors,
+      venue, licence)
+    checked_on: '2026-12-01'
+  notes:
+  - Also relevant to fisheries/going-dark.
+- id: agmata-2025-catch
+  title: 'Convolutional-LSTM approach for temporal catch hotspots (CATCH): an AI-driven model for spatiotemporal
+    forecasting of fisheries catch probability densities'
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: null
+  folder: fisheries/effort-catch
+  year: 2025
+  authors:
+  - Agmata, Altair
+  - Guðmundsson, Svanur
+  venue: Biology Methods and Protocols
+  identifiers:
+    doi: 10.1093/biomethods/bpaf045
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: drew-2024-fishing-tows
+  title: Spatial analysis of fishing tows with Automatic Identification System (AIS) data to inform offshore wind
+    layouts
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: null
+  folder: fisheries/effort-catch
+  year: 2024
+  authors:
+  - Drew, Stephen
+  - Wolterding, Martin
+  - Rawson, Andrew
+  - Drew, Jason
+  venue: Marine and Coastal Fisheries
+  identifiers:
+    doi: 10.1002/mcf2.10279
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: falco-2023-eu-vessel-density
+  title: 'EU vessel density map: detailed method.'
+  kind: report
+  area: fisheries
+  relation: background
+  priority: null
+  folder: fisheries/effort-catch
+  year: 2023
+  authors:
+  - European Commission. Directorate General for Maritime Affairs and Fisheries.
+  venue: Publications Office
+  identifiers:
+    doi: 10.2771/518143
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: gerritsen-2011-vms-logbooks
+  title: Integrating vessel monitoring systems (VMS) data with daily catch data from logbooks to explore the spatial
+    distribution of catch and effort at high resolution
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: null
+  folder: fisheries/effort-catch
+  year: 2011
+  authors:
+  - Gerritsen, Hans
+  - Lordan, Colm
+  venue: ICES Journal of Marine Science
+  identifiers:
+    doi: 10.1093/icesjms/fsq137
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: hoyle-2024-cpue
+  title: 'Catch per unit effort modelling for stock assessment: A summary of good practices'
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: null
+  folder: fisheries/effort-catch
+  year: 2024
+  authors:
+  - Hoyle, Simon D.
+  - Campbell, Robert A.
+  - Ducharme-Barth, Nicholas D.
+  - Grüss, Arnaud
+  - Moore, Bradley R.
+  - Thorson, James T.
+  - Tremblay-Boyer, Laura
+  - Winker, Henning
+  - Zhou, Shijie
+  - Maunder, Mark N.
+  venue: Fisheries Research
+  identifiers:
+    doi: 10.1016/j.fishres.2023.106860
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: jalali-2015-hotspot
+  title: 'Exploring Spatiotemporal Trends in Commercial Fishing Effort of an Abalone Fishing Zone: A GIS-Based Hotspot
+    Model'
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: null
+  folder: fisheries/effort-catch
+  year: 2015
+  authors:
+  - Jalali, M. Ali
+  - Ierodiaconou, Daniel
+  - Gorfine, Harry
+  - Monk, Jacquomo
+  - Rattray, Alex
+  editors:
+  - Ruttenberg, Benjamin
+  venue: PLOS ONE
+  identifiers:
+    doi: 10.1371/journal.pone.0122995
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: song-2025-purse-seine-allocation
+  title: AIS-based spatiotemporal allocation of catch and fishing effort for purse seine fisheries
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: null
+  folder: fisheries/effort-catch
+  year: 2025
+  authors:
+  - Song, E.-A.
+  - Owiredu, S. A.
+  - Kim, K.-I.
+  venue: Fishes 10(10)
+  identifiers: {}
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: unverified
+    method: null
+    checked_on: '2026-12-01'
+- id: takasan-2025-fishing-ground
+  title: Improving fishing ground estimation with weak supervision and meta-learning
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: null
+  folder: fisheries/effort-catch
+  year: 2025
+  authors:
+  - Takasan, Kazuki
+  - Iiyama, Masaaki
+  editors:
+  - Chu, Lei
+  venue: PLOS ONE
+  identifiers:
+    doi: 10.1371/journal.pone.0321116
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: yang-2025-lightgbm-tuna
+  title: A Comparative Machine Learning Study Identifies Light Gradient Boosting Machine (LightGBM) as the Optimal
+    Model for Unveiling the Environmental Drivers of Yellowfin Tuna (Thunnus albacares) Distribution Using SHapley
+    Additive exPlanations (SHAP) Analysis
+  kind: paper
+  area: fisheries
+  relation: neighbor
+  priority: null
+  folder: fisheries/effort-catch
+  year: 2025
+  authors:
+  - Yang, Ling
+  - Zhou, Weifeng
+  - Zhang, Cong
+  - Tang, Fenghua
+  venue: Biology
+  identifiers:
+    doi: 10.3390/biology14111567
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: shahir-2025-gist
+  title: 'GIST: Gear Type Identification by Spatiotemporal Trajectory Transformation for Monitoring Fisheries'
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: A
+  folder: fisheries/gear-classification
+  year: 2025
+  authors:
+  - Shahir, Amir Yaghoubi
+  - Charalampous, Tilemachos
+  - Keramati, Mahsa
+  - Movafagh, Fatemeh
+  - Glässer, Uwe
+  - Wehn, Hans
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence
+  identifiers:
+    doi: 10.1609/aaai.v39i27.35056
+  origin:
+  - bagis-reading-list
+  summary: Gear-type identification by transforming spatiotemporal trajectories into image-like representations
+    for a CNN.
+  license:
+    paper: All rights reserved (AAAI copyright)
+    code: null
+    data: null
+  license_verified:
+    paper: from publisher PDF
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched; publisher PDF read (title, authors,
+      venue, licence)
+    checked_on: '2026-12-01'
+  notes:
+  - DOI found by Crossref title search and resolved on 2026-12-01 (an earlier guessed DOI pointed to a different
+    paper).
+- id: rodriguez-albala-2024-gear
+  title: Spatio-temporal trajectory data modeling for fishing gear classification
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: B
+  folder: fisheries/gear-classification
+  year: 2024
+  authors:
+  - Rodriguez-Albala, Juan Manuel
+  - Peña, Alejandro
+  - Melzi, Pietro
+  - Morales, Aythami
+  - Tolosana, Ruben
+  - Fierrez, Julian
+  - Vera-Rodriguez, Ruben
+  - Ortega-Garcia, Javier
+  venue: Pattern Analysis and Applications
+  identifiers:
+    doi: 10.1007/s10044-024-01263-2
+  origin:
+  - bagis-reading-list
+  summary: New database of trajectories spanning 7 gears; local and global features borrowed from online signature
+    verification; up to 90% accuracy, 99% for bottom trawl vs rest; ablation on data availability and sampling period.
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from publisher PDF
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched; publisher PDF read (title, authors,
+      venue, licence)
+    checked_on: '2026-12-01'
+- id: cheng-2025-vessel-classification
+  title: Attention-enhanced and integrated deep learning approach for fishing vessel classification based on multiple
+    features
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: null
+  folder: fisheries/gear-classification
+  year: 2025
+  authors:
+  - Cheng, Xin
+  - Wang, Jintao
+  - Chen, Xinjun
+  - Zhang, Fan
+  venue: Scientific Reports
+  identifiers:
+    doi: 10.1038/s41598-025-88158-2
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY-NC-ND 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: jiang-2025-operation-type
+  title: Fishing operation type recognition based on multi-branch convolutional neural network using trajectory
+    data
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: null
+  folder: fisheries/gear-classification
+  year: 2025
+  authors:
+  - Jiang, Bohui
+  - Zhou, Weifeng
+  venue: PeerJ Computer Science
+  identifiers:
+    doi: 10.7717/peerj-cs.3020
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: kim-2020-cnn-gear
+  title: Convolutional Neural Network-Based Gear Type Identification from Automatic Identification System Trajectory
+    Data
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: null
+  folder: fisheries/gear-classification
+  year: 2020
+  authors:
+  - Kim, Kwang-il
+  - Lee, Keon Myung
+  venue: Applied Sciences
+  identifiers:
+    doi: 10.3390/app10114010
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: welch-2022-unseen-fishing
+  title: Hot spots of unseen fishing vessels
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: A
+  folder: fisheries/going-dark
+  year: 2022
+  authors:
+  - Welch, Heather
+  - Clavelle, Tyler
+  - White, Timothy D.
+  - Cimino, Megan A.
+  - Van Osdel, Jennifer
+  - Hochberg, Timothy
+  - Kroodsma, David
+  - Hazen, Elliott L.
+  venue: Science Advances
+  identifiers:
+    doi: 10.1126/sciadv.abq2109
+  origin:
+  - bagis-reading-list
+  summary: 'Global dataset of AIS disabling in commercial fisheries: disabling obscures up to 6% (>4.9 M hours)
+    of vessel activity. Hot spots near the EEZs of Argentina and West African nations and in the NW Pacific, near
+    transshipment hot spots and contested EEZ boundaries.'
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from publisher PDF
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched; publisher PDF read (title, authors,
+      venue, licence)
+    checked_on: '2026-12-01'
+  notes:
+  - Gaps are gated by modelled satellite reception quality.
+- id: yildiz-2025-black-sea-ais-gaps
+  title: Environmental and behavioral drivers of Automatic Identification System gaps of Turkish trawlers in the
+    Black Sea
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: A
+  folder: fisheries/going-dark
+  year: 2025
+  authors:
+  - Yildiz, Taner
+  - Cömert, Nurdan
+  - Ferrà, Carmen
+  - Şaşmaz, Uygar
+  - Galdelli, Alessandro
+  - Tassetti, Anna Nora
+  venue: Frontiers in Marine Science
+  identifiers:
+    doi: 10.3389/fmars.2025.1647930
+  origin:
+  - bagis-reading-list
+  summary: 'Drivers of AIS gaps of Turkish bottom and pelagic trawlers in the Black Sea, modelled with XGBoost.
+    Bottom-trawl gaps cluster near the northern entrance of the Istanbul Strait; pelagic-trawl gaps spread along
+    the coast (Zonguldak, Samsun). Key predictors: chlorophyll, SST, depth, distance to shore/port.'
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from publisher PDF
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched; publisher PDF read (title, authors,
+      venue, licence)
+    checked_on: '2026-12-01'
+  notes:
+  - Türkiye context (Black Sea trawlers).
+- id: bunwaree-2023-going-dark-law
+  title: The illegality of fishing vessels 'going dark' and methods of deterrence
+  kind: paper
+  area: fisheries
+  relation: background
+  priority: B
+  folder: fisheries/going-dark
+  year: 2023
+  authors:
+  - Bunwaree, Priyal
+  venue: International and Comparative Law Quarterly
+  identifiers:
+    doi: 10.1017/S0020589322000525
+  origin:
+  - bagis-reading-list
+  summary: 'Legal analysis of fishing vessels switching off AIS (Western Indian Ocean): enforcement is poor, sanctions
+    are not deterrent, insurers enable the practice through weak due diligence.'
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from publisher PDF
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched; publisher PDF read (title, authors,
+      venue, licence)
+    checked_on: '2026-12-01'
+- id: welch-2024-unseen-overlap
+  title: Unseen overlap between fishing vessels and top predators in the northeast Pacific
+  kind: paper
+  area: fisheries
+  relation: direct
+  priority: B
+  folder: fisheries/going-dark
+  year: 2024
+  authors:
+  - Welch, Heather
+  - Clavelle, Tyler
+  - White, Timothy D.
+  - Cimino, Megan A.
+  - Kroodsma, David
+  - Hazen, Elliott L.
+  venue: Science Advances
+  identifiers:
+    doi: 10.1126/sciadv.adl5528
+  origin:
+  - bagis-reading-list
+  summary: 'AIS gaps hide up to 24% of the overlap between fishing vessels and 14 top predators in the NE Pacific
+    (up to 36% for some species): gaps bias fishing-pressure estimates.'
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from publisher PDF
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched; publisher PDF read (title, authors,
+      venue, licence)
+    checked_on: '2026-12-01'
+- id: ashrafi-2025-interpretable-fisheries
+  title: Interpretable AI for Fisheries Data
+  kind: paper
+  area: fisheries
+  relation: neighbor
+  priority: null
+  folder: neighbor/mlops-xai
+  year: 2025
+  authors:
+  - Ashrafi, Aida
+  - Enberg, Katja
+  - Tessem, Bjørnar
+  venue: Norsk IKT-konferanse for forskning og utdanning
+  identifiers:
+    doi: 10.5324/ycd5sj22
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: chen-2016-xgboost
+  title: XGBoost
+  kind: paper
+  area: general
+  relation: background
+  priority: null
+  folder: neighbor/general-ml
+  year: 2016
+  authors:
+  - Chen, Tianqi
+  - Guestrin, Carlos
+  venue: Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining
+  identifiers:
+    doi: 10.1145/2939672.2939785
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: ke-2017-lightgbm
+  title: 'LightGBM: A highly efficient gradient boosting decision tree'
+  kind: paper
+  area: general
+  relation: background
+  priority: null
+  folder: neighbor/general-ml
+  year: 2017
+  authors:
+  - Ke, G.
+  - Meng, Q.
+  - Finley, T.
+  - Wang, T.
+  - Chen, W.
+  - Ma, W.
+  - Ye, Q.
+  - Liu, T.-Y.
+  venue: Advances in Neural Information Processing Systems 30
+  identifiers: {}
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: unverified
+    method: null
+    checked_on: '2026-12-01'
+- id: lim-2021-tft
+  title: Temporal Fusion Transformers for interpretable multi-horizon time series forecasting
+  kind: paper
+  area: general
+  relation: background
+  priority: null
+  folder: neighbor/general-ml
+  year: 2021
+  authors:
+  - Lim, Bryan
+  - Arık, Sercan Ö.
+  - Loeff, Nicolas
+  - Pfister, Tomas
+  venue: International Journal of Forecasting
+  identifiers:
+    doi: 10.1016/j.ijforecast.2021.03.012
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: liu-2008-isolation-forest
+  title: Isolation Forest
+  kind: paper
+  area: general
+  relation: background
+  priority: null
+  folder: neighbor/general-ml
+  year: 2008
+  authors:
+  - Liu, Fei Tony
+  - Ting, Kai Ming
+  - Zhou, Zhi-Hua
+  venue: 2008 Eighth IEEE International Conference on Data Mining
+  identifiers:
+    doi: 10.1109/ICDM.2008.17
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: lopezpaz-2017-c2st
+  title: Revisiting classifier two-sample tests
+  kind: paper
+  area: general
+  relation: background
+  priority: null
+  folder: neighbor/general-ml
+  year: 2017
+  authors:
+  - Lopez-Paz, D.
+  - Oquab, M.
+  venue: ICLR 2017 (OpenReview)
+  identifiers: {}
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: unverified
+    method: null
+    checked_on: '2026-12-01'
+- id: bifet-2007-adwin
+  title: Learning from Time-Changing Data with Adaptive Windowing
+  kind: paper
+  area: general
+  relation: background
+  priority: null
+  folder: neighbor/mlops-xai
+  year: 2007
+  authors:
+  - Bifet, Albert
+  - Gavaldà, Ricard
+  venue: Proceedings of the 2007 SIAM International Conference on Data Mining
+  identifiers:
+    doi: 10.1137/1.9781611972771.42
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: dosreis-2016-ks-drift
+  title: Fast Unsupervised Online Drift Detection Using Incremental Kolmogorov-Smirnov Test
+  kind: paper
+  area: general
+  relation: background
+  priority: null
+  folder: neighbor/mlops-xai
+  year: 2016
+  authors:
+  - dos Reis, Denis Moreira
+  - Flach, Peter
+  - Matwin, Stan
+  - Batista, Gustavo
+  venue: Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining
+  identifiers:
+    doi: 10.1145/2939672.2939836
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: iriarte-2026-attribution-drift
+  title: Drift detection on feature attributions for monitoring visual reinforcement learning models in maritime
+    port surveillance
+  kind: paper
+  area: general
+  relation: background
+  priority: null
+  folder: neighbor/mlops-xai
+  year: 2026
+  authors:
+  - Iriarte, Francisco Javier
+  - Azoubel, Beatrice
+  - Carrizo-Pérez, Adrián
+  - Chica Linares, Andrés
+  - Unzueta, Luis
+  - Arganda-Carreras, Ignacio
+  venue: Open Research Europe
+  identifiers:
+    doi: 10.12688/openreseurope.22116.1
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: CC BY 4.0
+    code: null
+    data: null
+  license_verified:
+    paper: from Crossref licence metadata
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: true
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: verified
+    method: DOI resolved via doi.org (Crossref/DataCite CSL-JSON); title matched
+    checked_on: '2026-12-01'
+- id: lundberg-2017-shap
+  title: A unified approach to interpreting model predictions
+  kind: paper
+  area: general
+  relation: background
+  priority: null
+  folder: neighbor/mlops-xai
+  year: 2017
+  authors:
+  - Lundberg, S. M.
+  - Lee, S.-I.
+  venue: NeurIPS 30
+  identifiers: {}
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: unverified
+    method: null
+    checked_on: '2026-12-01'
+- id: zaharia-2018-mlflow
+  title: Accelerating the machine learning lifecycle with MLflow
+  kind: paper
+  area: general
+  relation: background
+  priority: null
+  folder: neighbor/mlops-xai
+  year: 2018
+  authors:
+  - Zaharia, M.
+  - Chen, A.
+  - Davidson, A.
+  - Ghodsi, A.
+  - Hong, S. A.
+  - Konwinski, A.
+  - Murching, S.
+  - Nykodym, T.
+  - Ogilvie, P.
+  - Parkhe, M.
+  - Xie, F.
+  - Zumar, C.
+  venue: IEEE Data Engineering Bulletin 41(4)
+  identifiers: {}
+  origin:
+  - bagis-bibliography
+  summary: null
+  license:
+    paper: null
+    code: null
+    data: null
+  license_verified:
+    paper: false
+    code: false
+    data: false
+  artifacts:
+    paper_open_access: null
+    code_url: null
+  reproduced: 'no'
+  verification:
+    status: unverified
+    method: null
+    checked_on: '2026-12-01'

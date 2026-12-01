@@ -1,0 +1,133 @@
+# Dataset records and snapshot manifests.
+# One record per dataset. When a dataset is used in an experiment, add a `snapshots` entry describing
+# exactly what was downloaded or derived (date range, filters, location, checksums, download date),
+# as required by knowledge/README.md §5.2.
+#
+# verification.status: verified = DOI resolved via doi.org and title matched (2026-12-01);
+#                      unverified = URL/licence taken from a source document, not yet re-checked.
+# licence: copy the provider's wording; "not verified" means nobody has checked the terms page yet.
+
+datasets:
+- id: dma-historical-ais
+  title: Danish Maritime Authority historical AIS data
+  provider: Danish Maritime Authority (DMA)
+  urls:
+    - http://aisdata.ais.dk/
+    - https://www.dma.dk/safety-at-sea/navigational-information/ais-data
+  coverage: Danish waters, about 54–59°N, 0.5–15.5°E; all ship types; raw archive ≈4 TB
+  license: Free download of historical extracts (DMA terms not yet re-verified)
+  verification: {status: unverified, checked_on: '2026-12-01'}
+  snapshots:
+    - id: dma-fishing-processed
+      description: >
+        Fishing-vessel subset in Parquet (≈16 GB, 1,328,920,831 rows). Selection: MMSIs with at least one
+        message that day where ship_type == Fishing or nav_status == Engaged in fishing; vessel-day kept
+        only with ≥1,000 messages, ≥4 h of record, position spread 0.03–3.0° (1–99% quantiles) and ≥10% of
+        the time at 0.5–5 kn. Invalid codes nulled (SOG ≥102.3, COG ≥360, heading ≥511); rows missing
+        time, MMSI, lat, lon or SOG dropped; static fields propagated. Duplicate timestamps and GPS jumps
+        NOT cleaned. Raw zips not kept.
+      coverage_dates: >
+        2006-05 → 2026-07-19. Continuous daily files only for 2024-03-01 → 2026-07-19 (871 days).
+        Files for 2006-05 → 2023-12 (and 2024-01/02) are named monthly but each holds a single day,
+        usually the 1st; 2013–2015 are missing.
+      known_bias: Leans toward active fishing days (the filter drops vessels idle in port); not a representative fleet sample
+      notes:
+        - is_fishing = (nav_status == Engaged in fishing) is a weak label, entered by the crew by hand and rarely updated.
+        - AIS has no gear-type field; gear must come from an external register matched on MMSI/IMO.
+      downloaded_on: null  # not recorded
+
+- id: noaa-marinecadastre-ais
+  title: NOAA/BOEM MarineCadastre Nationwide AIS
+  provider: NOAA Office for Coastal Management / BOEM
+  urls:
+    - https://coast.noaa.gov/htdata/CMSP/AISDataHandler/2024/
+  coverage: US waters; analysis-ready GeoParquet for 2024–2025 (per design research)
+  license: CC0 1.0 (per design research; not yet re-verified). Planning data, not for navigation.
+  verification: {status: unverified, checked_on: '2026-12-01'}
+
+- id: gfw-training-data
+  title: Global Fishing Watch training data (human-labelled fishing positions)
+  provider: Global Fishing Watch
+  urls:
+    - https://github.com/GlobalFishingWatch/training-data
+  coverage: Point-level fishing / non-fishing labels set by human annotators; 21 .npz files, ≈2 M labelled points, 361 vessels, 7 gear classes
+  license: not verified
+  verification: {status: unverified, checked_on: '2026-12-01'}
+
+- id: gfw-apparent-fishing-effort-v3
+  title: Global AIS-based Apparent Fishing Effort Dataset (v3.0.0)
+  provider: Global Fishing Watch
+  identifiers: {doi: 10.5281/zenodo.14982712}
+  license: CC BY-NC 4.0 (from DataCite metadata). Non-commercial — check before any commercial use.
+  verification: {status: verified, method: doi.org DataCite CSL-JSON, checked_on: '2026-12-01'}
+
+- id: effkg-v1-1-0
+  title: 'EFFKG: European Fishing Fleet Knowledge Graph (v1.1.0)'
+  provider: Rodriguez-Martin, Álvarez-Fidalgo, Luna, Labra-Gayo (Zenodo)
+  identifiers: {doi: 10.5281/zenodo.21885296}
+  coverage: EU Fleet Register (Dec 2025); MMSI, CFR, country, length, main/secondary FAO ISSCFG gear codes
+  license: CC BY 4.0 (from DataCite metadata)
+  verification: {status: verified, method: doi.org DataCite CSL-JSON, checked_on: '2026-12-01'}
+  notes:
+    - One MMSI can have several register records; check validity dates when matching.
+  snapshots:
+    - id: effkg-1-1-0-download
+      description: 1.5 GB; integrity via SHA256SUMS.txt (sha256sum -c SHA256SUMS.txt --ignore-missing)
+      downloaded_on: null
+
+- id: emodnet-bathymetry-dtm-2024
+  title: EMODnet Digital Bathymetry (DTM 2024)
+  provider: EMODnet Bathymetry Consortium
+  identifiers: {doi: 10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1}
+  license: Free use with attribution (per data dictionary; not yet re-verified)
+  verification: {status: verified, method: doi.org CSL-JSON, checked_on: '2026-12-01'}
+  notes:
+    - Values are elevation; sea floor is negative (−75 = 75 m deep).
+  snapshots:
+    - id: emodnet-mean-depth-tiles-dk
+      description: 187 GeoTIFF tiles of 1°×1° (mean depth, WCS), EPSG:4326, ≈115 m (0.00104°). File name gives the tile's south-west corner; per-tile URL and SHA-256 in provenance.json
+      downloaded_on: null
+
+- id: emodnet-natura2000
+  title: Natura 2000 protected areas (EMODnet Human Activities WFS, layer emodnet:natura2000areas)
+  provider: EMODnet Human Activities
+  license: not verified
+  verification: {status: unverified, checked_on: '2026-12-01'}
+  notes:
+    - Protection areas, NOT fishing bans. Usable only as a proxy for prohibited areas.
+  snapshots:
+    - id: natura2000-dk-box
+      description: Box 6.9–11.7°E × 54.6–58.2°N; 211 sites, 351 polygon rings (GeoJSON); query in .source.txt
+      downloaded_on: null
+
+- id: ices-official-nominal-catches
+  title: ICES Official Nominal Catches 2006–2023
+  provider: ICES
+  coverage: Annual; country × species × ICES area. Not per vessel or per day.
+  license: not verified
+  verification: {status: unverified, checked_on: '2026-12-01'}
+  snapshots:
+    - id: ices-nominal-catches-2006-2023
+      description: Zip with CSV, XLSX, ReadMe_2025.pdf and area-merging rules
+      downloaded_on: null
+
+- id: gebco-2025-grid
+  title: The GEBCO_2025 Grid
+  provider: GEBCO Compilation Group / NERC British Oceanographic Data Centre
+  identifiers: {doi: 10.5285/37c52e96-24ea-67ce-e063-7086abc05f29}
+  license: not verified
+  verification: {status: verified, method: doi.org CSL-JSON (title formatting differs, checked by hand), checked_on: '2026-12-01'}
+
+- id: copernicus-marine-data-store
+  title: Copernicus Marine Data Store
+  provider: Copernicus Marine Service
+  urls: [https://data.marine.copernicus.eu/]
+  license: not verified
+  verification: {status: unverified, checked_on: '2026-12-01'}
+
+- id: ushant-ais
+  title: Ushant AIS dataset (v2)
+  provider: Gloaguen et al. (figshare)
+  identifiers: {doi: 10.6084/m9.figshare.8966273.v2}
+  license: CC BY 4.0 (from DataCite metadata)
+  verification: {status: verified, method: doi.org DataCite CSL-JSON, checked_on: '2026-12-01'}
