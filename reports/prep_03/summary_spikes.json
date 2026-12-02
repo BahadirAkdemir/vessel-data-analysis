@@ -1,0 +1,138 @@
+{
+  "max_speed_kn": 30,
+  "neighbour_max_gap_min": 30,
+  "rows": 17842630,
+  "pos_flag": {
+    "edge_spike": 548,
+    "fixed_spike": 132,
+    "jump": 524
+  },
+  "sog_flag": {
+    "high": 320,
+    "fixed_spike": 148
+  },
+  "frozen_pos_rows": 3867,
+  "dup_conflict_rows": 1960,
+  "dup_conflict_rows_by_pos_flag": {
+    "fixed_spike": 7,
+    "jump": 5,
+    "edge_spike": 14,
+    "None": 1934
+  },
+  "fixed_spike_shift_km_quantiles": {
+    "0.5": 59.42884318369107,
+    "0.9": 4543.37700992913,
+    "1.0": 6974.492092154726
+  },
+  "by_year": [
+    {
+      "year": 2006,
+      "rows": 14473,
+      "pos_flagged": 4,
+      "sog_flagged": 0
+    },
+    {
+      "year": 2007,
+      "rows": 47178,
+      "pos_flagged": 6,
+      "sog_flagged": 0
+    },
+    {
+      "year": 2008,
+      "rows": 80786,
+      "pos_flagged": 9,
+      "sog_flagged": 0
+    },
+    {
+      "year": 2009,
+      "rows": 129847,
+      "pos_flagged": 3,
+      "sog_flagged": 1
+    },
+    {
+      "year": 2010,
+      "rows": 132656,
+      "pos_flagged": 2,
+      "sog_flagged": 0
+    },
+    {
+      "year": 2011,
+      "rows": 168164,
+      "pos_flagged": 12,
+      "sog_flagged": 0
+    },
+    {
+      "year": 2012,
+      "rows": 194500,
+      "pos_flagged": 14,
+      "sog_flagged": 6
+    },
+    {
+      "year": 2016,
+      "rows": 13469,
+      "pos_flagged": 0,
+      "sog_flagged": 0
+    },
+    {
+      "year": 2017,
+      "rows": 226434,
+      "pos_flagged": 12,
+      "sog_flagged": 2
+    },
+    {
+      "year": 2018,
+      "rows": 215952,
+      "pos_flagged": 9,
+      "sog_flagged": 1
+    },
+    {
+      "year": 2019,
+      "rows": 199907,
+      "pos_flagged": 12,
+      "sog_flagged": 5
+    },
+    {
+      "year": 2020,
+      "rows": 186735,
+      "pos_flagged": 7,
+      "sog_flagged": 2
+    },
+    {
+      "year": 2021,
+      "rows": 228584,
+      "pos_flagged": 10,
+      "sog_flagged": 1
+    },
+    {
+      "year": 2022,
+      "rows": 225858,
+      "pos_flagged": 9,
+      "sog_flagged": 2
+    },
+    {
+      "year": 2023,
+      "rows": 206334,
+      "pos_flagged": 17,
+      "sog_flagged": 9
+    },
+    {
+      "year": 2024,
+      "rows": 5809670,
+      "pos_flagged": 415,
+      "sog_flagged": 247
+    },
+    {
+      "year": 2025,
+      "rows": 6628532,
+      "pos_flagged": 412,
+      "sog_flagged": 105
+    },
+    {
+      "year": 2026,
+      "rows": 3133551,
+      "pos_flagged": 251,
+      "sog_flagged": 87
+    }
+  ],
+  "seconds": 166
+}

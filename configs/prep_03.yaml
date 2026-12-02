@@ -1,0 +1,17 @@
+# Preprocessing step 3: position and speed spikes on the thinned (10-minute) data.
+run_id: prep_03_spikes
+input_dir: thin_10min           # from prep_01 (under work_root)
+output_dir: clean_10min         # result (under work_root); input is not modified
+
+# A fishing vessel above this speed is not plausible. Chosen from the data: 99.99% of reported SOG is <= 20.7 kn
+# and 99.99% of speeds computed from consecutive 10-minute positions are <= 24.5 kn (measured 2026-12-02).
+max_speed_kn: 30
+
+# Two consecutive points of a vessel count as neighbours only if they are at most this far apart in time.
+# A longer silence is a real gap; points on its two sides are not used to correct each other.
+neighbour_max_gap_min: 30
+
+# Positions that do not move for this many consecutive points while SOG says the vessel moves are counted as
+# possibly frozen (reported only, no action in this step).
+frozen_min_points: 3
+frozen_min_sog_kn: 1.0

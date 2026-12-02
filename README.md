@@ -112,3 +112,25 @@ python scripts/prep_02_duplicates_audit.py   # -> reports/prep_02/summary_duplic
 Measures, independently of `prep_01`, how many raw copies each kept row had and how far apart they were.
 Result: 30.7% of kept rows had same-second copies, 0.26% had copies at different positions, and 1,960 rows
 (0.011%) had copies more than 100 m apart.
+
+### Step 3: position and speed spikes (`prep_03`)
+
+```bash
+python scripts/prep_03_spikes.py         # -> <work_root>/clean_10min/<year>/*.parquet (~3 min)
+```
+
+Rules (`src/ais_eda/spikes.py`, settings in `configs/prep_03.yaml`): speeds above `max_speed_kn` (30 kn;
+99.99% of reported and computed speeds are below 25 kn) are implausible. Two points are neighbours only if they
+are at most 30 minutes apart; across a longer silence nothing is corrected. No row is removed.
+
+| Column | Value | Meaning |
+|---|---|---|
+| `pos_flag` | `fixed_spike` | Isolated position spike; replaced by the time-weighted geodesic point between the two neighbours (original in `lat_orig`, `lon_orig`) |
+| | `edge_spike` | Spike at the start or end of a neighbour chain; cannot be interpolated, set aside |
+| | `jump` | Any other implausible move; set aside, not changed |
+| `sog_flag` | `fixed_spike` | Isolated SOG spike; replaced by the mean of the two neighbours (original in `sog_orig`) |
+| | `high` | Other SOG above the limit; set aside |
+| `frozen_pos` | `true` | Position unchanged for 3+ points while SOG >= 1 kn (reported only) |
+
+Result on 17.8 M rows: 132 positions fixed, 548 edge spikes, 524 jumps, 148 SOG values fixed, 320 SOG values
+set aside, 3,867 frozen-position rows. Summary: `reports/prep_03/summary_spikes.json`.
