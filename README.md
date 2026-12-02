@@ -76,3 +76,20 @@ python scripts/eda_05_report_pdf.py     # report -> reports/eda_01_ekip_raporu.p
 ```
 
 Windows only: if Turkish characters look broken in the console, run `$env:PYTHONIOENCODING = "utf-8"` first.
+
+## Preprocessing
+
+### Step 1: thin to the BAGIS rate (`prep_01`)
+
+BAGIS vessels report on average once every 10 minutes (technical requirements, item 1); the Danish data
+reports every ~10 s. `prep_01` keeps, per vessel and per fixed 10-minute clock window, the **first real
+message** of that window. No value is interpolated. The raw data is not modified and remains the reference
+track for evaluating imputation.
+
+```bash
+python scripts/prep_01_thin.py          # -> <work_root>/thin_10min/<year>/*.parquet (~2 min)
+```
+
+Settings: `configs/prep_01.yaml`. Added columns: `window_start` (start of the 10-minute window) and
+`n_in_window` (raw messages of the vessel in that window, including same-second copies). Row counts and the
+interval check are written to `reports/prep_01/summary_thin.json`.

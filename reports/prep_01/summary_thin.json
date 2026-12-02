@@ -1,0 +1,108 @@
+{
+  "thin_interval_minutes": 10,
+  "method": "first real message per vessel per fixed clock window",
+  "files": 1038,
+  "rows_raw": 1328920831,
+  "rows_thin": 17842630,
+  "n_intervals": 17702620,
+  "n_9_11": 15975238,
+  "n_lt_9": 770335,
+  "n_gt_11": 957047,
+  "kept_share": 0.013426405534311322,
+  "share_intervals_9_11_min": 0.9024222403237487,
+  "share_intervals_lt_9_min": 0.043515310163128394,
+  "share_intervals_gt_11_min": 0.05406244951312292,
+  "by_year": [
+    {
+      "year": 2006,
+      "rows_raw": 696930,
+      "rows_thin": 14473
+    },
+    {
+      "year": 2007,
+      "rows_raw": 1670287,
+      "rows_thin": 47178
+    },
+    {
+      "year": 2008,
+      "rows_raw": 3681431,
+      "rows_thin": 80786
+    },
+    {
+      "year": 2009,
+      "rows_raw": 5518277,
+      "rows_thin": 129847
+    },
+    {
+      "year": 2010,
+      "rows_raw": 5689629,
+      "rows_thin": 132656
+    },
+    {
+      "year": 2011,
+      "rows_raw": 6909014,
+      "rows_thin": 168164
+    },
+    {
+      "year": 2012,
+      "rows_raw": 7716246,
+      "rows_thin": 194500
+    },
+    {
+      "year": 2016,
+      "rows_raw": 633667,
+      "rows_thin": 13469
+    },
+    {
+      "year": 2017,
+      "rows_raw": 10904682,
+      "rows_thin": 226434
+    },
+    {
+      "year": 2018,
+      "rows_raw": 10616616,
+      "rows_thin": 215952
+    },
+    {
+      "year": 2019,
+      "rows_raw": 10232718,
+      "rows_thin": 199907
+    },
+    {
+      "year": 2020,
+      "rows_raw": 9520717,
+      "rows_thin": 186735
+    },
+    {
+      "year": 2021,
+      "rows_raw": 11576580,
+      "rows_thin": 228584
+    },
+    {
+      "year": 2022,
+      "rows_raw": 11493171,
+      "rows_thin": 225858
+    },
+    {
+      "year": 2023,
+      "rows_raw": 11229834,
+      "rows_thin": 206334
+    },
+    {
+      "year": 2024,
+      "rows_raw": 435804943,
+      "rows_thin": 5809670
+    },
+    {
+      "year": 2025,
+      "rows_raw": 536789745,
+      "rows_thin": 6628532
+    },
+    {
+      "year": 2026,
+      "rows_raw": 248236344,
+      "rows_thin": 3133551
+    }
+  ],
+  "seconds": 132
+}

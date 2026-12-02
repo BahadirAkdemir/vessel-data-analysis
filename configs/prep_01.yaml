@@ -1,0 +1,10 @@
+# Preprocessing step 1: thin the ~10 s AIS stream to the BAGIS reporting rate.
+# Technical requirements document, requirement 1: BAGIS vessels report "on average once every 10 minutes".
+run_id: prep_01_thin
+
+# Fixed clock windows of this length (00:00, 00:10, ...). In each window, per vessel, the FIRST real message is
+# kept. No value is interpolated or averaged. Windows are aligned to midnight, so each day file is independent.
+thin_interval_minutes: 10
+
+# Output folder under work_root. The original 10 s data is NOT modified; it stays the reference track.
+output_dir: thin_10min
