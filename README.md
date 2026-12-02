@@ -82,14 +82,33 @@ Windows only: if Turkish characters look broken in the console, run `$env:PYTHON
 ### Step 1: thin to the BAGIS rate (`prep_01`)
 
 BAGIS vessels report on average once every 10 minutes (technical requirements, item 1); the Danish data
-reports every ~10 s. `prep_01` keeps, per vessel and per fixed 10-minute clock window, the **first real
-message** of that window. No value is interpolated. The raw data is not modified and remains the reference
-track for evaluating imputation.
+reports every ~10 s. `prep_01` keeps, per vessel and per fixed 10-minute clock window, one **real message**
+from the first second of that window that has data. If that second has several copies (same vessel, same
+second), the position given by most copies is kept (then the medoid, then the smallest lat/lon). No value is
+interpolated. The raw data is not modified and remains the reference track for evaluating imputation.
 
 ```bash
 python scripts/prep_01_thin.py          # -> <work_root>/thin_10min/<year>/*.parquet (~2 min)
 ```
 
-Settings: `configs/prep_01.yaml`. Added columns: `window_start` (start of the 10-minute window) and
-`n_in_window` (raw messages of the vessel in that window, including same-second copies). Row counts and the
-interval check are written to `reports/prep_01/summary_thin.json`.
+Settings: `configs/prep_01.yaml`. Added columns:
+
+| Column | Meaning |
+|---|---|
+| `window_start` | Start of the 10-minute window |
+| `n_in_window` | Raw messages of the vessel in that window, including same-second copies |
+| `n_copies`, `n_positions` | Copies in the kept second and how many distinct positions they gave |
+| `dup_spread_m` | Largest geodesic distance (m) from the kept position to another copy |
+| `dup_conflict` | `dup_spread_m` above `dup_conflict_threshold_m` (100 m); to be checked against neighbouring points |
+
+Row counts, the interval check and duplicate counts are written to `reports/prep_01/summary_thin.json`.
+
+### Audit: same-second duplicates (`prep_02`)
+
+```bash
+python scripts/prep_02_duplicates_audit.py   # -> reports/prep_02/summary_duplicates.json (~1 min)
+```
+
+Measures, independently of `prep_01`, how many raw copies each kept row had and how far apart they were.
+Result: 30.7% of kept rows had same-second copies, 0.26% had copies at different positions, and 1,960 rows
+(0.011%) had copies more than 100 m apart.

@@ -1,0 +1,142 @@
+{
+  "kept_rows": 17842630,
+  "rows_with_same_second_copies": 5484466,
+  "share_with_copies": 0.3073799098002929,
+  "rows_with_conflicting_position": 45909,
+  "share_with_conflicting_position": 0.002572995124597663,
+  "copies_per_row_quantiles": {
+    "0.5": 2.0,
+    "0.9": 3.0,
+    "0.99": 5.0
+  },
+  "max_copies": 24,
+  "conflict_distance_bins": {
+    "0-10 m": 32882,
+    "10-100 m": 11067,
+    "100-1000 m": 1801,
+    "1000-10000 m": 129,
+    "10000-inf m": 30
+  },
+  "conflict_distance_m_quantiles": {
+    "0.5": 2.8890804723263175,
+    "0.9": 37.991140074492186,
+    "0.99": 456.47034437363766
+  },
+  "copies_with_different_value": {
+    "sog": 20697,
+    "cog": 38864,
+    "heading": 22684,
+    "nav_status": 53
+  },
+  "by_year": [
+    {
+      "year": 2006,
+      "kept_rows": 14473,
+      "rows_with_copies": 20,
+      "rows_with_conflicting_position": 10
+    },
+    {
+      "year": 2007,
+      "kept_rows": 47178,
+      "rows_with_copies": 476,
+      "rows_with_conflicting_position": 209
+    },
+    {
+      "year": 2008,
+      "kept_rows": 80786,
+      "rows_with_copies": 694,
+      "rows_with_conflicting_position": 100
+    },
+    {
+      "year": 2009,
+      "kept_rows": 129847,
+      "rows_with_copies": 1655,
+      "rows_with_conflicting_position": 154
+    },
+    {
+      "year": 2010,
+      "kept_rows": 132656,
+      "rows_with_copies": 2069,
+      "rows_with_conflicting_position": 168
+    },
+    {
+      "year": 2011,
+      "kept_rows": 168164,
+      "rows_with_copies": 3102,
+      "rows_with_conflicting_position": 314
+    },
+    {
+      "year": 2012,
+      "kept_rows": 194500,
+      "rows_with_copies": 4162,
+      "rows_with_conflicting_position": 665
+    },
+    {
+      "year": 2016,
+      "kept_rows": 13469,
+      "rows_with_copies": 236,
+      "rows_with_conflicting_position": 34
+    },
+    {
+      "year": 2017,
+      "kept_rows": 226434,
+      "rows_with_copies": 3223,
+      "rows_with_conflicting_position": 374
+    },
+    {
+      "year": 2018,
+      "kept_rows": 215952,
+      "rows_with_copies": 2956,
+      "rows_with_conflicting_position": 484
+    },
+    {
+      "year": 2019,
+      "kept_rows": 199907,
+      "rows_with_copies": 2955,
+      "rows_with_conflicting_position": 429
+    },
+    {
+      "year": 2020,
+      "kept_rows": 186735,
+      "rows_with_copies": 2349,
+      "rows_with_conflicting_position": 457
+    },
+    {
+      "year": 2021,
+      "kept_rows": 228584,
+      "rows_with_copies": 2225,
+      "rows_with_conflicting_position": 419
+    },
+    {
+      "year": 2022,
+      "kept_rows": 225858,
+      "rows_with_copies": 2140,
+      "rows_with_conflicting_position": 453
+    },
+    {
+      "year": 2023,
+      "kept_rows": 206334,
+      "rows_with_copies": 11541,
+      "rows_with_conflicting_position": 376
+    },
+    {
+      "year": 2024,
+      "kept_rows": 5809670,
+      "rows_with_copies": 1715004,
+      "rows_with_conflicting_position": 13320
+    },
+    {
+      "year": 2025,
+      "kept_rows": 6628532,
+      "rows_with_copies": 2536535,
+      "rows_with_conflicting_position": 19070
+    },
+    {
+      "year": 2026,
+      "kept_rows": 3133551,
+      "rows_with_copies": 1193124,
+      "rows_with_conflicting_position": 8873
+    }
+  ],
+  "seconds": 72
+}

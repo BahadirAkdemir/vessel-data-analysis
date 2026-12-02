@@ -1,0 +1,9 @@
+# Preprocessing step 2 (audit): same-second duplicates behind the thinned rows.
+# The thinned data (prep_01) has one row per vessel per 10-minute window, so it cannot contain same-second
+# duplicates itself. This audit measures, for every thinned row, how many raw copies shared its exact
+# second and how far apart their positions were. It changes no data; it informs the duplicate rule.
+run_id: prep_02_duplicates_audit
+thin_dir: thin_10min          # input from prep_01 (under work_root)
+
+# Reporting bins for the largest distance between same-second copies (metres)
+distance_bins_m: [0, 10, 100, 1000, 10000]

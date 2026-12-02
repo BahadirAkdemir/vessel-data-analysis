@@ -26,7 +26,7 @@ stats = []
 t0 = time.time()
 for r in files.iter_rows(named=True):
     raw = pl.read_parquet(r["path"])
-    thin = thin_first_in_window(raw, minutes)
+    thin = thin_first_in_window(raw, minutes, cfg["dup_conflict_threshold_m"])
     out = out_root / str(r["year"]) / r["file"]
     out.parent.mkdir(parents=True, exist_ok=True)
     thin.write_parquet(out)
@@ -37,14 +37,19 @@ for r in files.iter_rows(named=True):
     stats.append({"file": r["file"], "year": r["year"], "rows_raw": raw.height, "rows_thin": thin.height,
                   "vessels": thin["mmsi"].n_unique(), "n_intervals": dt.len(),
                   "n_9_11": int(dt.is_between(9, 11).sum()), "n_lt_9": int((dt < 9).sum()),
-                  "n_gt_11": int((dt > 11).sum())})
+                  "n_gt_11": int((dt > 11).sum()),
+                  "rows_with_copies": int((thin["n_copies"] > 1).sum()),
+                  "rows_multi_position": int((thin["n_positions"] > 1).sum()),
+                  "rows_dup_conflict": int(thin["dup_conflict"].sum())})
 
 s = pl.DataFrame(stats)
 s.write_parquet(out_root / "_stats_per_file.parquet")
-tot = {k: int(s[k].sum()) for k in ["rows_raw", "rows_thin", "n_intervals", "n_9_11", "n_lt_9", "n_gt_11"]}
+tot = {k: int(s[k].sum()) for k in ["rows_raw", "rows_thin", "n_intervals", "n_9_11", "n_lt_9", "n_gt_11",
+                                    "rows_with_copies", "rows_multi_position", "rows_dup_conflict"]}
 summary = {
     "thin_interval_minutes": minutes,
-    "method": "first real message per vessel per fixed clock window",
+    "method": "first second with a message per vessel per fixed clock window; copies resolved by majority position",
+    "dup_conflict_threshold_m": cfg["dup_conflict_threshold_m"],
     "files": s.height,
     **tot,
     "kept_share": tot["rows_thin"] / tot["rows_raw"],

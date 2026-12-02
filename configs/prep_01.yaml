@@ -6,5 +6,10 @@ run_id: prep_01_thin
 # kept. No value is interpolated or averaged. Windows are aligned to midnight, so each day file is independent.
 thin_interval_minutes: 10
 
+# Same-second copies in the kept second: the position given by most copies is kept (then medoid, then smallest
+# lat/lon). Rows whose copies disagree by more than this distance get dup_conflict = true and are checked
+# against neighbouring points in the spike step.
+dup_conflict_threshold_m: 100
+
 # Output folder under work_root. The original 10 s data is NOT modified; it stays the reference track.
 output_dir: thin_10min

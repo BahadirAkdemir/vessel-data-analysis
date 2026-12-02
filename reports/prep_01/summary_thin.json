@@ -1,6 +1,7 @@
 {
   "thin_interval_minutes": 10,
-  "method": "first real message per vessel per fixed clock window",
+  "method": "first second with a message per vessel per fixed clock window; copies resolved by majority position",
+  "dup_conflict_threshold_m": 100,
   "files": 1038,
   "rows_raw": 1328920831,
   "rows_thin": 17842630,
@@ -8,6 +9,9 @@
   "n_9_11": 15975238,
   "n_lt_9": 770335,
   "n_gt_11": 957047,
+  "rows_with_copies": 5484466,
+  "rows_multi_position": 45909,
+  "rows_dup_conflict": 1960,
   "kept_share": 0.013426405534311322,
   "share_intervals_9_11_min": 0.9024222403237487,
   "share_intervals_lt_9_min": 0.043515310163128394,
@@ -104,5 +108,5 @@
       "rows_thin": 3133551
     }
   ],
-  "seconds": 132
+  "seconds": 153
 }
