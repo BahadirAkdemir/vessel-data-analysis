@@ -1,0 +1,83 @@
+{
+  "sample_days": 125,
+  "first_day": "2024-03-01",
+  "last_day": "2026-07-17",
+  "totals": {
+    "rows": 139205718,
+    "dt_zero": 49091097,
+    "dt_zero_same_pos": 48774085,
+    "pairs": 139192245,
+    "jumps_over_50kn": 52658,
+    "heading_null": 15894312,
+    "rot_null": 46054967,
+    "cog_null": 7253022,
+    "vessel_days": 13473,
+    "rows_dedup": 90114621,
+    "fishing_rows_dedup": 61226260,
+    "rot_nonnull_dedup": 59595943,
+    "rot_zero_dedup": 59115518
+  },
+  "dt_seconds_quantiles_class_A": {
+    "0.25": 7.309537608344755,
+    "0.5": 10.676781697288071,
+    "0.75": 11.737564114358584,
+    "0.9": 17.144642578192798,
+    "0.99": 40.21304559653861
+  },
+  "dt_seconds_quantiles_class_B": {
+    "0.25": 15.595195417204978,
+    "0.5": 30.26593693095197,
+    "0.75": 58.737765946669725,
+    "0.9": 151.45847147554187,
+    "0.99": 323.1428014756631
+  },
+  "gap_counts": {
+    "<10 dk": {
+      "all": 139166474,
+      "fishing_before": 95698528,
+      "class_A": 135297668,
+      "class_B": 3868806
+    },
+    "10-30 kısa": {
+      "all": 18079,
+      "fishing_before": 10186,
+      "class_A": 15798,
+      "class_B": 2281
+    },
+    "30-40 tanımsız": {
+      "all": 2146,
+      "fishing_before": 1307,
+      "class_A": 1981,
+      "class_B": 165
+    },
+    "40-110 orta": {
+      "all": 3794,
+      "fishing_before": 2177,
+      "class_A": 3355,
+      "class_B": 439
+    },
+    "110-120 tanımsız": {
+      "all": 150,
+      "fishing_before": 88,
+      "class_A": 136,
+      "class_B": 14
+    },
+    "120-360 uzun": {
+      "all": 1217,
+      "fishing_before": 731,
+      "class_A": 1112,
+      "class_B": 105
+    },
+    ">360": {
+      "all": 385,
+      "fishing_before": 211,
+      "class_A": 351,
+      "class_B": 34
+    }
+  },
+  "msgs_per_vessel_day_quantiles": {
+    "0.1": 1773.0,
+    "0.5": 9466.0,
+    "0.9": 19358.0
+  }
+}

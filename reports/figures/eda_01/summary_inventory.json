@@ -1,0 +1,189 @@
+{
+  "n_files": 1038,
+  "n_daily_files": 871,
+  "n_monthly_named_files": 167,
+  "total_rows": 1328920831,
+  "total_bytes_uncompressed_rowgroups": 25769517477,
+  "rows_mismatch_vs_manifest": 0,
+  "missing_days_in_continuous_period": [],
+  "daily_files_whose_data_date_differs_from_name": 0,
+  "monthly_files_span_hours_max": 23.983333333333334,
+  "monthly_files_day_of_month_counts": [
+    {
+      "data_date": 1,
+      "count": 159
+    },
+    {
+      "data_date": 3,
+      "count": 1
+    },
+    {
+      "data_date": 4,
+      "count": 1
+    },
+    {
+      "data_date": 5,
+      "count": 1
+    },
+    {
+      "data_date": 7,
+      "count": 1
+    },
+    {
+      "data_date": 13,
+      "count": 1
+    },
+    {
+      "data_date": 18,
+      "count": 1
+    },
+    {
+      "data_date": 22,
+      "count": 1
+    },
+    {
+      "data_date": 26,
+      "count": 1
+    }
+  ],
+  "daily_files_span_hours_min_median_max": [
+    23.983333333333334,
+    23.983333333333334,
+    23.983333333333334
+  ],
+  "n_distinct_schemas": 1,
+  "schemas": [
+    {
+      "columns": [
+        "timestamp: timestamp[us]",
+        "mmsi: int64",
+        "mobile_type: large_string",
+        "lat: double",
+        "lon: double",
+        "nav_status: large_string",
+        "sog: double",
+        "cog: double",
+        "heading: double",
+        "rot: double",
+        "is_fishing: bool",
+        "ship_type: large_string",
+        "name: large_string",
+        "imo: large_string",
+        "callsign: large_string",
+        "width: double",
+        "length: double"
+      ],
+      "n_files": 1038
+    }
+  ],
+  "by_year": [
+    {
+      "year": 2006,
+      "files": 8,
+      "rows": 696930,
+      "vessel_days": 129
+    },
+    {
+      "year": 2007,
+      "files": 12,
+      "rows": 1670287,
+      "vessel_days": 381
+    },
+    {
+      "year": 2008,
+      "files": 12,
+      "rows": 3681431,
+      "vessel_days": 651
+    },
+    {
+      "year": 2009,
+      "files": 12,
+      "rows": 5518277,
+      "vessel_days": 1010
+    },
+    {
+      "year": 2010,
+      "files": 12,
+      "rows": 5689629,
+      "vessel_days": 1036
+    },
+    {
+      "year": 2011,
+      "files": 12,
+      "rows": 6909014,
+      "vessel_days": 1314
+    },
+    {
+      "year": 2012,
+      "files": 12,
+      "rows": 7716246,
+      "vessel_days": 1447
+    },
+    {
+      "year": 2016,
+      "files": 1,
+      "rows": 633667,
+      "vessel_days": 106
+    },
+    {
+      "year": 2017,
+      "files": 12,
+      "rows": 10904682,
+      "vessel_days": 1797
+    },
+    {
+      "year": 2018,
+      "files": 12,
+      "rows": 10616616,
+      "vessel_days": 1689
+    },
+    {
+      "year": 2019,
+      "files": 12,
+      "rows": 10232718,
+      "vessel_days": 1551
+    },
+    {
+      "year": 2020,
+      "files": 12,
+      "rows": 9520717,
+      "vessel_days": 1488
+    },
+    {
+      "year": 2021,
+      "files": 12,
+      "rows": 11576580,
+      "vessel_days": 1815
+    },
+    {
+      "year": 2022,
+      "files": 12,
+      "rows": 11493171,
+      "vessel_days": 1789
+    },
+    {
+      "year": 2023,
+      "files": 12,
+      "rows": 11229834,
+      "vessel_days": 1636
+    },
+    {
+      "year": 2024,
+      "files": 308,
+      "rows": 435804943,
+      "vessel_days": 45571
+    },
+    {
+      "year": 2025,
+      "files": 365,
+      "rows": 536789745,
+      "vessel_days": 52240
+    },
+    {
+      "year": 2026,
+      "files": 200,
+      "rows": 248236344,
+      "vessel_days": 24360
+    }
+  ]
+}

@@ -1,0 +1,510 @@
+{
+  "summarize": [
+    {
+      "column_name": "timestamp",
+      "column_type": "TIMESTAMP",
+      "min": "2006-05-01 00:00:18",
+      "max": "2026-07-19 23:59:58",
+      "approx_unique": 86421689,
+      "avg": "2024-09-11 03:25:33.258067",
+      "std": null,
+      "q25": "2024-07-31 11:05:27.543828",
+      "q50": "2025-04-03 09:56:34.97679",
+      "q75": "2025-10-17 22:48:20.20697",
+      "count": 1328920831,
+      "null_percentage": "0.00"
+    },
+    {
+      "column_name": "mmsi",
+      "column_type": "BIGINT",
+      "min": "1234567",
+      "max": "999002349",
+      "approx_unique": 2454,
+      "avg": "226629852.85715815",
+      "std": "32269254.135798477",
+      "q25": "219006057",
+      "q50": "219028883",
+      "q75": "220305473",
+      "count": 1328920831,
+      "null_percentage": "0.00"
+    },
+    {
+      "column_name": "mobile_type",
+      "column_type": "VARCHAR",
+      "min": "Class A",
+      "max": "Class B",
+      "approx_unique": 2,
+      "avg": null,
+      "std": null,
+      "q25": null,
+      "q50": null,
+      "q75": null,
+      "count": 1328920831,
+      "null_percentage": "0.00"
+    },
+    {
+      "column_name": "lat",
+      "column_type": "DOUBLE",
+      "min": "-85.537538",
+      "max": "88.220523",
+      "approx_unique": 3635697,
+      "avg": "56.96611819890731",
+      "std": "0.9697379543755248",
+      "q25": "56.33723423008059",
+      "q50": "57.32231983145232",
+      "q75": "57.711654196153205",
+      "count": 1328920831,
+      "null_percentage": "0.00"
+    },
+    {
+      "column_name": "lon",
+      "column_type": "DOUBLE",
+      "min": "-179.349633",
+      "max": "179.578835",
+      "approx_unique": 8550379,
+      "avg": "10.157196705881091",
+      "std": "1.8065806890779037",
+      "q25": "8.690017896978853",
+      "q50": "10.403651037101888",
+      "q75": "11.240600166312028",
+      "count": 1328920831,
+      "null_percentage": "0.00"
+    },
+    {
+      "column_name": "nav_status",
+      "column_type": "VARCHAR",
+      "min": "AIS-SART (active)",
+      "max": "Unknown value",
+      "approx_unique": 18,
+      "avg": null,
+      "std": null,
+      "q25": null,
+      "q50": null,
+      "q75": null,
+      "count": 1328920831,
+      "null_percentage": "0.00"
+    },
+    {
+      "column_name": "sog",
+      "column_type": "DOUBLE",
+      "min": "0.0",
+      "max": "102.2",
+      "approx_unique": 1012,
+      "avg": "2.674353998088428",
+      "std": "2.6081470032248166",
+      "q25": "0.03414283698447226",
+      "q50": "2.4999904316861854",
+      "q75": "3.400722820706995",
+      "count": 1328920831,
+      "null_percentage": "0.00"
+    },
+    {
+      "column_name": "cog",
+      "column_type": "DOUBLE",
+      "min": "0.0",
+      "max": "359.9",
+      "approx_unique": 3477,
+      "avg": "182.93262339732428",
+      "std": "106.9196969238259",
+      "q25": "83.3781945968695",
+      "q50": "188.2621230930261",
+      "q75": "273.1974043453299",
+      "count": 1328920831,
+      "null_percentage": "4.71"
+    },
+    {
+      "column_name": "heading",
+      "column_type": "DOUBLE",
+      "min": "0.0",
+      "max": "510.0",
+      "approx_unique": 442,
+      "avg": "180.95484970930255",
+      "std": "100.98639703426016",
+      "q25": "89.1463303471282",
+      "q50": "180.1883409504324",
+      "q75": "263.4391962153343",
+      "count": 1328920831,
+      "null_percentage": "13.39"
+    },
+    {
+      "column_name": "rot",
+      "column_type": "DOUBLE",
+      "min": "-708.7",
+      "max": "708.7",
+      "approx_unique": 253,
+      "avg": "0.028045875278737798",
+      "std": "4.675299409795104",
+      "q25": "0.0",
+      "q50": "0.0",
+      "q75": "0.0",
+      "count": 1328920831,
+      "null_percentage": "35.55"
+    },
+    {
+      "column_name": "is_fishing",
+      "column_type": "BOOLEAN",
+      "min": "false",
+      "max": "true",
+      "approx_unique": 2,
+      "avg": null,
+      "std": null,
+      "q25": null,
+      "q50": null,
+      "q75": null,
+      "count": 1328920831,
+      "null_percentage": "0.00"
+    },
+    {
+      "column_name": "ship_type",
+      "column_type": "VARCHAR",
+      "min": "Anti-pollution",
+      "max": "WIG",
+      "approx_unique": 17,
+      "avg": null,
+      "std": null,
+      "q25": null,
+      "q50": null,
+      "q75": null,
+      "count": 1328920831,
+      "null_percentage": "0.55"
+    },
+    {
+      "column_name": "name",
+      "column_type": "VARCHAR",
+      "min": "\"DESTINY\" BRA 4",
+      "max": "___ HANNE",
+      "approx_unique": 2999,
+      "avg": null,
+      "std": null,
+      "q25": null,
+      "q50": null,
+      "q75": null,
+      "count": 1328920831,
+      "null_percentage": "0.49"
+    },
+    {
+      "column_name": "imo",
+      "column_type": "VARCHAR",
+      "min": "1",
+      "max": "9995519",
+      "approx_unique": 737,
+      "avg": null,
+      "std": null,
+      "q25": null,
+      "q50": null,
+      "q75": null,
+      "count": 1328920831,
+      "null_percentage": "87.36"
+    },
+    {
+      "column_name": "callsign",
+      "column_type": "VARCHAR",
+      "min": "----",
+      "max": "_OO0000",
+      "approx_unique": 2495,
+      "avg": null,
+      "std": null,
+      "q25": null,
+      "q50": null,
+      "q75": null,
+      "count": 1328920831,
+      "null_percentage": "1.28"
+    },
+    {
+      "column_name": "width",
+      "column_type": "DOUBLE",
+      "min": "1.0",
+      "max": "126.0",
+      "approx_unique": 27,
+      "avg": "5.90987025545834",
+      "std": "2.3527264311626332",
+      "q25": "4.039582027325704",
+      "q50": "6.0",
+      "q75": "6.0",
+      "count": 1328920831,
+      "null_percentage": "4.28"
+    },
+    {
+      "column_name": "length",
+      "column_type": "DOUBLE",
+      "min": "2.0",
+      "max": "511.0",
+      "approx_unique": 113,
+      "avg": "19.79795318158069",
+      "std": "9.878431993442307",
+      "q25": "15.0",
+      "q50": "17.0",
+      "q75": "22.0",
+      "count": 1328920831,
+      "null_percentage": "4.21"
+    },
+    {
+      "column_name": "filename",
+      "column_type": "VARCHAR",
+      "min": "C:/Users/SERRA/OneDrive/Desktop/stajyer_paketi_2026-11-19/03_veri/ais_danimarka/2006/aisdk-2006-05.parquet",
+      "max": "C:/Users/SERRA/OneDrive/Desktop/stajyer_paketi_2026-11-19/03_veri/ais_danimarka/2026/aisdk-2026-07-19.parquet",
+      "approx_unique": 998,
+      "avg": null,
+      "std": null,
+      "q25": null,
+      "q50": null,
+      "q75": null,
+      "count": 1328920831,
+      "null_percentage": "0.00"
+    },
+    {
+      "column_name": "filename_1",
+      "column_type": "VARCHAR",
+      "min": "C:/Users/SERRA/OneDrive/Desktop/stajyer_paketi_2026-11-19/03_veri/ais_danimarka/2006/aisdk-2006-05.parquet",
+      "max": "C:/Users/SERRA/OneDrive/Desktop/stajyer_paketi_2026-11-19/03_veri/ais_danimarka/2026/aisdk-2026-07-19.parquet",
+      "approx_unique": 998,
+      "avg": null,
+      "std": null,
+      "q25": null,
+      "q50": null,
+      "q75": null,
+      "count": 1328920831,
+      "null_percentage": "0.00"
+    }
+  ],
+  "categorical_counts": {
+    "mobile_type": [
+      {
+        "value": "Class A",
+        "n": 1292485688
+      },
+      {
+        "value": "Class B",
+        "n": 36435143
+      }
+    ],
+    "nav_status": [
+      {
+        "value": "Engaged in fishing",
+        "n": 903229147
+      },
+      {
+        "value": "Under way using engine",
+        "n": 201004265
+      },
+      {
+        "value": "Unknown value",
+        "n": 186927331
+      },
+      {
+        "value": "Moored",
+        "n": 10243675
+      },
+      {
+        "value": "Reserved for future amendment [HSC]",
+        "n": 9744359
+      },
+      {
+        "value": "Under way sailing",
+        "n": 9347030
+      },
+      {
+        "value": "Restricted maneuverability",
+        "n": 3583033
+      },
+      {
+        "value": "At anchor",
+        "n": 1475800
+      },
+      {
+        "value": "Power-driven vessel towing astern",
+        "n": 1009371
+      },
+      {
+        "value": "Not under command",
+        "n": 832529
+      },
+      {
+        "value": "Reserved for future use",
+        "n": 706354
+      },
+      {
+        "value": "Constrained by her draught",
+        "n": 443630
+      },
+      {
+        "value": "Power-driven vessel pushing ahead or towing alongside",
+        "n": 216064
+      },
+      {
+        "value": "Reserved for future amendment [WIG]",
+        "n": 129284
+      },
+      {
+        "value": "Aground",
+        "n": 14906
+      },
+      {
+        "value": "Reserved for future use [13]",
+        "n": 8712
+      },
+      {
+        "value": "Reserved for future use [11]",
+        "n": 5332
+      },
+      {
+        "value": "AIS-SART (active)",
+        "n": 9
+      }
+    ],
+    "ship_type": [
+      {
+        "value": "Fishing",
+        "n": 1300492594
+      },
+      {
+        "value": "Other",
+        "n": 17353996
+      },
+      {
+        "value": null,
+        "n": 7353621
+      },
+      {
+        "value": "WIG",
+        "n": 2385386
+      },
+      {
+        "value": "Cargo",
+        "n": 352394
+      },
+      {
+        "value": "Passenger",
+        "n": 293055
+      },
+      {
+        "value": "Tug",
+        "n": 216413
+      },
+      {
+        "value": "Dredging",
+        "n": 171785
+      },
+      {
+        "value": "Sailing",
+        "n": 78222
+      },
+      {
+        "value": "Reserved",
+        "n": 70588
+      },
+      {
+        "value": "Pleasure",
+        "n": 42404
+      },
+      {
+        "value": "Military",
+        "n": 40506
+      },
+      {
+        "value": "HSC",
+        "n": 28440
+      },
+      {
+        "value": "Diving",
+        "n": 23918
+      },
+      {
+        "value": "Tanker",
+        "n": 8452
+      },
+      {
+        "value": "Anti-pollution",
+        "n": 5117
+      },
+      {
+        "value": "Port tender",
+        "n": 2000
+      },
+      {
+        "value": "SAR",
+        "n": 1940
+      }
+    ],
+    "is_fishing": [
+      {
+        "value": true,
+        "n": 903229147
+      },
+      {
+        "value": false,
+        "n": 425691684
+      }
+    ]
+  },
+  "range_checks": {
+    "bad_latlon": 0,
+    "outside_study_box": 3323488,
+    "sog_over_30kn": 25045,
+    "sog_zero": 335559226,
+    "nonpositive_dims": 0,
+    "mmsi_not_9_digits": 3991786
+  },
+  "n_vessels": 2417,
+  "n_days": 1038,
+  "static_inconsistency": {
+    "vessels_with_more_than_one_name": 546,
+    "vessels_with_more_than_one_ship_type": 50,
+    "vessels_with_both_class_a_and_b": 385,
+    "vessels_with_more_than_one_length": 253
+  },
+  "top_mid": [
+    {
+      "mid": 219,
+      "vessels": 698,
+      "rows": 757373676
+    },
+    {
+      "mid": 211,
+      "vessels": 210,
+      "rows": 51073135
+    },
+    {
+      "mid": 265,
+      "vessels": 194,
+      "rows": 40468178
+    },
+    {
+      "mid": 257,
+      "vessels": 159,
+      "rows": 18178638
+    },
+    {
+      "mid": 261,
+      "vessels": 125,
+      "rows": 30129140
+    },
+    {
+      "mid": 266,
+      "vessels": 124,
+      "rows": 78016038
+    },
+    {
+      "mid": 220,
+      "vessels": 118,
+      "rows": 274453436
+    },
+    {
+      "mid": 244,
+      "vessels": 114,
+      "rows": 12117787
+    },
+    {
+      "mid": 235,
+      "vessels": 79,
+      "rows": 16093029
+    },
+    {
+      "mid": 259,
+      "vessels": 63,
+      "rows": 7753800
+    }
+  ],
+  "rows_total": 1328920831,
+  "rows_unique_mmsi_ts": 911032126
+}
