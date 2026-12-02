@@ -112,10 +112,14 @@ bar_counts("ship_type", "Gemi tipi beyanı (ship_type)", "05_ship_type",
 # ---------- 4. Map: where are the messages / where is fishing declared? -----------------------
 h = np.load(W3 / "hist.npz")
 ext = [h["LON_EDGES"][0], h["LON_EDGES"][-1], h["LAT_EDGES"][0], h["LAT_EDGES"][-1]]
+# Two disjoint sets (declared fishing vs not), drawn on ONE shared colour scale so colours are comparable.
+grids = {"nofish": h["grid_all"] - h["grid_fish"], "fish": h["grid_fish"]}
+norm = LogNorm(vmin=1, vmax=max(g.max() for g in grids.values()))
 fig, axes = plt.subplots(1, 2, figsize=(11, 4.8), sharey=True)
-for ax, key, t in [(axes[0], "grid_all", "Tüm mesajlar"), (axes[1], "grid_fish", "Avcılık beyan edilen mesajlar")]:
-    g = np.where(h[key] > 0, h[key], np.nan)
-    im = ax.imshow(g, origin="lower", extent=ext, cmap=SEQ, norm=LogNorm(vmin=1, vmax=np.nanmax(g)),
+for ax, key, t in [(axes[0], "nofish", "Avcılık beyanı OLMAYAN mesajlar"),
+                   (axes[1], "fish", "Avcılık beyanı OLAN mesajlar")]:
+    g = np.where(grids[key] > 0, grids[key], np.nan)
+    im = ax.imshow(g, origin="lower", extent=ext, cmap=SEQ, norm=norm,
                    aspect=1 / np.cos(np.radians(56.5)), interpolation="nearest")
     ax.set_title(t)
     ax.set_xlabel("boylam (°D)")
@@ -124,7 +128,8 @@ axes[0].set_ylabel("enlem (°K)")
 cb = fig.colorbar(im, ax=axes, shrink=0.8, pad=0.01)
 cb.set_label("hücredeki mesaj sayısı (log)")
 fig.suptitle("Gemiler nerede? Kıyı şeridi, veriden kendiliğinden ortaya çıkıyor", fontweight="bold")
-fig.text(0.01, 0.01, "Hücre ≈ 3 km × 5,5 km. Örneklem: her 7. gün (125 gün). Boş = mesaj yok.",
+fig.text(0.01, 0.01, "Hücre ≈ 3 km × 5,5 km. İki harita aynı renk ölçeğinde. Örneklem: her 7. gün (125 gün). "
+         "Yinelenenler ayıklandı. Boş = mesaj yok.",
          fontsize=8, color=INK2)
 fig.savefig(FIG / "06_harita_yogunluk.png", bbox_inches="tight")
 plt.close(fig)

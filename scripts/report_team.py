@@ -70,7 +70,10 @@ def build_story(g):
           f"gemi tipi beyanı 'Fishing' %{pct(catn('ship_type', 'Fishing'), c.TOTAL)}."))
     add(fig("06_harita_yogunluk", 15))
     add(P("Mesajlar Kuzey Denizi, Skagerrak ve Kattegat'ta yoğunlaşıyor; en yoğun hücreler Skagen–Frederikshavn çevresi "
-          "ve Kattegat'ın kuzeyinde. Avcılık beyanlı mesajların mekânsal dağılımı tüm mesajlarınkine çok benziyor."))
+          "ve Kattegat'ın kuzeyinde. Avcılık beyanlı mesajlar Kuzey Denizi'nin açık sularına daha geniş yayılıyor; "
+          "beyansız mesajlar kıyı şeridi ve geçiş hatlarında yoğunlaşıyor. En az 1.000 mesajlı hücrelerde beyanlı mesaj "
+          f"payı bölgeye göre çok değişiyor: medyan %{n(x['cell_fish_share_p50'])}, alt %10'luk dilim "
+          f"%{n(x['cell_fish_share_p10'])}, üst %10'luk dilim %{n(x['cell_fish_share_p90'])}."))
     add(fig("07_hiz_dagilimi", 15))
     add(P(f"Her iki grubun tepesi 2,5–3 knot aralığında (beyanlılarda %{n(x['sog_fish_peak'], 0)}, beyansızlarda "
           f"%{n(x['sog_nofish_peak'], 0)}). Beyanlı mesajlarda 0,5 knot altı payı %{n(x['sog_fish_lt05'], 1)}. "

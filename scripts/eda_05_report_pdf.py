@@ -184,6 +184,11 @@ def _direction_rot_country():
     dk = g.filter(pl.col("country") == "Denmark")
     return {
         "diff10_fish": within["cog_hdg_fish"], "diff10_nofish": within["cog_hdg_nofish"],
+        # share of fishing-declared messages per map cell (cells with >= 1000 messages)
+        **dict(zip(["cell_fish_share_p10", "cell_fish_share_p50", "cell_fish_share_p90"],
+                   (float(v) for v in np.nanpercentile(
+                       np.where(h["grid_all"] >= 1000, h["grid_fish"] / np.maximum(h["grid_all"], 1), np.nan),
+                       [10, 50, 90]) * 100))),
         "rot_zero_share": t["rot_zero_dedup"] / t["rot_nonnull_dedup"],
         "rot_null_share": 1 - t["rot_nonnull_dedup"] / t["rows_dedup"],
         "countries": rows_,
