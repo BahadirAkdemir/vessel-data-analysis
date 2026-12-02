@@ -1,0 +1,23 @@
+# Settings for the first exploratory data analysis (EDA) run.
+run_id: eda_01
+seed: 42
+
+# Continuous daily period (the main working data, see VERI_SOZLUGU.md)
+continuous_start: "2024-03-01"
+continuous_end: "2026-07-19"
+
+# Detailed distributions are computed on a sample of days, not on all 1.3 billion rows.
+# One day every `sample_every_n_days` days across the continuous period.
+sample_every_n_days: 7
+
+# Memory DuckDB may use in eda_02_profile.py. About half of the computer's RAM:
+# "8GB" on a 16 GB machine, "4GB" on an 8 GB machine. Too high -> the computer freezes;
+# too low -> DuckDB stops with OutOfMemoryException (the script resumes from saved steps when re-run).
+duckdb_memory_limit: "8GB"
+
+# Time gaps between consecutive messages of the same vessel (minutes).
+# Classes from yontem.docx (Module A). 30-40 and 110-120 are not defined there; we report them separately.
+gap_classes_min:
+  short: [10, 30]
+  medium: [40, 110]
+  long: [120, 360]

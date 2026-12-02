@@ -1,0 +1,14 @@
+# Direct dependencies (Python 3.12). Install: python -m pip install -r requirements.txt
+# Exact full environment used for results: requirements-lock.txt
+pyarrow==26.0.1
+polars==2.2.0
+duckdb==2.0.1
+pandas==3.1.2
+geographiclib==2.1
+matplotlib==3.11.2
+pyyaml==6.0.4
+jupyter==1.1.1
+pyproj==3.8.0; sys_platform != "darwin" or platform_machine != "x86_64"
+pyproj==3.7.2; sys_platform == "darwin" and platform_machine == "x86_64"  # 3.8.0 has no Intel-Mac wheel below macOS 15
+reportlab==5.1.3
+pypdf==7.2.0

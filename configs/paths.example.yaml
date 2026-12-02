@@ -1,0 +1,18 @@
+# TEMPLATE. Copy this file to configs/paths.yaml and edit the two paths for your computer.
+# configs/paths.yaml is personal: it is listed in .gitignore, so everyone keeps their own.
+#
+#   macOS:    cp configs/paths.example.yaml configs/paths.yaml
+#   Windows:  Copy-Item configs\paths.example.yaml configs\paths.yaml
+#
+# raw_root:  the data package's 03_veri folder (READ-ONLY input, nothing is ever written there)
+# work_root: a folder for our derived data. Keep it outside the repo and outside OneDrive/iCloud,
+#            because derived files can be several GB.
+# Use forward slashes on every OS. "~" means your home folder.
+
+# macOS example
+raw_root: "~/data/stajyer_paketi_2026-11-19/03_veri"
+work_root: "~/ais_work"
+
+# Windows example (replace the two lines above with these)
+# raw_root: "C:/Users/<you>/Desktop/stajyer_paketi_2026-11-19/03_veri"
+# work_root: "C:/ais_work"

@@ -1,0 +1,39 @@
+# Python virtual environment (rebuild with: pip install -r requirements.txt)
+.venv/
+
+# Python cache files (generated automatically)
+__pycache__/
+*.py[cod]
+
+# Jupyter autosave folders
+.ipynb_checkpoints/
+
+# Data files: never commit data (raw data is read-only, derived data lives outside the repo)
+data/
+*.parquet
+*.csv
+*.tif
+*.tiff
+*.tar
+*.tar.gz
+*.zip
+
+# PDFs: store links and metadata, not PDFs of papers (knowledge/README.md).
+# Exception: our own generated reports in reports/ are shared with the team.
+*.pdf
+!reports/**/*.pdf
+
+# Secrets and local settings
+.env
+.claude/settings.local.json
+
+# Personal machine paths (template: configs/paths.example.yaml)
+configs/paths.yaml
+
+# Build metadata created by "pip install -e ."
+*.egg-info/
+
+# Operating system / OneDrive / iCloud files
+desktop.ini
+Thumbs.db
+.DS_Store
