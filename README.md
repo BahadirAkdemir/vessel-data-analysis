@@ -113,15 +113,26 @@ Measures, independently of `prep_01`, how many raw copies each kept row had and 
 Result: 30.7% of kept rows had same-second copies, 0.26% had copies at different positions, and 1,960 rows
 (0.011%) had copies more than 100 m apart.
 
-### Step 3: position and speed spikes (`prep_03`)
+### Step 3: clean (`prep_03`)
 
 ```bash
-python scripts/prep_03_spikes.py         # -> <work_root>/clean_10min/<year>/*.parquet (~3 min)
+python scripts/prep_03_clean.py          # -> <work_root>/clean_10min/<year>/*.parquet + <work_root>/vessels.parquet (~1-2 min)
 ```
 
-Rules (`src/ais_eda/spikes.py`, settings in `configs/prep_03.yaml`): speeds above `max_speed_kn` (30 kn;
-99.99% of reported and computed speeds are below 25 kn) are implausible. Two points are neighbours only if they
-are at most 30 minutes apart; across a longer silence nothing is corrected. No row is removed.
+Settings: `configs/prep_03.yaml`. The steps run in this order; no row is removed.
+
+1. **Field validity** (`src/ais_eda/validity.py`): heading values 360-510 ("should not be used",
+   ITU-R M.1371-6, Table 46) are set to null.
+2. **Spikes** (`src/ais_eda/spikes.py`): speeds above `max_speed_kn` (30 kn; 99.99% of reported and computed
+   speeds are below 25 kn) are implausible. Two points are neighbours only if they are at most 30 minutes apart;
+   across a longer silence nothing is corrected.
+3. **Study area**: `in_study_area` is computed on the final positions. Positions outside the box are valid
+   (vessels travel beyond it) and are not changed.
+4. **Normalisation**: static attributes (name, call sign, IMO, ship type, length, width), which AIS repeats on
+   every message, are stored once per vessel in `vessels.parquet`. Columns that can be derived are not stored:
+   `window_start` = timestamp truncated to 10 minutes; `is_fishing` = `nav_status == "Engaged in fishing"`.
+
+Track columns added by this step:
 
 | Column | Value | Meaning |
 |---|---|---|
@@ -131,6 +142,14 @@ are at most 30 minutes apart; across a longer silence nothing is corrected. No r
 | `sog_flag` | `fixed_spike` | Isolated SOG spike; replaced by the mean of the two neighbours (original in `sog_orig`) |
 | | `high` | Other SOG above the limit; set aside |
 | `frozen_pos` | `true` | Position unchanged for 3+ points while SOG >= 1 kn (reported only) |
+| `in_study_area` | `false` | Final position outside the study box from the config |
 
-Result on 17.8 M rows: 132 positions fixed, 548 edge spikes, 524 jumps, 148 SOG values fixed, 320 SOG values
-set aside, 3,867 frozen-position rows. Summary: `reports/prep_03/summary_spikes.json`.
+Vessel table (`vessels.parquet`, one row per MMSI): most frequent name, call sign, IMO, ship type and device
+class; median of valid length and width (AIS maximum codes 511 m / 126 m are not measurements); `n_<field>`
+counts of distinct values seen; `first_seen`, `last_seen`, `n_rows`; `mid`, `flag_country` (ITU MID table) and
+`mmsi_valid` (9 digits and a valid MID). Records with `mmsi_valid = false` include net buoys and markers, not
+only vessels.
+
+Result on 17.8 M rows: 7 headings set to null; 132 positions fixed, 548 edge spikes, 524 jumps; 148 SOG values
+fixed, 320 set aside; 3,867 frozen-position rows; 96,860 rows outside the study area; 2,417 vessels, 38 with an
+invalid MMSI (124,990 rows). Summary: `reports/prep_03/summary_clean.json`.

@@ -1,8 +1,18 @@
-# Preprocessing step 3: position and speed spikes on the thinned (10-minute) data.
-run_id: prep_03_spikes
+# Preprocessing step 3: clean the thinned (10-minute) data.
+# Order: field validity -> position/speed spikes -> study-area flag on final positions -> vessel table.
+run_id: prep_03_clean
 input_dir: thin_10min           # from prep_01 (under work_root)
-output_dir: clean_10min         # result (under work_root); input is not modified
+output_dir: clean_10min         # track result (under work_root); input is not modified
+vessel_table: vessels.parquet   # one row per vessel (under work_root)
 
+# --- field validity ---------------------------------------------------------------------------------------------
+# Study area. Positions outside are valid (vessels travel beyond it) and are only flagged (in_study_area = false).
+study_area: {lat_min: 53.0, lat_max: 60.0, lon_min: 0.0, lon_max: 16.0}
+# AIS dimension fields: values at or above these are the fields' maximum codes, not measurements (ITU-R M.1371-6).
+max_length_m: 511
+max_width_m: 126
+
+# --- spikes -----------------------------------------------------------------------------------------------------
 # A fishing vessel above this speed is not plausible. Chosen from the data: 99.99% of reported SOG is <= 20.7 kn
 # and 99.99% of speeds computed from consecutive 10-minute positions are <= 24.5 kn (measured 2026-12-02).
 max_speed_kn: 30

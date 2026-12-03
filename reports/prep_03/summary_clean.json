@@ -1,28 +1,72 @@
 {
-  "max_speed_kn": 30,
-  "neighbour_max_gap_min": 30,
   "rows": 17842630,
-  "pos_flag": {
-    "edge_spike": 548,
-    "fixed_spike": 132,
-    "jump": 524
+  "track_columns": [
+    "timestamp",
+    "mmsi",
+    "mobile_type",
+    "lat",
+    "lon",
+    "nav_status",
+    "sog",
+    "cog",
+    "heading",
+    "rot",
+    "n_in_window",
+    "n_copies",
+    "n_positions",
+    "dup_spread_m",
+    "dup_conflict",
+    "lat_orig",
+    "lon_orig",
+    "sog_orig",
+    "pos_flag",
+    "sog_flag",
+    "frozen_pos",
+    "in_study_area"
+  ],
+  "validity": {
+    "heading_360_510_nulled": 7,
+    "rows_outside_study_area": 96860
   },
-  "sog_flag": {
-    "high": 320,
-    "fixed_spike": 148
+  "spikes": {
+    "max_speed_kn": 30,
+    "neighbour_max_gap_min": 30,
+    "pos_flag": {
+      "edge_spike": 548,
+      "jump": 524,
+      "fixed_spike": 132
+    },
+    "sog_flag": {
+      "fixed_spike": 148,
+      "high": 320
+    },
+    "frozen_pos_rows": 3867,
+    "dup_conflict_rows_by_pos_flag": {
+      "edge_spike": 14,
+      "fixed_spike": 7,
+      "None": 1934,
+      "jump": 5
+    },
+    "fixed_spike_shift_km_quantiles": {
+      "0.5": 59.42884318369107,
+      "0.9": 4543.37700992913,
+      "1.0": 6974.492092154726
+    }
   },
-  "frozen_pos_rows": 3867,
-  "dup_conflict_rows": 1960,
-  "dup_conflict_rows_by_pos_flag": {
-    "fixed_spike": 7,
-    "jump": 5,
-    "edge_spike": 14,
-    "None": 1934
-  },
-  "fixed_spike_shift_km_quantiles": {
-    "0.5": 59.42884318369107,
-    "0.9": 4543.37700992913,
-    "1.0": 6974.492092154726
+  "vessel_table": {
+    "vessels": 2417,
+    "mmsi_invalid": 38,
+    "rows_of_invalid_mmsi": 124990,
+    "vessels_with_several_values": {
+      "name": 546,
+      "callsign": 95,
+      "imo": 14,
+      "ship_type": 50,
+      "length": 252,
+      "width": 208,
+      "mobile_type": 204
+    },
+    "vessels_without_valid_length": 80
   },
   "by_year": [
     {
@@ -134,5 +178,5 @@
       "sog_flagged": 87
     }
   ],
-  "seconds": 166
+  "seconds": 77
 }
