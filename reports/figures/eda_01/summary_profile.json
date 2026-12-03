@@ -237,34 +237,6 @@
       "q75": "22.0",
       "count": 1328920831,
       "null_percentage": "4.21"
-    },
-    {
-      "column_name": "filename",
-      "column_type": "VARCHAR",
-      "min": "C:/Users/SERRA/OneDrive/Desktop/stajyer_paketi_2026-11-19/03_veri/ais_danimarka/2006/aisdk-2006-05.parquet",
-      "max": "C:/Users/SERRA/OneDrive/Desktop/stajyer_paketi_2026-11-19/03_veri/ais_danimarka/2026/aisdk-2026-07-19.parquet",
-      "approx_unique": 998,
-      "avg": null,
-      "std": null,
-      "q25": null,
-      "q50": null,
-      "q75": null,
-      "count": 1328920831,
-      "null_percentage": "0.00"
-    },
-    {
-      "column_name": "filename_1",
-      "column_type": "VARCHAR",
-      "min": "C:/Users/SERRA/OneDrive/Desktop/stajyer_paketi_2026-11-19/03_veri/ais_danimarka/2006/aisdk-2006-05.parquet",
-      "max": "C:/Users/SERRA/OneDrive/Desktop/stajyer_paketi_2026-11-19/03_veri/ais_danimarka/2026/aisdk-2026-07-19.parquet",
-      "approx_unique": 998,
-      "avg": null,
-      "std": null,
-      "q25": null,
-      "q50": null,
-      "q75": null,
-      "count": 1328920831,
-      "null_percentage": "0.00"
     }
   ],
   "categorical_counts": {
