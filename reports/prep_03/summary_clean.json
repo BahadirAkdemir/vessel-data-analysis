@@ -33,18 +33,18 @@
     "neighbour_max_gap_min": 30,
     "pos_flag": {
       "edge_spike": 548,
-      "jump": 524,
-      "fixed_spike": 132
+      "fixed_spike": 132,
+      "jump": 524
     },
     "sog_flag": {
       "fixed_spike": 148,
       "high": 320
     },
-    "frozen_pos_rows": 3867,
+    "frozen_pos_rows": 3381,
     "dup_conflict_rows_by_pos_flag": {
+      "None": 1934,
       "edge_spike": 14,
       "fixed_spike": 7,
-      "None": 1934,
       "jump": 5
     },
     "fixed_spike_shift_km_quantiles": {
@@ -178,5 +178,5 @@
       "sog_flagged": 87
     }
   ],
-  "seconds": 77
+  "seconds": 411
 }

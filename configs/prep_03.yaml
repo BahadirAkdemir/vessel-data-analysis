@@ -21,7 +21,8 @@ max_speed_kn: 30
 # A longer silence is a real gap; points on its two sides are not used to correct each other.
 neighbour_max_gap_min: 30
 
-# Positions that do not move for this many consecutive points while SOG says the vessel moves are counted as
-# possibly frozen (reported only, no action in this step).
+# Frozen (stale) positions: a run of at least this many identical consecutive positions while SOG >= frozen_min_sog_kn.
+# In checked samples the raw 10 s data repeats the same position too, with few messages: the device resends its
+# last fix. The first point of a run is kept as the real fix; the repeats get frozen_pos = true (not measurements).
 frozen_min_points: 3
 frozen_min_sog_kn: 1.0

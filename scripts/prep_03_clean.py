@@ -62,8 +62,10 @@ for (path,), part in res.partition_by("src_file", as_dict=True).items():
 
 
 # --- summary -----------------------------------------------------------------------------------------------------
-def counts(col):
-    return {k: int(v) for k, v in res[col].value_counts().drop_nulls(col).iter_rows()}
+def counts(col, frame=None):
+    """Value counts as a dict with keys in a fixed (sorted) order, so reruns give identical summaries."""
+    vc = (res if frame is None else frame)[col].value_counts().with_columns(pl.col(col).cast(pl.Utf8).fill_null("None"))
+    return {k: int(v) for k, v in vc.sort(col).iter_rows()}
 
 
 fixed = res.filter(pl.col("pos_flag") == "fixed_spike")
@@ -78,11 +80,10 @@ summary = {
     },
     "spikes": {
         "max_speed_kn": cfg["max_speed_kn"], "neighbour_max_gap_min": cfg["neighbour_max_gap_min"],
-        "pos_flag": counts("pos_flag"),
-        "sog_flag": counts("sog_flag"),
+        "pos_flag": {k: v for k, v in counts("pos_flag").items() if k != "None"},
+        "sog_flag": {k: v for k, v in counts("sog_flag").items() if k != "None"},
         "frozen_pos_rows": int(res["frozen_pos"].sum()),
-        "dup_conflict_rows_by_pos_flag": {str(k): int(v) for k, v in
-                                          res.filter(pl.col("dup_conflict"))["pos_flag"].value_counts().iter_rows()},
+        "dup_conflict_rows_by_pos_flag": counts("pos_flag", res.filter(pl.col("dup_conflict"))),
         # geodesic distance between the original spike position and its corrected position
         "fixed_spike_shift_km_quantiles": {str(q): float(np.quantile(shift_km, q)) for q in (0.5, 0.9, 1.0)}
         if fixed.height else {},

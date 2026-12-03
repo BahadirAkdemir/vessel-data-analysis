@@ -14,7 +14,9 @@ Rules (speeds in knots, distances geodesic on WGS-84):
   * SOG, single spike: SOG > vmax while both neighbours are <= vmax. Replaced by the mean of the two neighbours;
     sog_flag = "fixed_spike"; original kept.
   * SOG, high: any other SOG > vmax; sog_flag = "high" (set aside, not changed).
-  * Frozen position (report only): >= frozen_min_points consecutive identical positions while SOG >= frozen_min_sog.
+  * Frozen (stale) position: a run of >= frozen_min_points consecutive identical positions while SOG >= frozen_min_sog
+    (the device repeats its last fix). frozen_pos = true on the repeats only; the first point (the last real fix)
+    stays unflagged. Values are not changed; flagged repeats are not new measurements.
 No row is removed.
 """
 import numpy as np
@@ -100,14 +102,14 @@ def handle_spikes(df: pl.DataFrame, vmax_kn: float, neighbour_max_s: float,
     sog_flag[sog_single] = "fixed_spike"
     sog_new = np.where(sog_single, (sog_p + sog_n) / 2, sog)
 
-    # frozen positions (report only): run of identical positions while SOG says moving
+    # frozen (stale) positions: the device repeats its last fix while SOG says the vessel moves. The first point
+    # of such a run is the last real fix and stays unflagged; only the repeats are flagged (not new measurements).
     same_as_prev = has_p & (d["lat"].to_numpy() == d["lat_p"].to_numpy()) & (d["lon"].to_numpy() == d["lon_p"].to_numpy())
     moving = sog >= frozen_min_sog_kn
     step = same_as_prev & moving                       # this point repeats the previous position while moving
-    run_id = np.cumsum(~step)                          # a run = one point followed by its repeating steps
+    run_id = np.cumsum(~step)                          # a run = one real fix followed by its repeats
     n_steps = pl.DataFrame({"r": run_id, "s": step}).select(pl.col("s").sum().over("r")).to_series().to_numpy()
-    starts_run = np.concatenate([step[1:], [False]])   # the point whose next point repeats it
-    frozen = (n_steps + 1 >= frozen_min_points) & (step | starts_run)
+    frozen = (n_steps + 1 >= frozen_min_points) & step
 
     return (d.select(df.columns)
              .with_columns(lat_orig=pl.when(pl.Series(single)).then(pl.col("lat")),

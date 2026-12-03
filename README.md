@@ -116,7 +116,7 @@ Result: 30.7% of kept rows had same-second copies, 0.26% had copies at different
 ### Step 3: clean (`prep_03`)
 
 ```bash
-python scripts/prep_03_clean.py          # -> <work_root>/clean_10min/<year>/*.parquet + <work_root>/vessels.parquet (~1-2 min)
+python scripts/prep_03_clean.py          # -> <work_root>/clean_10min/<year>/*.parquet + <work_root>/vessels.parquet (a few minutes)
 ```
 
 Settings: `configs/prep_03.yaml`. The steps run in this order; no row is removed.
@@ -132,6 +132,8 @@ Settings: `configs/prep_03.yaml`. The steps run in this order; no row is removed
    every message, are stored once per vessel in `vessels.parquet`. Columns that can be derived are not stored:
    `window_start` = timestamp truncated to 10 minutes; `is_fishing` = `nav_status == "Engaged in fishing"`.
 
+A position is usable as a measurement when `pos_flag` is null or `fixed_spike` and `frozen_pos` is false.
+
 Track columns added by this step:
 
 | Column | Value | Meaning |
@@ -141,7 +143,7 @@ Track columns added by this step:
 | | `jump` | Any other implausible move; set aside, not changed |
 | `sog_flag` | `fixed_spike` | Isolated SOG spike; replaced by the mean of the two neighbours (original in `sog_orig`) |
 | | `high` | Other SOG above the limit; set aside |
-| `frozen_pos` | `true` | Position unchanged for 3+ points while SOG >= 1 kn (reported only) |
+| `frozen_pos` | `true` | Stale position: repeats the previous fix while SOG >= 1 kn, in a run of 3+ identical points. The first point of the run (the last real fix) is not flagged. Not a new measurement; treat as missing |
 | `in_study_area` | `false` | Final position outside the study box from the config |
 
 Vessel table (`vessels.parquet`, one row per MMSI): most frequent name, call sign, IMO, ship type and device
@@ -151,5 +153,5 @@ counts of distinct values seen; `first_seen`, `last_seen`, `n_rows`; `mid`, `fla
 only vessels.
 
 Result on 17.8 M rows: 7 headings set to null; 132 positions fixed, 548 edge spikes, 524 jumps; 148 SOG values
-fixed, 320 set aside; 3,867 frozen-position rows; 96,860 rows outside the study area; 2,417 vessels, 38 with an
+fixed, 320 set aside; 3,381 stale repeats in 486 frozen runs; 96,860 rows outside the study area; 2,417 vessels, 38 with an
 invalid MMSI (124,990 rows). Summary: `reports/prep_03/summary_clean.json`.
