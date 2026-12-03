@@ -1117,7 +1117,7 @@ sources:
     method: 'ITU index page lists M.1371-6 (02/2026) as in force; English PDF downloaded from
       https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.1371-6-202602-I!!PDF-E.pdf and its text read (156 pages)'
     checked_on: '2026-12-02'
-    notes: 'Used in EDA-01 (reports/eda_01_ekip_raporu.pdf) to check field codes: Table 46 (ROT ±126 =
+    notes: 'Used in EDA-01 (reports/teknik_analiz.pdf) to check field codes: Table 46 (ROT ±126 =
       708 deg/min or higher, ±127 no TI, -128 n/a; SOG 1023 n/a, 1022 = 102.2 kn or higher; COG 3600 n/a; heading
       511 n/a, 360-510 not used) and Tables 1-2 (Class A 10 s at 0-14 kn, Class B CS 30 s above 2 kn). The meaning
       of dimension value 511 is given in Figure 38 and could not be checked from the text. Licence/redistribution

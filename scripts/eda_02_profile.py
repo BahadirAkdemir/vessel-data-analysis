@@ -24,7 +24,7 @@ glob = (AIS_DIR / "*" / "*.parquet").as_posix()
 
 con = duckdb.connect()
 con.execute(f"SET memory_limit = '{cfg['duckdb_memory_limit']}'")  # per machine, see configs/eda_01.yaml
-con.execute(f"CREATE VIEW ais AS SELECT *, filename FROM read_parquet('{glob}', filename = true)")
+con.execute(f"CREATE VIEW ais AS SELECT * FROM read_parquet('{glob}')")
 
 
 def save(name: str, sql: str):
@@ -132,7 +132,8 @@ mmsi_mid = save("mmsi_country_prefix", """
     FROM ais GROUP BY 1 ORDER BY vessels DESC""")
 
 summary = {
-    "summarize": summ.to_dicts(),
+    # local file paths are never written to the summary (an older cached summarize table may still hold them)
+    "summarize": summ.filter(~pl.col("column_name").str.starts_with("filename")).to_dicts(),
     "categorical_counts": cats,
     "range_checks": checks,
     "n_vessels": per_vessel.height,

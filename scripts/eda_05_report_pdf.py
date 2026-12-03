@@ -1,4 +1,4 @@
-"""EDA step 5 - build the EDA-01 report (Turkish) as a PDF: reports/eda_01_ekip_raporu.pdf.
+"""EDA step 5 - build the EDA-01 report (Turkish) as a PDF: reports/teknik_analiz.pdf.
 
 The text is in report_team.py, the shared tables in report_common.py. Every number is read from the summary
 JSON / Parquet files written by steps 1-3, so the report cannot drift away from the data. Re-run the whole
@@ -257,5 +257,5 @@ def build_pdf(build_story, out, title, footer_label):
 if __name__ == "__main__":
     import report_team
 
-    build_pdf(report_team.build_story, REPORTS_DIR / "eda_01_ekip_raporu.pdf",
+    build_pdf(report_team.build_story, REPORTS_DIR / "teknik_analiz.pdf",
               "Danimarka AIS Balıkçı Gemisi Verisi - Veri Tanıma Raporu (EDA-01)", "EDA-01 · Veri tanıma raporu")

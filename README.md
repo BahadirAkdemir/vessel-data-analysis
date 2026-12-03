@@ -72,7 +72,7 @@ python scripts/eda_01_inventory.py      # file inventory and schema (seconds)
 python scripts/eda_02_profile.py        # column profile over all rows (long: tens of minutes)
 python scripts/eda_03_distributions.py  # distributions on every 7th day (~5 min)
 python scripts/eda_04_figures.py        # figures -> reports/figures/eda_01/
-python scripts/eda_05_report_pdf.py     # report -> reports/eda_01_ekip_raporu.pdf
+python scripts/eda_05_report_pdf.py     # report -> reports/teknik_analiz.pdf
 ```
 
 Windows only: if Turkish characters look broken in the console, run `$env:PYTHONIOENCODING = "utf-8"` first.
