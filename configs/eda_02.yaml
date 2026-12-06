@@ -1,7 +1,7 @@
 # Settings for the second, deeper exploratory analysis (EDA-02): data quality in depth, vessel activity, seasons,
 # depth, behaviour stability, stops, routes and traffic. Inputs: raw sample days (quality) and the clean layer
 # (prep_03: clean_10min + vessels.parquet).
-run_id: eda_02_deep   # work dir and figure folder (C:/ais_work/eda_02 is used by EDA-01 step 2)
+run_id: eda_02_deep   # work dir and figure folder (<work_root>/eda_02 is used by EDA-01 step 2)
 seed: 42
 
 # Raw-data checks use the same systematic sample as EDA-01: one day every 7 days over the continuous period.

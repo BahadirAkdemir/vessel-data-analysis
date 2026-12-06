@@ -98,7 +98,8 @@ def git_state():
 def render(story, out, title, footer_label):
     """Write the list of flowables `story` to the PDF file `out` with a page footer."""
     doc = SimpleDocTemplate(str(out), pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm,
-                            topMargin=1.8 * cm, bottomMargin=1.8 * cm, title=title)
+                            topMargin=1.8 * cm, bottomMargin=1.8 * cm, title=title, subject=title,
+                            author="AIS yörünge imputasyonu proje ekibi", creator="vessel-data-analysis")
 
     def footer(canvas, doc_):
         canvas.saveState()

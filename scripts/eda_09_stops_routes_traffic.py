@@ -118,7 +118,8 @@ per_vessel = trips.group_by("mmsi").agg(trips=pl.len(), pairs=pl.col("pair").n_u
                                         top_pair_share=pl.col("pair").value_counts().struct.field("count").max() / pl.len())
 top_pairs = (trips.group_by("pair").agg(trips=pl.len(), vessels=pl.col("mmsi").n_unique()).sort("trips", descending=True)
                   .head(10))
-cname = {r["cluster"]: (r["label"] or f"({r['lat']:.2f}, {r['lon']:.2f})") for r in cl.iter_rows(named=True)}
+cname = {r["cluster"]: (r["label"] or f"{r['lat']:.2f}° K, {r['lon']:.2f}° D".replace(".", ","))  # Turkish decimals
+         for r in cl.iter_rows(named=True)}
 top_pairs = top_pairs.with_columns(route=pl.col("pair").map_elements(
     lambda s: " ↔ ".join(cname[int(x)] for x in s.split("-")), return_dtype=pl.Utf8))
 same_port = (ps_.with_columns(to=pl.col("cluster").shift(-1).over("mmsi")).filter(pl.col("to").is_not_null())

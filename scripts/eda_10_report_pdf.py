@@ -34,10 +34,16 @@ def p(x, d=1):
     return "%" + n(100 * x, d)
 
 
+def pos(lat, lon):
+    return f"{n(lat, 2)}° K, {n(lon, 2)}° D"
+
+
 def fig(name, w=17):
     return image(FIG, name, w)
 
 
+AY_FULL = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım",
+           "Aralık"]
 AY = ["", "Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
 
 
@@ -60,7 +66,7 @@ def story():
     tr = r["trips"]
     bullets = [
         "Kodlu (sentinel) değerler: ITU-R M.1371'in “bilgi yok” kodları ayıklandı. Veri sağlayıcı SOG, COG ve "
-        "heading kodlarını zaten boşaltmış; biz ayrıca ROT ±708,7 ve tanımsız seyir durumu kodlarını boşalttık. "
+        "heading kodlarını zaten boşaltmış; bu çalışmada ayrıca ROT ±708,7 ve tanımsız seyir durumu kodları boşaltıldı. "
         "“Kapanmadan önce yüksek hız yazılıyor” varsayımı veride genel bir desen olarak <b>görülmedi</b>.",
         f"Eksiklik rastgele değil, yapısal: Class B cihazlarda ROT {p(M['share_by_column_and_device']['Class B']['rot'])} "
         "boş (mesaj tipinde bu alan yok). Heading boşsa ROT da neredeyse her zaman boş; boy ve en birlikte eksik.",
@@ -90,16 +96,16 @@ def story():
           "M.1371 tavsiyesinden ve veri paketinin sözlüğünden alındı."))
     nulled = V["sentinel_values_nulled"]
     add(table([
-        ["Alan", "Kod", "Anlamı", "Kim uyguluyor", "Etkilenen (10 dk katmanı)"],
+        ["Alan", "Kod", "Anlamı", "Uygulayan", "Etkilenen (10 dk katmanı)"],
         ["SOG", "102,3 kn", "hız bilgisi yok", "veri sağlayıcı (SOG'u boş satırlar pakete alınmamış)", "—"],
         ["COG", "≥ 360°", "rota bilgisi yok", "veri sağlayıcı", "—"],
-        ["Heading", "511; 360–510", "yok / kullanılmamalı", "sağlayıcı 511'i; biz 360–510'u boşaltıyoruz", n(nulled["heading"])],
-        ["ROT", "±708,7 °/dk (kod ±126)", "dönüş hızı ölçülmedi, yalnız yön", "biz (prep_03)", n(nulled["rot"])],
-        ["Seyir durumu", "9–13 ayrılmış, 15", "tanımlı değil", "biz (prep_03)", n(nulled["nav_status"])],
-        ["Enlem / boylam", "91 / 181, (0,0)", "konum yok", "biz: pos_flag = invalid", n(V["invalid_positions"])],
+        ["Heading", "511; 360–510", "yok / kullanılmamalı", "511: veri sağlayıcı; 360–510: prep_03", n(nulled["heading"])],
+        ["ROT", "±708,7 °/dk (kod ±126)", "dönüş hızı ölçülmedi, yalnız yön", "prep_03", n(nulled["rot"])],
+        ["Seyir durumu", "9–13 ayrılmış, 15", "tanımlı değil", "prep_03", n(nulled["nav_status"])],
+        ["Enlem / boylam", "91 / 181, (0,0)", "konum yok", "prep_03 (pos_flag = invalid)", n(V["invalid_positions"])],
     ], [2.3, 3.0, 3.6, 4.6, 3.5]))
     add(Spacer(1, 4))
-    add(P("ROT ±708,7 ham veride 79 satırda var; seyreltmeden sonra kalmıyor. Seyir durumu kodlarından “Reserved” "
+    add(P("ROT ±708,7 ham veride 79 satırda bulunuyor; seyreltilmiş katmanda bulunmuyor. Seyir durumu kodlarından “Reserved” "
           "olanlar (HSC, WIG vb.) ve “Unknown value” balıkçı gemisi için bilgi taşımadığından boşaltıldı; satır silinmedi."))
     sl = q["silence_test"]
     add(P("Varsayım testi: gemi kapanmadan önce yüksek hız mı yazıyor?", "h2"))
@@ -252,7 +258,7 @@ def story():
           f"{p(w['bagis']['True']['fishing_share'])}, dışında {p(w['bagis']['False']['fishing_share'])}. Danimarka verisiyle "
           "kurulan değerlendirme, BAGİS'e taşınırken bu sezon penceresiyle de ayrıca raporlanmalı."))
     add(P("Çaça (sprat) kotası Temmuz–Haziran yılına göre belirlenir (BK–AB–Norveç 2026 anlaşma kaydı). Danimarka "
-          "Balıkçılık Ajansı (LFST) ayrıca anlık bölge kapatmaları (real-time closures) yayımlıyor; bu kapatmalar mevsimsel "
+          "Tarım ve Balıkçılık Ajansı (LFST) ayrıca anlık bölge kapatmaları (real-time closures) yayımlıyor; bu kapatmalar mevsimsel "
           "desenin bir kısmını açıklayabilir ama bu çalışmada tek tek eşleştirilmedi."))
     add(fig("s1_aylik_faaliyet", 15))
     add(fig("s2_bolge_ay", 15))
@@ -263,7 +269,7 @@ def story():
     add(P("7. Aynı geminin davranışı yıllar içinde değişiyor mu?", "h1"))
     add(P(f"Soru: bir geminin geçmiş yıllarından bugünü tahmin edebilir miyiz? Aynı takvim ayları "
           f"({', '.join(AY[m] for m in st['months'])}) {', '.join(str(y) for y in st['years'])} yıllarında karşılaştırıldı "
-          f"({st['vessel_years']} gemi-yıl). Üç test yapıldı:"))
+          f"({n(st['vessel_years'])} gemi-yıl). Üç test yapıldı:"))
     add(P(f"• <b>Kapsama</b>: geminin geçen yıl avlandığı {n(cfg['grid_deg'], 1)}° hücreleri (medyan K = {n(cov['median_cells_k'])}) "
           f"bu yılki avcılık noktalarını medyan {p(cov['median_own_history'], 0)} oranında kapsıyor. Adil kıyas için filonun "
           f"en yoğun K hücresi (aynı sayıda hücre) kullanıldığında bu oran medyan {p(cov['median_rest_of_fleet'], 0)}. "
@@ -302,8 +308,8 @@ def story():
     sh_ = dd["fishing_share_shallower_than"]
     add(P(f"Avcılık derinliği medyanı {n(bs['avcılık']['0.5'], 0)} m. Bölgeye göre: " +
           ", ".join(f"{x['region']} {n(x['median_depth'], 0)} m" for x in dd["fishing_by_region"]) + ". "
-          f"Mevsimsel kayma var: avcılık derinliği {AY[deepest['month']]} ayında en derin "
-          f"({n(deepest['median_depth'], 0)} m), {AY[shallowest['month']]} ayında en sığ ({n(shallowest['median_depth'], 0)} m). "
+          f"Mevsimsel kayma var: avcılık derinliği {AY_FULL[deepest['month']]} ayında en derin "
+          f"({n(deepest['median_depth'], 0)} m), {AY_FULL[shallowest['month']]} ayında en sığ ({n(shallowest['median_depth'], 0)} m). "
           f"20 m'den sığ avcılık noktalarının payı {p(sh_['<20 m'])}. Derinlik, bir boşluğun içinde geminin hangi "
           "bölgeden geçeceğini kısıtlayan bir yan bilgi olarak (örneğin rota grafiğinde ağırlık) kullanılabilir."))
     add(fig("d1_derinlik_durum", 15))
@@ -321,7 +327,7 @@ def story():
           f"durak, {n(so['vessels'])} gemi; süre medyanı {n(so['hours_quantiles']['0.5'], 1)} saat "
           f"(p90 {n(so['hours_quantiles']['0.9'], 1)} saat)."))
     add(P(f"<b>Liman / açık deniz</b>: her durak kendi konumunun EMODnet yüksekliğine göre ayrıldı (≥ "
-          f"{n(cfg['port_min_elevation_m'], 0)} m ise liman). Her tür kendi içinde {n(cfg['stop_grid_deg'], 2)}° hücrelere "
+          f"{n(cfg['port_min_elevation_m'], 0).replace('-', '−')} m ise liman). Her tür kendi içinde {n(cfg['stop_grid_deg'], 2)}° hücrelere "
           f"oturtulup bitişik hücreler birleştirildi; yalnız en az {cfg['stop_cell_min_stops']} durak içeren hücreler "
           "katıldı, böylece seyrek duraklar uzak limanları birbirine zincirleyemiyor. Sonuç: "
           f"{cl['ports']} liman ve {cl['offshore']} açık deniz kümesi; limandaki durak payı {p(so['share_in_ports'], 0)}. "
@@ -329,7 +335,7 @@ def story():
           f"{n(cl['largest_span_deg']['lon'], 1)}° boylam) çünkü bunlar tek bir nokta değil, gemilerin durup sürüklendiği "
           "alanlar."))
     add(table([["Ad (yaklaşık, doğrulanmadı)", "Tür", "Durak", "Gemi", "Konum", "Medyan süre (sa)"]] +
-              [[x["label"] or "—", x["kind"], n(x["stops"]), x["vessels"], f"{n(x['lat'], 2)}, {n(x['lon'], 2)}",
+              [[x["label"] or "—", x["kind"], n(x["stops"]), x["vessels"], pos(x["lat"], x["lon"]),
                 n(x["hours_median"], 1)] for x in cl["top"][:10]], [4.0, 3.2, 1.8, 1.4, 3.4, 3.0]))
     add(Spacer(1, 4))
     add(P(f"<b>Mevsimsel duraklar</b>: açık deniz duraklarının payı kışın düşük (Aralık "
@@ -339,7 +345,7 @@ def story():
     add(P(f"<b>Seferler ve rotalar</b>: aynı geminin iki farklı limandaki ardışık durağı bir sefer sayıldı (en çok "
           f"30 gün). Ardışık iki liman durağının aynı limanda olma oranı {p(tr['share_consecutive_port_stops_in_same_port'], 0)}: "
           f"balıkçı gemileri çoğunlukla çıktıkları limana dönüyor. Farklı limanlar arasında {n(tr['count'])} sefer "
-          f"({tr['vessels']} gemi) var; geminin daha önce kullandığı bir liman çiftini tekrarlama oranı "
+          f"({tr['vessels']} gemi) bulunuyor; geminin daha önce kullandığı bir liman çiftini tekrarlama oranı "
           f"{p(tr['share_repeating_an_earlier_pair_of_same_vessel'], 0)}. Medyan gemi yalnız {n(tr['vessel_median_distinct_pairs'])} "
           f"farklı liman çifti kullanıyor; en sık çiftinin seferleri içindeki payı medyan {p(tr['vessel_median_top_pair_share'], 0)}."))
     add(table([["Liman çifti (yön birleşik)", "Sefer", "Gemi"]] +
@@ -347,9 +353,9 @@ def story():
     add(Spacer(1, 4))
     b0 = r["traffic"]["busiest_cells"][0]
     add(P(f"<b>Trafik yoğunluğu</b>: her {n(cfg['grid_deg'], 1)}° hücre için günde kaç farklı gemi bulunduğu "
-          f"({r['traffic']['days']} gün ortalaması). En yoğun hücrenin merkezi ({n(b0['lat'], 2)}, "
-          f"{n(b0['lon'], 2)}): günde ortalama {n(b0['vessels_per_day'], 1)} gemi. Yalnız seyir noktalarıyla çizilen harita "
-          "limanlar ile avlanma alanları arasındaki geçiş hatlarını gösteriyor. Bu yoğunluk, AGENTS.md'deki boşluk "
+          f"({r['traffic']['days']} gün ortalaması). En yoğun hücrenin merkezi {pos(b0['lat'], b0['lon'])}: "
+          f"günde ortalama {n(b0['vessels_per_day'], 1)} gemi. Yalnız seyir noktalarıyla çizilen harita "
+          "limanlar ile avlanma alanları arasındaki geçiş hatlarını gösteriyor. Bu yoğunluk, proje kurallarındaki boşluk "
           "rejimi raporlamasında “trafik yoğunluğu” ekseni olarak kullanılabilir."))
     add(fig("r1_duraklar", 14))
     add(fig("r2_acik_deniz_durak_ay", 13))

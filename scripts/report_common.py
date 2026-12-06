@@ -6,7 +6,6 @@ the same values.
 """
 from types import SimpleNamespace
 
-from ais_eda.paths import WORK_ROOT
 
 
 def ctx(g):
@@ -216,7 +215,7 @@ def provenance_rows(c):
         ["Ortam", "Python 3.12.10; requirements.txt / requirements-lock.txt (polars 2.2.0, duckdb 2.0.1, pyarrow 26.0.1, "
                   "pyproj 3.8.0)."],
         ["Tekrar üretilebilirlik", "Zincir 02.12.2026'da sıfırdan yeniden çalıştırıldı; rapordaki değerler birebir aynı çıktı."],
-        ["Ara çıktılar", f"{WORK_ROOT.as_posix()}/eda_01, eda_02, eda_03 (paths.yaml: work_root)."],
+        ["Ara çıktılar", "&lt;work_root&gt;/eda_01, eda_02, eda_03 (work_root: configs/paths.yaml)."],
     ]
 
 
