@@ -1,12 +1,15 @@
 """Preprocessing step 3 - clean the thinned data.
 
 Order of operations (rules in src/ais_eda/validity.py and src/ais_eda/spikes.py):
-  1. field validity: heading 360-510 -> null
+  1. field validity: sentinel codes that are not measurements -> null (heading 360-510, |rot| >= 708.7,
+     reserved / "not defined" nav_status); impossible positions get pos_flag = "invalid"
   2. position and speed spikes: isolated spikes fixed, others flagged; frozen positions reported
-     then the in_study_area scope flag, on the final (corrected) positions
+     then, on the final (corrected) positions: the in_study_area scope flag, seabed depth_m and the on_land flag
+     (src/ais_eda/depth.py; on_land only if no sea cell lies within land_margin_cells)
   3. normalisation: static vessel attributes go to ONE vessel table instead of being repeated on every row;
      columns that can be derived from others are not stored:
        window_start = timestamp truncated to 10 minutes,  is_fishing = (nav_status == "Engaged in fishing")
+     the vessel table also gets activity statistics and identity-consistency flags (src/ais_eda/vessel_profile.py)
 
 Vessels are processed in independent groups (all rules work within one vessel, so grouping by MMSI does not change
 the result) to keep memory low. Days are linked across file boundaries.
@@ -18,15 +21,18 @@ Output: <work_root>/<output_dir>/<year>/<same file name>        (cleaned track r
 """
 import json
 import time
+from datetime import date
 from pathlib import Path
 
 import numpy as np
 import polars as pl
 from pyproj import Geod
 
-from ais_eda.paths import REPORTS_DIR, WORK_ROOT, load_config, work_dir
+from ais_eda.depth import DepthSampler
+from ais_eda.paths import RAW_ROOT, REPORTS_DIR, WORK_ROOT, load_config, work_dir
 from ais_eda.spikes import handle_spikes
-from ais_eda.validity import STATIC_COLS, apply_row_validity, build_vessel_table, flag_study_area
+from ais_eda.validity import STATIC_COLS, apply_row_validity, build_vessel_table, flag_study_area, invalid_position
+from ais_eda.vessel_profile import activity_stats, identity_counts, identity_flags
 
 N_GROUPS = 8
 DERIVABLE_COLS = ["window_start", "is_fishing"]
@@ -39,16 +45,32 @@ rep.mkdir(parents=True, exist_ok=True)
 spike_args = dict(vmax_kn=cfg["max_speed_kn"], neighbour_max_s=cfg["neighbour_max_gap_min"] * 60,
                   frozen_min_points=cfg["frozen_min_points"], frozen_min_sog_kn=cfg["frozen_min_sog_kn"])
 
+depth = DepthSampler(RAW_ROOT / cfg["bathymetry_dir"], cfg["land_margin_cells"])
+
+
+def add_depth(df: pl.DataFrame) -> pl.DataFrame:
+    d, land = depth.sample(df["lat"].to_numpy(), df["lon"].to_numpy())
+    return df.with_columns(depth_m=pl.Series(d).fill_nan(None).cast(pl.Float32), on_land=pl.Series(land))
+
+
 t0 = time.time()
 lf = pl.scan_parquet(str(src / "*" / "*.parquet"), include_file_paths="src_file")
-tracks, vessels, heading_nulled = [], [], 0
+tracks, vessels = [], []
+nulled = {"heading": 0, "rot": 0, "nav_status": 0}
+cont_start = date.fromisoformat(cfg["continuous_period_start"])
 for g in range(N_GROUPS):
     chunk = lf.filter(pl.col("mmsi") % N_GROUPS == g).collect()
-    vessels.append(build_vessel_table(chunk, cfg["max_length_m"], cfg["max_width_m"]))
     checked = apply_row_validity(chunk)
-    heading_nulled += int((chunk["heading"].is_not_null() & checked["heading"].is_null()).sum())
+    for c in nulled:
+        nulled[c] += int((chunk[c].is_not_null() & checked[c].is_null()).sum())
     cleaned = handle_spikes(checked, **spike_args)
-    tracks.append(flag_study_area(cleaned, cfg["study_area"]).drop(STATIC_COLS + DERIVABLE_COLS))
+    cleaned = cleaned.with_columns(pos_flag=pl.when(invalid_position(cleaned)).then(pl.lit("invalid"))
+                                             .otherwise(pl.col("pos_flag")))
+    vt = (build_vessel_table(chunk, cfg["max_length_m"], cfg["max_width_m"])
+          .join(activity_stats(chunk, cont_start), on="mmsi", how="left")
+          .join(identity_counts(cleaned, cfg["max_length_m"]), on="mmsi", how="left"))
+    vessels.append(identity_flags(vt, cfg["identity"]))
+    tracks.append(add_depth(flag_study_area(cleaned, cfg["study_area"])).drop(STATIC_COLS + DERIVABLE_COLS))
 res = pl.concat(tracks)
 vessel_table = pl.concat(vessels).sort("mmsi")
 vessel_table.write_parquet(WORK_ROOT / cfg["vessel_table"])
@@ -75,8 +97,16 @@ summary = {
     "rows": res.height,
     "track_columns": res.drop("src_file").columns,
     "validity": {
-        "heading_360_510_nulled": heading_nulled,
+        "sentinel_values_nulled": nulled,
+        "invalid_positions": int((res["pos_flag"] == "invalid").sum()),
         "rows_outside_study_area": int((~res["in_study_area"]).sum()),
+    },
+    "depth": {
+        "land_margin_cells": cfg["land_margin_cells"],
+        "rows_without_tile": int(res["depth_m"].is_null().sum()),
+        "rows_positive_value": int((res["depth_m"] > 0).sum()),
+        "rows_on_land": int(res["on_land"].sum()),
+        "on_land_by_moving": counts("moving", res.filter(pl.col("on_land")).with_columns(moving=pl.col("sog") >= 0.5)),
     },
     "spikes": {
         "max_speed_kn": cfg["max_speed_kn"], "neighbour_max_gap_min": cfg["neighbour_max_gap_min"],
@@ -95,6 +125,11 @@ summary = {
         "vessels_with_several_values": {c: int((vessel_table[f"n_{c}"] > 1).sum())
                                         for c in [*STATIC_COLS, "mobile_type"]},
         "vessels_without_valid_length": int(vessel_table["length"].is_null().sum()),
+        "identity_flag_vessels": {k: int(vessel_table["identity_flags"].str.contains(k).sum())
+                                  for k in ["two_positions", "jumps", "dimensions", "device_class", "ship_type", "names"]},
+        "vessels_with_any_identity_flag": int(vessel_table["identity_flags"].is_not_null().sum()),
+        "rows_of_flagged_vessels": int(vessel_table.filter(pl.col("identity_flags").is_not_null())["n_rows"].sum()),
+        "n_days_quantiles": {str(q): float(vessel_table["n_days"].quantile(q)) for q in (0.1, 0.5, 0.9)},
     },
     "by_year": (res.with_columns(year=pl.col("timestamp").dt.year())
                    .group_by("year").agg(pl.len().alias("rows"),

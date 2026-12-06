@@ -1,0 +1,486 @@
+{
+  "sample_days": 125,
+  "rows": 139205718,
+  "missing": {
+    "share_by_column": {
+      "cog": 0.05210290284196516,
+      "heading": 0.11417870780279299,
+      "rot": 0.3308411368561743,
+      "nav_status": 0.14611332273003325,
+      "name": 0.00543152257581833,
+      "callsign": 0.01264078103458365,
+      "imo": 0.8647349098116789,
+      "ship_type": 0.005713817014326955,
+      "length": 0.04623305775413622,
+      "width": 0.04640596731809537
+    },
+    "share_by_column_and_device": {
+      "Class A": {
+        "cog": 0.051447773501507754,
+        "heading": 0.09682536920375477,
+        "rot": 0.31176149873960074,
+        "nav_status": 0.12180077138379164,
+        "name": 0.0055691437320698044,
+        "callsign": 0.012802703925819826,
+        "imo": 0.8609061197336642,
+        "ship_type": 0.005877355866344068,
+        "length": 0.046002754039571464,
+        "width": 0.046002754039571464
+      },
+      "Class B": {
+        "cog": 0.07499116455661564,
+        "heading": 0.7204525089432242,
+        "rot": 0.9974266851817287,
+        "nav_status": 0.995521224038705,
+        "name": 0.0006234505704379101,
+        "callsign": 0.006983679019249004,
+        "imo": 0.9985013952126741,
+        "ship_type": 2.581575861026543e-07,
+        "length": 0.05427918142359968,
+        "width": 0.060493034521090575
+      }
+    },
+    "share_by_column_and_moving": {
+      "False": {
+        "cog": 0.1418658713706208,
+        "heading": 0.14571935193180818,
+        "rot": 0.19418017405042096,
+        "nav_status": 0.16713102422945114,
+        "name": 0.005228074938256915,
+        "callsign": 0.013249385514339105,
+        "imo": 0.9293368651123854,
+        "ship_type": 0.006393953844189047,
+        "length": 0.04924976092730318,
+        "width": 0.04930225067576733
+      },
+      "True": {
+        "cog": 0.008035305726588098,
+        "heading": 0.09869436697695219,
+        "rot": 0.3979325036975117,
+        "nav_status": 0.13579504095805814,
+        "name": 0.005531401720560178,
+        "callsign": 0.012341997054328863,
+        "imo": 0.8330196826336882,
+        "ship_type": 0.005379915447868352,
+        "length": 0.04475205882739772,
+        "width": 0.04498408644416778
+      }
+    },
+    "top_patterns": [
+      {
+        "missing": [
+          "imo"
+        ],
+        "rows": 61469280,
+        "share": 0.44157151648037907
+      },
+      {
+        "missing": [
+          "rot",
+          "imo"
+        ],
+        "rows": 19794460,
+        "share": 0.14219573940202657
+      },
+      {
+        "missing": [
+          "(none)"
+        ],
+        "rows": 12196296,
+        "share": 0.08761347001564979
+      },
+      {
+        "missing": [
+          "heading",
+          "rot",
+          "imo"
+        ],
+        "rows": 9056950,
+        "share": 0.06506162340256741
+      },
+      {
+        "missing": [
+          "nav_status",
+          "imo"
+        ],
+        "rows": 8651322,
+        "share": 0.0621477488446272
+      },
+      {
+        "missing": [
+          "rot"
+        ],
+        "rows": 4785504,
+        "share": 0.034377208556907124
+      },
+      {
+        "missing": [
+          "cog",
+          "imo"
+        ],
+        "rows": 4242198,
+        "share": 0.030474308533791693
+      },
+      {
+        "missing": [
+          "rot",
+          "nav_status",
+          "imo"
+        ],
+        "rows": 4150257,
+        "share": 0.029813839974590698
+      },
+      {
+        "missing": [
+          "heading",
+          "rot",
+          "nav_status",
+          "imo"
+        ],
+        "rows": 3315480,
+        "share": 0.023817125098266438
+      },
+      {
+        "missing": [
+          "imo",
+          "length",
+          "width"
+        ],
+        "rows": 2114493,
+        "share": 0.015189699319678807
+      }
+    ],
+    "phi_correlation": {
+      "cog": {
+        "cog": 1.0,
+        "heading": 0.094,
+        "rot": -0.03,
+        "nav_status": -0.001,
+        "name": -0.009,
+        "callsign": -0.018,
+        "imo": 0.05,
+        "ship_type": -0.004,
+        "length": -0.014,
+        "width": -0.014
+      },
+      "heading": {
+        "cog": 0.094,
+        "heading": 1.0,
+        "rot": 0.51,
+        "nav_status": 0.142,
+        "name": -0.025,
+        "callsign": -0.031,
+        "imo": 0.078,
+        "ship_type": 0.014,
+        "length": 0.01,
+        "width": 0.009
+      },
+      "rot": {
+        "cog": -0.03,
+        "heading": 0.51,
+        "rot": 1.0,
+        "nav_status": 0.105,
+        "name": -0.018,
+        "callsign": -0.026,
+        "imo": 0.013,
+        "ship_type": -0.001,
+        "length": -0.027,
+        "width": -0.025
+      },
+      "nav_status": {
+        "cog": -0.001,
+        "heading": 0.142,
+        "rot": 0.105,
+        "nav_status": 1.0,
+        "name": -0.03,
+        "callsign": -0.042,
+        "imo": 0.139,
+        "ship_type": -0.031,
+        "length": 0.175,
+        "width": 0.177
+      },
+      "name": {
+        "cog": -0.009,
+        "heading": -0.025,
+        "rot": -0.018,
+        "nav_status": -0.03,
+        "name": 1.0,
+        "callsign": 0.651,
+        "imo": 0.029,
+        "ship_type": 0.802,
+        "length": 0.329,
+        "width": 0.328
+      },
+      "callsign": {
+        "cog": -0.018,
+        "heading": -0.031,
+        "rot": -0.026,
+        "nav_status": -0.042,
+        "name": 0.651,
+        "callsign": 1.0,
+        "imo": 0.034,
+        "ship_type": 0.523,
+        "length": 0.202,
+        "width": 0.202
+      },
+      "imo": {
+        "cog": 0.05,
+        "heading": 0.078,
+        "rot": 0.013,
+        "nav_status": 0.139,
+        "name": 0.029,
+        "callsign": 0.034,
+        "imo": 1.0,
+        "ship_type": 0.022,
+        "length": 0.073,
+        "width": 0.073
+      },
+      "ship_type": {
+        "cog": -0.004,
+        "heading": 0.014,
+        "rot": -0.001,
+        "nav_status": -0.031,
+        "name": 0.802,
+        "callsign": 0.523,
+        "imo": 0.022,
+        "ship_type": 1.0,
+        "length": 0.286,
+        "width": 0.285
+      },
+      "length": {
+        "cog": -0.014,
+        "heading": 0.01,
+        "rot": -0.027,
+        "nav_status": 0.175,
+        "name": 0.329,
+        "callsign": 0.202,
+        "imo": 0.073,
+        "ship_type": 0.286,
+        "length": 1.0,
+        "width": 0.998
+      },
+      "width": {
+        "cog": -0.014,
+        "heading": 0.009,
+        "rot": -0.025,
+        "nav_status": 0.177,
+        "name": 0.328,
+        "callsign": 0.202,
+        "imo": 0.073,
+        "ship_type": 0.285,
+        "length": 0.998,
+        "width": 1.0
+      }
+    },
+    "p_missing_given_missing": {
+      "cog": {
+        "cog": 1.0,
+        "heading": 0.242,
+        "rot": 0.272,
+        "nav_status": 0.145,
+        "name": 0.003,
+        "callsign": 0.004,
+        "imo": 0.938,
+        "ship_type": 0.005,
+        "length": 0.034,
+        "width": 0.034
+      },
+      "heading": {
+        "cog": 0.11,
+        "heading": 1.0,
+        "rot": 0.999,
+        "nav_status": 0.286,
+        "name": 0.0,
+        "callsign": 0.003,
+        "imo": 0.939,
+        "ship_type": 0.009,
+        "length": 0.052,
+        "width": 0.052
+      },
+      "rot": {
+        "cog": 0.043,
+        "heading": 0.345,
+        "rot": 1.0,
+        "nav_status": 0.199,
+        "name": 0.004,
+        "callsign": 0.009,
+        "imo": 0.871,
+        "ship_type": 0.006,
+        "length": 0.038,
+        "width": 0.039
+      },
+      "nav_status": {
+        "cog": 0.052,
+        "heading": 0.223,
+        "rot": 0.45,
+        "nav_status": 1.0,
+        "name": 0.0,
+        "callsign": 0.001,
+        "imo": 0.98,
+        "ship_type": 0.0,
+        "length": 0.135,
+        "width": 0.136
+      },
+      "name": {
+        "cog": 0.026,
+        "heading": 0.009,
+        "rot": 0.217,
+        "nav_status": 0.003,
+        "name": 1.0,
+        "callsign": 0.997,
+        "imo": 1.0,
+        "ship_type": 0.823,
+        "length": 0.981,
+        "width": 0.981
+      },
+      "callsign": {
+        "cog": 0.016,
+        "heading": 0.027,
+        "rot": 0.222,
+        "nav_status": 0.015,
+        "name": 0.428,
+        "callsign": 1.0,
+        "imo": 0.968,
+        "ship_type": 0.354,
+        "length": 0.421,
+        "width": 0.421
+      },
+      "imo": {
+        "cog": 0.057,
+        "heading": 0.124,
+        "rot": 0.333,
+        "nav_status": 0.166,
+        "name": 0.006,
+        "callsign": 0.014,
+        "imo": 1.0,
+        "ship_type": 0.006,
+        "length": 0.052,
+        "width": 0.052
+      },
+      "ship_type": {
+        "cog": 0.041,
+        "heading": 0.172,
+        "rot": 0.325,
+        "nav_status": 0.0,
+        "name": 0.783,
+        "callsign": 0.783,
+        "imo": 0.966,
+        "ship_type": 1.0,
+        "length": 0.839,
+        "width": 0.839
+      },
+      "length": {
+        "cog": 0.038,
+        "heading": 0.128,
+        "rot": 0.274,
+        "nav_status": 0.427,
+        "name": 0.115,
+        "callsign": 0.115,
+        "imo": 0.978,
+        "ship_type": 0.104,
+        "length": 1.0,
+        "width": 1.0
+      },
+      "width": {
+        "cog": 0.038,
+        "heading": 0.128,
+        "rot": 0.277,
+        "nav_status": 0.429,
+        "name": 0.115,
+        "callsign": 0.115,
+        "imo": 0.978,
+        "ship_type": 0.103,
+        "length": 0.996,
+        "width": 1.0
+      }
+    },
+    "static_vessel_days": 13473,
+    "static_vessel_days_partly_missing": {
+      "name": 0,
+      "callsign": 0,
+      "imo": 0,
+      "ship_type": 0,
+      "length": 0,
+      "width": 0
+    }
+  },
+  "silence_test": {
+    "silence_min": 30,
+    "all_messages": {
+      "messages": 90114621,
+      "share_stopped_lt_0_5": 0.33584153896624613,
+      "share_ge_30": 1.2839203973348564e-05,
+      "share_ge_15": 0.0004020324293435135
+    },
+    "last_before_silence": {
+      "messages": 7692,
+      "share_stopped_lt_0_5": 0.16016640665626625,
+      "share_ge_30": 0.00078003120124805,
+      "share_ge_15": 0.001170046801872075
+    },
+    "first_after_silence": {
+      "messages": 7692,
+      "share_stopped_lt_0_5": 0.16120644825793032,
+      "share_ge_30": 0.00026001040041601667,
+      "share_ge_15": 0.00078003120124805
+    },
+    "nav_status": [
+      {
+        "nav_status": "Engaged in fishing",
+        "share_all": 0.6794264828567608,
+        "share_before_silence": 0.5868434737389496
+      },
+      {
+        "nav_status": "Under way using engine",
+        "share_all": 0.15574672394172306,
+        "share_before_silence": 0.1918876755070203
+      },
+      {
+        "nav_status": "Unknown value",
+        "share_all": 0.13403754980004853,
+        "share_before_silence": 0.17030681227249092
+      },
+      {
+        "nav_status": "Reserved for future amendment [HSC]",
+        "share_all": 0.00861020100167763,
+        "share_before_silence": 0.00078003120124805
+      },
+      {
+        "nav_status": "Moored",
+        "share_all": 0.008204517666450598,
+        "share_before_silence": 0.028341133645345816
+      },
+      {
+        "nav_status": "Under way sailing",
+        "share_all": 0.007596558609506885,
+        "share_before_silence": 0.0093603744149766
+      },
+      {
+        "nav_status": "Restricted maneuverability",
+        "share_all": 0.0027795045600868696,
+        "share_before_silence": 0.0046801872074883
+      },
+      {
+        "nav_status": "Power-driven vessel towing astern",
+        "share_all": 0.0010507284938811427,
+        "share_before_silence": 0.00013000520020800833
+      }
+    ]
+  },
+  "duplicates": {
+    "kept_rows_with_copies": 5484466,
+    "copies_identical_in_all_dynamic_fields": 5428021,
+    "copies_with_different_positions": 45909,
+    "of_which_within_rounding_tolerance": 10985,
+    "of_which_over_100_m": 1960,
+    "rounding_tolerance_m": 1.0,
+    "copies_with_different_sog": 20697,
+    "copies_with_different_cog": 38864
+  },
+  "redundant_columns": {
+    "is_fishing_equals_nav_status_rule": 1.0,
+    "moving_rows_with_cog_and_heading": 53490518,
+    "cog_equals_heading": 0.01241395718022398,
+    "cog_heading_within_5_deg": 0.4759028693646227
+  }
+}

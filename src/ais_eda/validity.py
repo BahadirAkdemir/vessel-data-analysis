@@ -17,9 +17,31 @@ def load_mid_table() -> dict:
     return json.loads(_MID_FILE.read_text(encoding="utf-8"))["mid"]
 
 
+# nav_status texts that are not a navigational status (ITU-R M.1371-6, Table 46, field "Navigational status"):
+# 9-13 are reserved codes, 15 = "not defined = default" (written by DMA as "Unknown value").
+NAV_STATUS_NOT_DEFINED = ["Reserved for future amendment [HSC]", "Reserved for future amendment [WIG]",
+                          "Reserved for future use", "Reserved for future use [11]", "Reserved for future use [13]",
+                          "Unknown value"]
+# ROT_AIS +-126 = "turning at 708 deg/min or higher", +-127/-128 = no turn information: a category, not a rate.
+ROT_SENTINEL_ABS = 708.7
+
+
 def apply_row_validity(df: pl.DataFrame) -> pl.DataFrame:
-    """Row-level field rules: heading 360-510 "should not be used" (ITU-R M.1371-6, Table 46) -> null."""
-    return df.with_columns(heading=pl.when(pl.col("heading") < 360).then(pl.col("heading")))
+    """Row-level sentinel rules (ITU-R M.1371-6, Table 46): the value is a code, not a measurement -> null.
+
+    heading 360-510 ("should not be used"); |rot| >= 708.7 (scale end / not available); nav_status reserved codes
+    and "not defined". SOG >= 102.3, COG >= 360 and heading 511 were already set to null by the data provider.
+    """
+    return df.with_columns(heading=pl.when(pl.col("heading") < 360).then(pl.col("heading")),
+                           rot=pl.when(pl.col("rot").abs() < ROT_SENTINEL_ABS).then(pl.col("rot")),
+                           nav_status=pl.when(~pl.col("nav_status").is_in(NAV_STATUS_NOT_DEFINED))
+                                        .then(pl.col("nav_status")))
+
+
+def invalid_position(df: pl.DataFrame) -> pl.Series:
+    """Positions that cannot be real: outside the lat/lon range or the (0, 0) "null island" placeholder."""
+    return df.select((pl.col("lat").abs() > 90) | (pl.col("lon").abs() > 180)
+                     | ((pl.col("lat") == 0) & (pl.col("lon") == 0))).to_series()
 
 
 def flag_study_area(df: pl.DataFrame, area: dict) -> pl.DataFrame:

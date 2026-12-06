@@ -1,0 +1,68 @@
+# Settings for the second, deeper exploratory analysis (EDA-02): data quality in depth, vessel activity, seasons,
+# depth, behaviour stability, stops, routes and traffic. Inputs: raw sample days (quality) and the clean layer
+# (prep_03: clean_10min + vessels.parquet).
+run_id: eda_02_deep   # work dir and figure folder (C:/ais_work/eda_02 is used by EDA-01 step 2)
+seed: 42
+
+# Raw-data checks use the same systematic sample as EDA-01: one day every 7 days over the continuous period.
+continuous_start: "2024-03-01"
+continuous_end: "2026-07-19"
+sample_every_n_days: 7
+
+# Columns checked for missing values. nav_status counts as missing when it is a "not defined"/reserved code.
+missing_columns: [cog, heading, rot, nav_status, name, callsign, imo, ship_type, length, width]
+
+# "Last message before a silence" test: a silence is at least this long (minutes) between two raw messages.
+silence_min: 30
+
+# Copies of the same second closer than this are the same measurement (AIS position resolution is 1/10,000 minute,
+# ~0.19 m in latitude; a few units of rounding stay below 1 m).
+rounding_tolerance_m: 1.0
+
+# Movement states used throughout (knots). "Fishing" = declared fishing AND speed in the trawling band.
+stopped_max_kn: 0.5
+fishing_band_kn: [1.5, 5.0]
+steaming_min_kn: 6.0
+
+# Approximate sea regions (boxes, degrees). The first matching box wins; the rest is "other".
+regions:
+  - {name: "Kuzey Denizi", lat: [53.0, 60.0], lon: [0.0, 8.0]}
+  - {name: "Skagerrak", lat: [57.0, 60.0], lon: [8.0, 11.0]}
+  - {name: "Kattegat ve Belt'ler", lat: [54.5, 57.8], lon: [9.5, 13.0]}
+  - {name: "Baltık", lat: [53.0, 60.0], lon: [13.0, 16.0]}
+
+# Seasons. Calendar seasons (meteorological) and two fishery windows. Sources are in the report:
+#   sandeel_window  Danish sandeel fishery normally 1 Apr - 1 Aug (DTU Aqua report 250-2012, Skagerrak/North Sea)
+#   bagis_season    BAGIS reporting season 1 Sep - 15 Apr (technical requirements document)
+sandeel_window: ["04-01", "08-01"]
+bagis_season: ["09-01", "04-15"]
+
+# Grid for maps, traffic density and stop clustering (degrees).
+grid_deg: 0.1
+stop_grid_deg: 0.02
+
+# Stops: at least this many consecutive 10-minute points below stopped_max_kn (3 = 30 minutes), not frozen.
+stop_min_points: 3
+# A stop is a "port" stop when its median EMODnet value is >= this (harbour basins read as land or very shallow).
+port_min_elevation_m: -2.0
+
+# Behaviour stability: compare the same calendar months in different years, per vessel.
+stability_months: [3, 4, 5, 6, 7]
+stability_min_fishing_points: 50
+# Labels for stop clusters: a cluster within label_radius_km of one of these points gets its name. Approximate
+# harbour coordinates entered by hand for readability only (NOT verified; a label is a guess, the cluster is the fact).
+label_radius_km: 5
+# A stop cell joins a cluster only if it holds >= this many stops; sparse cells would chain whole coasts together.
+stop_cell_min_stops: 5
+known_ports_unverified:
+  - {name: Skagen, lat: 57.72, lon: 10.59}
+  - {name: Frederikshavn, lat: 57.44, lon: 10.55}
+  - {name: Hirtshals, lat: 57.59, lon: 9.96}
+  - {name: Hanstholm, lat: 57.12, lon: 8.60}
+  - {name: Thyborøn, lat: 56.70, lon: 8.22}
+  - {name: Esbjerg, lat: 55.47, lon: 8.44}
+  - {name: Göteborg, lat: 57.70, lon: 11.93}
+  - {name: Strandby, lat: 57.49, lon: 10.50}
+  - {name: Hvide Sande, lat: 56.00, lon: 8.13}
+  - {name: Læsø Østerby, lat: 57.32, lon: 11.13}
+  - {name: Gilleleje, lat: 56.12, lon: 12.31}

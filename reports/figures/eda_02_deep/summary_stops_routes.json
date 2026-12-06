@@ -1,0 +1,313 @@
+{
+  "stops": {
+    "count": 141672,
+    "vessels": 1216,
+    "hours_quantiles": {
+      "0.1": 0.3833333333333333,
+      "0.5": 3.5,
+      "0.9": 14.65
+    },
+    "share_in_ports": 0.7423555819075046,
+    "share_in_sparse_cells_not_clustered": 0.08129341013044215
+  },
+  "clusters": {
+    "count": 481,
+    "ports": 168,
+    "offshore": 313,
+    "largest_span_deg": {
+      "lat": 0.3366399999999956,
+      "lon": 1.2713900000000002
+    },
+    "top": [
+      {
+        "label": "Hirtshals",
+        "kind": "liman",
+        "stops": 14889,
+        "vessels": 230,
+        "lat": 57.593303,
+        "lon": 9.9620175,
+        "lat_span": 0.011341999999999075,
+        "lon_span": 0.03286100000000047,
+        "elev": 0.968937873840332,
+        "hours_median": 3.15
+      },
+      {
+        "label": "Hanstholm",
+        "kind": "liman",
+        "stops": 11234,
+        "vessels": 211,
+        "lat": 57.121197,
+        "lon": 8.599202,
+        "lat_span": 0.010877000000000692,
+        "lon_span": 0.012952000000000297,
+        "elev": 0.25652503967285156,
+        "hours_median": 4.0
+      },
+      {
+        "label": "Skagen",
+        "kind": "liman",
+        "stops": 10964,
+        "vessels": 221,
+        "lat": 57.71781,
+        "lon": 10.587317,
+        "lat_span": 0.01105550000000477,
+        "lon_span": 0.024850499999999442,
+        "elev": -0.07087326049804688,
+        "hours_median": 5.816666666666666
+      },
+      {
+        "label": null,
+        "kind": "açık deniz durağı",
+        "stops": 9371,
+        "vessels": 162,
+        "lat": 57.728512,
+        "lon": 9.995283,
+        "lat_span": 0.3366399999999956,
+        "lon_span": 1.2713900000000002,
+        "elev": -60.347164154052734,
+        "hours_median": 1.0166666666666666
+      },
+      {
+        "label": "Strandby",
+        "kind": "liman",
+        "stops": 6888,
+        "vessels": 102,
+        "lat": 57.492833,
+        "lon": 10.505378,
+        "lat_span": 0.0050370000000015125,
+        "lon_span": 0.010353000000000279,
+        "elev": 1.0262784957885742,
+        "hours_median": 10.15
+      },
+      {
+        "label": "Læsø Østerby",
+        "kind": "liman",
+        "stops": 6788,
+        "vessels": 65,
+        "lat": 57.321337,
+        "lon": 11.1269945,
+        "lat_span": 0.0017349999999964894,
+        "lon_span": 0.005860499999998936,
+        "elev": -0.2046985626220703,
+        "hours_median": 10.0
+      },
+      {
+        "label": "Gilleleje",
+        "kind": "liman",
+        "stops": 5389,
+        "vessels": 52,
+        "lat": 56.12756,
+        "lon": 12.309467,
+        "lat_span": 0.0024299999999968236,
+        "lon_span": 0.0028730000000010136,
+        "elev": 1.9620914459228516,
+        "hours_median": 11.333333333333334
+      },
+      {
+        "label": "Hvide Sande",
+        "kind": "liman",
+        "stops": 5293,
+        "vessels": 85,
+        "lat": 56.003942,
+        "lon": 8.123263,
+        "lat_span": 0.006630000000001246,
+        "lon_span": 0.01129099999999994,
+        "elev": 1.3101787567138672,
+        "hours_median": 6.333333333333333
+      },
+      {
+        "label": null,
+        "kind": "liman",
+        "stops": 4436,
+        "vessels": 35,
+        "lat": 54.75858,
+        "lon": 8.294683,
+        "lat_span": 0.044184499999992966,
+        "lon_span": 0.030246999999999247,
+        "elev": 1.751723289489746,
+        "hours_median": 8.0
+      },
+      {
+        "label": null,
+        "kind": "liman",
+        "stops": 3952,
+        "vessels": 53,
+        "lat": 57.058866249999994,
+        "lon": 12.272867,
+        "lat_span": 0.0012669999999985748,
+        "lon_span": 0.0048429999999992646,
+        "elev": 2.3134756088256836,
+        "hours_median": 6.0
+      },
+      {
+        "label": null,
+        "kind": "açık deniz durağı",
+        "stops": 3564,
+        "vessels": 88,
+        "lat": 57.7127085,
+        "lon": 9.232831000000001,
+        "lat_span": 0.3164329999999964,
+        "lon_span": 0.8742470000000004,
+        "elev": -67.47677612304688,
+        "hours_median": 0.8333333333333334
+      },
+      {
+        "label": "Esbjerg",
+        "kind": "liman",
+        "stops": 3343,
+        "vessels": 38,
+        "lat": 55.47349,
+        "lon": 8.424475,
+        "lat_span": 0.020871999999997115,
+        "lon_span": 0.027815499999999105,
+        "elev": -0.5162214040756226,
+        "hours_median": 10.183333333333334
+      }
+    ]
+  },
+  "offshore_stop_share_by_month": [
+    {
+      "month": 1,
+      "share": 0.15670800450958286
+    },
+    {
+      "month": 2,
+      "share": 0.1788405351376288
+    },
+    {
+      "month": 3,
+      "share": 0.2468238231622237
+    },
+    {
+      "month": 4,
+      "share": 0.2826211807948541
+    },
+    {
+      "month": 5,
+      "share": 0.28597244183419923
+    },
+    {
+      "month": 6,
+      "share": 0.27132789317507416
+    },
+    {
+      "month": 7,
+      "share": 0.29200715015321754
+    },
+    {
+      "month": 8,
+      "share": 0.28265507056120776
+    },
+    {
+      "month": 9,
+      "share": 0.2973861720067454
+    },
+    {
+      "month": 10,
+      "share": 0.23267485317672185
+    },
+    {
+      "month": 11,
+      "share": 0.2250196695515342
+    },
+    {
+      "month": 12,
+      "share": 0.14869092705417422
+    }
+  ],
+  "trips": {
+    "count": 9497,
+    "vessels": 452,
+    "share_repeating_an_earlier_pair_of_same_vessel": 0.8335263767505529,
+    "vessel_median_distinct_pairs": 2.0,
+    "vessel_median_top_pair_share": 0.8,
+    "share_consecutive_port_stops_in_same_port": 0.9023423944476576,
+    "duration_days_quantiles": {
+      "0.1": 0.20833333333333331,
+      "0.5": 1.0833333333333333,
+      "0.9": 8.083333333333332
+    },
+    "top_pairs": [
+      {
+        "route": "Strandby ↔ Skagen",
+        "trips": 1065,
+        "vessels": 70
+      },
+      {
+        "route": "Hirtshals ↔ Skagen",
+        "trips": 1019,
+        "vessels": 94
+      },
+      {
+        "route": "Hanstholm ↔ Hirtshals",
+        "trips": 653,
+        "vessels": 80
+      },
+      {
+        "route": "Læsø Østerby ↔ Strandby",
+        "trips": 540,
+        "vessels": 40
+      },
+      {
+        "route": "(56.41, 10.92) ↔ (56.72, 11.51)",
+        "trips": 359,
+        "vessels": 13
+      },
+      {
+        "route": "(57.60, 11.78) ↔ (57.65, 11.86)",
+        "trips": 335,
+        "vessels": 6
+      },
+      {
+        "route": "(56.79, 8.88) ↔ (56.80, 9.02)",
+        "trips": 265,
+        "vessels": 4
+      },
+      {
+        "route": "Strandby ↔ Hirtshals",
+        "trips": 239,
+        "vessels": 42
+      },
+      {
+        "route": "Gilleleje ↔ (56.72, 11.51)",
+        "trips": 233,
+        "vessels": 16
+      },
+      {
+        "route": "Thyborøn ↔ Hanstholm",
+        "trips": 225,
+        "vessels": 48
+      }
+    ]
+  },
+  "traffic": {
+    "days": 871,
+    "busiest_cells": [
+      {
+        "lat": 57.55,
+        "lon": 9.87431562847458,
+        "vessels_per_day": 13.747416762342135
+      },
+      {
+        "lat": 57.65,
+        "lon": 9.87431562847458,
+        "vessels_per_day": 13.538461538461538
+      },
+      {
+        "lat": 57.75,
+        "lon": 10.599036041573632,
+        "vessels_per_day": 11.774971297359357
+      },
+      {
+        "lat": 57.75,
+        "lon": 10.780216144848394,
+        "vessels_per_day": 11.25028702640643
+      },
+      {
+        "lat": 57.15,
+        "lon": 8.60605490555124,
+        "vessels_per_day": 9.78760045924225
+      }
+    ]
+  }
+}

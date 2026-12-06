@@ -1,0 +1,46 @@
+{
+  "months": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "years": [
+    2024,
+    2025,
+    2026
+  ],
+  "vessel_years": 1144,
+  "coverage": {
+    "median_own_history": 0.8081633608591403,
+    "median_rest_of_fleet": 0.0,
+    "share_vessels_own_ge_fleet": 0.9664429530201343,
+    "median_cells_k": 36.0,
+    "pairs": 596
+  },
+  "jaccard": {
+    "self_median": 0.4108003857280617,
+    "other_median": 0.0
+  },
+  "reidentification": [
+    {
+      "pair": "2024-2025",
+      "vessels_both_years": 305,
+      "candidates": 390,
+      "top1": 0.26229508196721313,
+      "top5": 0.5868852459016394,
+      "random_top1": 0.002564102564102564,
+      "median_rank": 4.0
+    },
+    {
+      "pair": "2025-2026",
+      "vessels_both_years": 291,
+      "candidates": 397,
+      "top1": 0.3402061855670103,
+      "top5": 0.6013745704467354,
+      "random_top1": 0.0025188916876574307,
+      "median_rank": 4.0
+    }
+  ]
+}

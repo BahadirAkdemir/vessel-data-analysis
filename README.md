@@ -121,13 +121,19 @@ python scripts/prep_03_clean.py          # -> <work_root>/clean_10min/<year>/*.p
 
 Settings: `configs/prep_03.yaml`. The steps run in this order; no row is removed.
 
-1. **Field validity** (`src/ais_eda/validity.py`): heading values 360-510 ("should not be used",
-   ITU-R M.1371-6, Table 46) are set to null.
+1. **Field validity** (`src/ais_eda/validity.py`): values that are codes, not measurements (sentinels), are set
+   to null: heading 360-510 ("should not be used", ITU-R M.1371-6, Table 46), ROT +/-708.7 deg/min (code +/-126:
+   turning, rate not measured) and the navigation status codes that are not defined ("Reserved ..." codes 9-13 and
+   "Unknown value"). The provider already removed SOG 102.3, COG 360 and heading 511 (data dictionary). Impossible
+   positions (|lat| > 90, |lon| > 180, or exactly 0,0) get `pos_flag = invalid`.
 2. **Spikes** (`src/ais_eda/spikes.py`): speeds above `max_speed_kn` (30 kn; 99.99% of reported and computed
    speeds are below 25 kn) are implausible. Two points are neighbours only if they are at most 30 minutes apart;
    across a longer silence nothing is corrected.
-3. **Study area**: `in_study_area` is computed on the final positions. Positions outside the box are valid
-   (vessels travel beyond it) and are not changed.
+3. **Study area and seabed**: `in_study_area` is computed on the final positions. Positions outside the box are
+   valid (vessels travel beyond it) and are not changed. `depth_m` and `on_land` come from the EMODnet bathymetry
+   tiles in the data package (`<raw_root>/katmanlar/batimetri_emodnet`, ~115 m cells; `src/ais_eda/depth.py`).
+   Harbour basins often fall in land cells at this resolution, so a point is `on_land` only if no sea cell lies
+   within `land_margin_cells` (5).
 4. **Normalisation**: static attributes (name, call sign, IMO, ship type, length, width), which AIS repeats on
    every message, are stored once per vessel in `vessels.parquet`. Columns that can be derived are not stored:
    `window_start` = timestamp truncated to 10 minutes; `is_fishing` = `nav_status == "Engaged in fishing"`.
@@ -144,7 +150,10 @@ Track columns added by this step:
 | `sog_flag` | `fixed_spike` | Isolated SOG spike; replaced by the mean of the two neighbours (original in `sog_orig`) |
 | | `high` | Other SOG above the limit; set aside |
 | `frozen_pos` | `true` | Stale position: repeats the previous fix while SOG >= 1 kn, in a run of 3+ identical points. The first point of the run (the last real fix) is not flagged. Not a new measurement; treat as missing |
+| | `invalid` | Impossible position (out of range or 0,0); not a measurement |
 | `in_study_area` | `false` | Final position outside the study box from the config |
+| `depth_m` | float | EMODnet elevation at the final position (m; sea negative, land positive); null where no tile covers it |
+| `on_land` | `true` | No sea cell within `land_margin_cells`; mostly rivers and harbours not mapped as sea |
 
 Vessel table (`vessels.parquet`, one row per MMSI): most frequent name, call sign, IMO, ship type and device
 class; median of valid length and width (AIS maximum codes 511 m / 126 m are not measurements); `n_<field>`
@@ -152,6 +161,41 @@ counts of distinct values seen; `first_seen`, `last_seen`, `n_rows`; `mid`, `fla
 `mmsi_valid` (9 digits and a valid MID). Records with `mmsi_valid = false` include net buoys and markers, not
 only vessels.
 
-Result on 17.8 M rows: 7 headings set to null; 132 positions fixed, 548 edge spikes, 524 jumps; 148 SOG values
+Activity columns (from `continuous_period_start`, 2024-03-01; earlier files hold one day per month):
+`n_days` (all days with data), `n_days_cont`, `first_day_cont`, `last_day_cont`, `span_days_cont` (first to last
+day), `active_share_cont` (`n_days_cont / span_days_cont`), `n_runs_cont` (blocks of consecutive days) and
+`longest_run_days`. They separate "35 days in one block" from "35 days spread over two years".
+
+Identity columns (`src/ais_eda/vessel_profile.py`, rules in `identity:`): `identity_flags` lists the signs that
+one MMSI may not be one vessel: `two_positions` (same-second copies > 100 m apart), `jumps` (implausible moves),
+`dimensions` (largest valid length > 1.5 x smallest), `device_class` (Class A and B on the same day on 5+ days),
+`ship_type` (not "Fishing"), `names` (5+ names). Flags inform; no row is removed.
+
+Result on 17.8 M rows: sentinels set to null: 7 headings, 0 ROT, 4,064,650 navigation statuses; 0 invalid
+positions; 132 positions fixed, 548 edge spikes, 524 jumps; 148 SOG values
 fixed, 320 set aside; 3,381 stale repeats in 486 frozen runs; 96,860 rows outside the study area; 2,417 vessels, 38 with an
-invalid MMSI (124,990 rows). Summary: `reports/prep_03/summary_clean.json`.
+invalid MMSI (124,990 rows); 2,181 rows on land (894 moving); 206 vessels with an identity flag. Summary:
+`reports/prep_03/summary_clean.json`.
+
+Check of the depth sampler (no data change; needs the bathymetry tiles):
+
+```bash
+python tests/test_depth.py               # 7 checks, a few seconds
+```
+
+## Second data analysis (EDA-02)
+
+Runs on raw sample days (quality) and on the clean layer from `prep_03`. Settings: `configs/eda_02.yaml`
+(sources for the season windows are in the comments and in the report).
+
+```bash
+python scripts/eda_06_quality_deep.py           # sentinel test, missing-value patterns, copies (reads 125 raw days; longest step)
+python scripts/eda_07_activity_season_depth.py  # vessel time spans, seasons, depth (a few minutes)
+python scripts/eda_08_behaviour_stability.py    # same vessel across years (a few minutes)
+python scripts/eda_09_stops_routes_traffic.py   # stops, ports, routes, traffic density (a few minutes)
+python scripts/eda_10_report_pdf.py             # report -> reports/derin_analiz.pdf
+```
+
+Figures and summary JSON files go to `reports/figures/eda_02_deep/`. Movement states used throughout: stopped
+SOG < 0.5 kn; fishing = declared fishing and 1.5-5 kn; steaming >= 6 kn; the rest "other". Port names in the
+stop figures are matched to hand-entered approximate coordinates and are labelled as not verified.

@@ -116,7 +116,7 @@ else:
 print("same-second duplicate share (all data):", 1 - dups["unique_mmsi_ts"].sum() / dups["rows"].sum())
 
 # Range checks on values that are physically or by-definition impossible
-checks = con.sql(f"""
+checks = con.sql("""
     SELECT
       count(*) FILTER (WHERE lat < -90 OR lat > 90 OR lon < -180 OR lon > 180) AS bad_latlon,
       count(*) FILTER (WHERE lat < 53 OR lat > 60 OR lon < 0 OR lon > 16)      AS outside_study_box,

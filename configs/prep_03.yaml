@@ -11,6 +11,19 @@ study_area: {lat_min: 53.0, lat_max: 60.0, lon_min: 0.0, lon_max: 16.0}
 # AIS dimension fields: values at or above these are the fields' maximum codes, not measurements (ITU-R M.1371-6).
 max_length_m: 511
 max_width_m: 126
+# Sentinel codes (ITU-R M.1371-6, Table 46) set to null: heading 360-510, |rot| >= 708.7, nav_status reserved codes and
+# "Unknown value" (= 15, not defined). The rule lists are in src/ais_eda/validity.py (they come from the standard).
+
+# --- vessel table: activity and identity ------------------------------------------------------------------------
+# First day of daily coverage; before it each file holds one day per month, so day runs are counted from here only.
+continuous_period_start: "2024-03-01"
+# Identity-consistency signs (flag only). Row-based signs need at least min_rows rows AND this rate per 1,000 rows.
+identity:
+  min_rows: 5
+  per_1000_rows: 1.0
+  length_ratio: 1.5     # largest valid length > 1.5 x smallest: different hulls reported under one MMSI
+  min_names: 5          # 5 or more different names
+  min_days_both_class: 5  # Class A and B on the same day on 5+ days (204 vessels use both; most switch once)
 
 # --- spikes -----------------------------------------------------------------------------------------------------
 # A fishing vessel above this speed is not plausible. Chosen from the data: 99.99% of reported SOG is <= 20.7 kn
@@ -26,3 +39,12 @@ neighbour_max_gap_min: 30
 # last fix. The first point of a run is kept as the real fix; the repeats get frozen_pos = true (not measurements).
 frozen_min_points: 3
 frozen_min_sog_kn: 1.0
+
+# --- seabed depth and land check --------------------------------------------------------------------------------
+# EMODnet bathymetry tiles (under raw_root): 1 x 1 degree GeoTIFFs, cell ~115 m N-S / ~65 m E-W at 55 N,
+# sea negative, land positive. Every row gets depth_m (NaN where no tile covers the point).
+bathymetry_dir: katmanlar/batimetri_emodnet
+# Harbour basins, quays and narrow channels often fall in "land" cells at this resolution. On 2025-06-15, 29.9% of
+# points had a positive value, all within 5 cells of sea (99% within 2). A point gets on_land = true only if no sea
+# cell lies within this many cells (~600 m N-S); the search crosses tile borders. Flag only, nothing is changed.
+land_margin_cells: 5

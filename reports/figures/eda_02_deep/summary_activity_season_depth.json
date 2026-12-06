@@ -1,0 +1,707 @@
+{
+  "activity": {
+    "vessels_in_continuous_period": 1416,
+    "patterns": [
+      {
+        "pattern": "seyrek ve dağınık (aralığın <%10'u)",
+        "vessels": 573,
+        "days": 12211
+      },
+      {
+        "pattern": "ara (aralığın %10–30'u)",
+        "vessels": 328,
+        "days": 34924
+      },
+      {
+        "pattern": "düzenli (aralığın ≥%30'u)",
+        "vessels": 228,
+        "days": 74367
+      },
+      {
+        "pattern": "tek gün",
+        "vessels": 213,
+        "days": 213
+      },
+      {
+        "pattern": "kısa ve yoğun (≤60 gün aralık, günlerin ≥%50'si)",
+        "vessels": 74,
+        "days": 429
+      }
+    ],
+    "quantiles": {
+      "n_days_cont": {
+        "0.1": 1.0,
+        "0.5": 19.0,
+        "0.9": 291.0
+      },
+      "span_days_cont": {
+        "0.1": 1.0,
+        "0.5": 520.0,
+        "0.9": 863.0
+      },
+      "active_share_cont": {
+        "0.1": 0.015873015873015872,
+        "0.5": 0.15668202764976957,
+        "0.9": 1.0
+      },
+      "n_runs_cont": {
+        "0.1": 1.0,
+        "0.5": 11.0,
+        "0.9": 91.0
+      },
+      "longest_run_days": {
+        "0.1": 1.0,
+        "0.5": 3.0,
+        "0.9": 14.0
+      }
+    },
+    "only_before_continuous_period": 1001,
+    "example_35_to_40_days": {
+      "vessels": 40,
+      "median_span_days": 743.5,
+      "median_runs": 21.0,
+      "median_longest_run": 4.0
+    }
+  },
+  "monthly": [
+    {
+      "month": 1,
+      "vessel_days": 6184,
+      "points": 798967,
+      "calendar_days": 62,
+      "vessels_per_day": 99.74193548387096,
+      "fishing_share": 0.344243254101859
+    },
+    {
+      "month": 2,
+      "vessel_days": 5812,
+      "points": 763760,
+      "calendar_days": 56,
+      "vessels_per_day": 103.78571428571429,
+      "fishing_share": 0.3440936943542474
+    },
+    {
+      "month": 3,
+      "vessel_days": 11949,
+      "points": 1513067,
+      "calendar_days": 93,
+      "vessels_per_day": 128.48387096774192,
+      "fishing_share": 0.3226142662552286
+    },
+    {
+      "month": 4,
+      "vessel_days": 14654,
+      "points": 1849565,
+      "calendar_days": 90,
+      "vessels_per_day": 162.82222222222222,
+      "fishing_share": 0.29433515448227016
+    },
+    {
+      "month": 5,
+      "vessel_days": 15141,
+      "points": 1923130,
+      "calendar_days": 93,
+      "vessels_per_day": 162.80645161290323,
+      "fishing_share": 0.2754067587734578
+    },
+    {
+      "month": 6,
+      "vessel_days": 13808,
+      "points": 1749105,
+      "calendar_days": 90,
+      "vessels_per_day": 153.42222222222222,
+      "fishing_share": 0.26053267242389677
+    },
+    {
+      "month": 7,
+      "vessel_days": 12277,
+      "points": 1568923,
+      "calendar_days": 81,
+      "vessels_per_day": 151.5679012345679,
+      "fishing_share": 0.2456213593656285
+    },
+    {
+      "month": 8,
+      "vessel_days": 10630,
+      "points": 1353168,
+      "calendar_days": 62,
+      "vessels_per_day": 171.4516129032258,
+      "fishing_share": 0.29406104785215137
+    },
+    {
+      "month": 9,
+      "vessel_days": 10049,
+      "points": 1281843,
+      "calendar_days": 60,
+      "vessels_per_day": 167.48333333333332,
+      "fishing_share": 0.30758993106020005
+    },
+    {
+      "month": 10,
+      "vessel_days": 8020,
+      "points": 1024311,
+      "calendar_days": 62,
+      "vessels_per_day": 129.3548387096774,
+      "fishing_share": 0.31984036098411517
+    },
+    {
+      "month": 11,
+      "vessel_days": 8052,
+      "points": 1028156,
+      "calendar_days": 60,
+      "vessels_per_day": 134.2,
+      "fishing_share": 0.3366561105513171
+    },
+    {
+      "month": 12,
+      "vessel_days": 5568,
+      "points": 710324,
+      "calendar_days": 62,
+      "vessels_per_day": 89.80645161290323,
+      "fishing_share": 0.30694866004809074
+    }
+  ],
+  "fishing_region_by_month": [
+    {
+      "month": 1,
+      "region": "Baltık",
+      "len": 10813,
+      "share": 0.03931442449979821
+    },
+    {
+      "month": 1,
+      "region": "Kattegat ve Belt'ler",
+      "len": 73461,
+      "share": 0.26709303044295535
+    },
+    {
+      "month": 1,
+      "region": "Kuzey Denizi",
+      "len": 25660,
+      "share": 0.09329585985987442
+    },
+    {
+      "month": 1,
+      "region": "Skagerrak",
+      "len": 110792,
+      "share": 0.4028228723926425
+    },
+    {
+      "month": 1,
+      "region": "diğer",
+      "len": 54313,
+      "share": 0.1974738128047295
+    },
+    {
+      "month": 2,
+      "region": "Baltık",
+      "len": 24581,
+      "share": 0.09353322805882688
+    },
+    {
+      "month": 2,
+      "region": "Kattegat ve Belt'ler",
+      "len": 63376,
+      "share": 0.24115218508019254
+    },
+    {
+      "month": 2,
+      "region": "Kuzey Denizi",
+      "len": 14361,
+      "share": 0.0546450790510074
+    },
+    {
+      "month": 2,
+      "region": "Skagerrak",
+      "len": 138373,
+      "share": 0.5265234679705485
+    },
+    {
+      "month": 2,
+      "region": "diğer",
+      "len": 22114,
+      "share": 0.08414603983942467
+    },
+    {
+      "month": 3,
+      "region": "Baltık",
+      "len": 58631,
+      "share": 0.12011177190010182
+    },
+    {
+      "month": 3,
+      "region": "Kattegat ve Belt'ler",
+      "len": 109397,
+      "share": 0.22411126384601043
+    },
+    {
+      "month": 3,
+      "region": "Kuzey Denizi",
+      "len": 61685,
+      "share": 0.12636821220272176
+    },
+    {
+      "month": 3,
+      "region": "Skagerrak",
+      "len": 202577,
+      "share": 0.41500029704775504
+    },
+    {
+      "month": 3,
+      "region": "diğer",
+      "len": 55847,
+      "share": 0.11440845500341093
+    },
+    {
+      "month": 4,
+      "region": "Baltık",
+      "len": 19286,
+      "share": 0.03542667783508942
+    },
+    {
+      "month": 4,
+      "region": "Kattegat ve Belt'ler",
+      "len": 109916,
+      "share": 0.2019059795147614
+    },
+    {
+      "month": 4,
+      "region": "Kuzey Denizi",
+      "len": 73844,
+      "share": 0.1356449029375891
+    },
+    {
+      "month": 4,
+      "region": "Skagerrak",
+      "len": 244173,
+      "share": 0.4485242251906714
+    },
+    {
+      "month": 4,
+      "region": "diğer",
+      "len": 97173,
+      "share": 0.17849821452188863
+    },
+    {
+      "month": 5,
+      "region": "Baltık",
+      "len": 3198,
+      "share": 0.006038029389607717
+    },
+    {
+      "month": 5,
+      "region": "Kattegat ve Belt'ler",
+      "len": 115221,
+      "share": 0.21754464799874632
+    },
+    {
+      "month": 5,
+      "region": "Kuzey Denizi",
+      "len": 97252,
+      "share": 0.18361802195063467
+    },
+    {
+      "month": 5,
+      "region": "Skagerrak",
+      "len": 241250,
+      "share": 0.4554954941347285
+    },
+    {
+      "month": 5,
+      "region": "diğer",
+      "len": 72722,
+      "share": 0.1373038065262828
+    },
+    {
+      "month": 6,
+      "region": "Baltık",
+      "len": 2251,
+      "share": 0.004939664120395261
+    },
+    {
+      "month": 6,
+      "region": "Kattegat ve Belt'ler",
+      "len": 99160,
+      "share": 0.21759977529026836
+    },
+    {
+      "month": 6,
+      "region": "Kuzey Denizi",
+      "len": 87035,
+      "share": 0.19099229974171547
+    },
+    {
+      "month": 6,
+      "region": "Skagerrak",
+      "len": 213933,
+      "share": 0.46946120136318054
+    },
+    {
+      "month": 6,
+      "region": "diğer",
+      "len": 53320,
+      "share": 0.11700705948444039
+    },
+    {
+      "month": 7,
+      "region": "Baltık",
+      "len": 1274,
+      "share": 0.0033059910058360863
+    },
+    {
+      "month": 7,
+      "region": "Kattegat ve Belt'ler",
+      "len": 94688,
+      "share": 0.24571246182151282
+    },
+    {
+      "month": 7,
+      "region": "Kuzey Denizi",
+      "len": 60522,
+      "share": 0.15705273756296045
+    },
+    {
+      "month": 7,
+      "region": "Skagerrak",
+      "len": 183221,
+      "share": 0.47545288703319744
+    },
+    {
+      "month": 7,
+      "region": "diğer",
+      "len": 45656,
+      "share": 0.11847592257649321
+    },
+    {
+      "month": 8,
+      "region": "Baltık",
+      "len": 1833,
+      "share": 0.004606523017536453
+    },
+    {
+      "month": 8,
+      "region": "Kattegat ve Belt'ler",
+      "len": 122628,
+      "share": 0.30817714380494277
+    },
+    {
+      "month": 8,
+      "region": "Kuzey Denizi",
+      "len": 68898,
+      "share": 0.1731479666460592
+    },
+    {
+      "month": 8,
+      "region": "Skagerrak",
+      "len": 181431,
+      "share": 0.4559553069256171
+    },
+    {
+      "month": 8,
+      "region": "diğer",
+      "len": 23124,
+      "share": 0.05811305960584448
+    },
+    {
+      "month": 9,
+      "region": "Baltık",
+      "len": 11161,
+      "share": 0.028307150719535764
+    },
+    {
+      "month": 9,
+      "region": "Kattegat ve Belt'ler",
+      "len": 102659,
+      "share": 0.26036948174149466
+    },
+    {
+      "month": 9,
+      "region": "Kuzey Denizi",
+      "len": 65508,
+      "share": 0.16614504339533634
+    },
+    {
+      "month": 9,
+      "region": "Skagerrak",
+      "len": 174596,
+      "share": 0.44282011352280853
+    },
+    {
+      "month": 9,
+      "region": "diğer",
+      "len": 40358,
+      "share": 0.10235821062082469
+    },
+    {
+      "month": 10,
+      "region": "Baltık",
+      "len": 13179,
+      "share": 0.04022697304160969
+    },
+    {
+      "month": 10,
+      "region": "Kattegat ve Belt'ler",
+      "len": 76372,
+      "share": 0.23311437780816566
+    },
+    {
+      "month": 10,
+      "region": "Kuzey Denizi",
+      "len": 28254,
+      "share": 0.08624120922055088
+    },
+    {
+      "month": 10,
+      "region": "Skagerrak",
+      "len": 158533,
+      "share": 0.4838988327798398
+    },
+    {
+      "month": 10,
+      "region": "diğer",
+      "len": 51278,
+      "share": 0.15651860714983395
+    },
+    {
+      "month": 11,
+      "region": "Baltık",
+      "len": 11001,
+      "share": 0.03178239704161671
+    },
+    {
+      "month": 11,
+      "region": "Kattegat ve Belt'ler",
+      "len": 74646,
+      "share": 0.215655741257024
+    },
+    {
+      "month": 11,
+      "region": "Kuzey Denizi",
+      "len": 26742,
+      "share": 0.07725887298308463
+    },
+    {
+      "month": 11,
+      "region": "Skagerrak",
+      "len": 144071,
+      "share": 0.41622777240094183
+    },
+    {
+      "month": 11,
+      "region": "diğer",
+      "len": 89675,
+      "share": 0.2590752163173328
+    },
+    {
+      "month": 12,
+      "region": "Baltık",
+      "len": 7090,
+      "share": 0.03251801332825765
+    },
+    {
+      "month": 12,
+      "region": "Kattegat ve Belt'ler",
+      "len": 61297,
+      "share": 0.28113634174643287
+    },
+    {
+      "month": 12,
+      "region": "Kuzey Denizi",
+      "len": 16949,
+      "share": 0.07773593905509717
+    },
+    {
+      "month": 12,
+      "region": "Skagerrak",
+      "len": 88096,
+      "share": 0.4040489283732279
+    },
+    {
+      "month": 12,
+      "region": "diğer",
+      "len": 44601,
+      "share": 0.2045607774969844
+    }
+  ],
+  "windows": {
+    "sandeel": {
+      "False": {
+        "points": 8473596,
+        "fishing_share": 0.31981239133893097,
+        "north_sea_share_of_fishing": 0.11367580566657601
+      },
+      "True": {
+        "points": 7090723,
+        "fishing_share": 0.27008458798912327,
+        "north_sea_share_of_fishing": 0.16639017907727816
+      }
+    },
+    "bagis": {
+      "True": {
+        "points": 7870995,
+        "fishing_share": 0.3220944747138068,
+        "north_sea_share_of_fishing": 0.10524399614390005
+      },
+      "False": {
+        "points": 7693324,
+        "fishing_share": 0.27164487027973866,
+        "north_sea_share_of_fishing": 0.17221075942219832
+      }
+    }
+  },
+  "season_maps": {
+    "Kış (Ara–Şub)": {
+      "fishing_points": 755877,
+      "calendar_days": 180
+    },
+    "İlkbahar (Mar–May)": {
+      "fishing_points": 1562172,
+      "calendar_days": 276
+    },
+    "Yaz (Haz–Ağu)": {
+      "fishing_points": 1238974,
+      "calendar_days": 233
+    },
+    "Sonbahar (Eyl–Kas)": {
+      "fishing_points": 1068033,
+      "calendar_days": 182
+    }
+  },
+  "depth": {
+    "by_state_quantiles_m": {
+      "durma": {
+        "0.1": 0.09542560577392578,
+        "0.5": 0.562373161315918,
+        "0.9": 58.02000045776367
+      },
+      "avcılık": {
+        "0.1": 13.119999885559082,
+        "0.5": 52.611324310302734,
+        "0.9": 192.956298828125
+      },
+      "seyir": {
+        "0.1": 9.50598430633545,
+        "0.5": 30.77668571472168,
+        "0.9": 104.01033782958984
+      }
+    },
+    "fishing_by_region": [
+      {
+        "region": "Baltık",
+        "points": 163858,
+        "median_depth": 69.49805450439453
+      },
+      {
+        "region": "Kattegat ve Belt'ler",
+        "points": 1098933,
+        "median_depth": 38.86000061035156
+      },
+      {
+        "region": "Kuzey Denizi",
+        "points": 626620,
+        "median_depth": 37.4478759765625
+      },
+      {
+        "region": "Skagerrak",
+        "points": 2074881,
+        "median_depth": 106.80168914794922
+      },
+      {
+        "region": "diğer",
+        "points": 646589,
+        "median_depth": 11.550000190734863
+      }
+    ],
+    "fishing_by_month": [
+      {
+        "month": 1,
+        "median_depth": 54.68000030517578,
+        "q90": 208.0500030517578
+      },
+      {
+        "month": 2,
+        "median_depth": 78.01478576660156,
+        "q90": 189.3300018310547
+      },
+      {
+        "month": 3,
+        "median_depth": 70.20999908447266,
+        "q90": 192.0931396484375
+      },
+      {
+        "month": 4,
+        "median_depth": 47.060001373291016,
+        "q90": 185.4199981689453
+      },
+      {
+        "month": 5,
+        "median_depth": 42.92882537841797,
+        "q90": 184.19122314453125
+      },
+      {
+        "month": 6,
+        "median_depth": 47.41819381713867,
+        "q90": 208.60845947265625
+      },
+      {
+        "month": 7,
+        "median_depth": 48.60908126831055,
+        "q90": 213.9199981689453
+      },
+      {
+        "month": 8,
+        "median_depth": 49.86000061035156,
+        "q90": 175.10000610351562
+      },
+      {
+        "month": 9,
+        "median_depth": 54.81585693359375,
+        "q90": 193.58139038085938
+      },
+      {
+        "month": 10,
+        "median_depth": 58.16945266723633,
+        "q90": 186.1699981689453
+      },
+      {
+        "month": 11,
+        "median_depth": 49.45178985595703,
+        "q90": 180.85000610351562
+      },
+      {
+        "month": 12,
+        "median_depth": 49.9462890625,
+        "q90": 206.9600067138672
+      }
+    ],
+    "fishing_share_shallower_than": {
+      "<10 m": 0.06411898290153227,
+      "<20 m": 0.14663011255332767,
+      "<30 m": 0.2323258830579232
+    },
+    "points_on_positive_value": 3627960,
+    "points_without_tile": 91
+  },
+  "state_shares": [
+    {
+      "state": "durma",
+      "len": 5311336,
+      "share": 0.3412507800694653
+    },
+    {
+      "state": "diğer",
+      "len": 3579569,
+      "share": 0.22998558433555621
+    },
+    {
+      "state": "seyir",
+      "len": 2048358,
+      "share": 0.13160601501421296
+    },
+    {
+      "state": "avcılık",
+      "len": 4625056,
+      "share": 0.29715762058076556
+    }
+  ]
+}

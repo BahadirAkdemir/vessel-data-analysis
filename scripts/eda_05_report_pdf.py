@@ -2,96 +2,23 @@
 
 The text is in report_team.py, the shared tables in report_common.py. Every number is read from the summary
 JSON / Parquet files written by steps 1-3, so the report cannot drift away from the data. Re-run the whole
-chain and the PDF updates itself. build_pdf() can be reused to render other documents from the same numbers.
+chain and the PDF updates itself. Layout helpers are shared with other reports in src/ais_eda/pdfdoc.py.
 """
 import json
-import subprocess
-from datetime import date
-from pathlib import Path
 
-import matplotlib
 import polars as pl
-from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import ParagraphStyle
-from reportlab.lib.units import cm
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Table, TableStyle
 
 from ais_eda.paths import REPO_ROOT, REPORTS_DIR, figure_dir, load_config, work_dir
+# P, WARN_BG, box, pct and table look unused here: report_common.ctx() takes them from this module's globals().
+from ais_eda.pdfdoc import P, WARN_BG, box, git_state, image, n, pct, render, table
 
 cfg = load_config("eda_01")
 FIG = figure_dir(cfg["run_id"])
 W1, W2, W3 = work_dir("eda_01"), work_dir("eda_02"), work_dir("eda_03")
 
-# ---------- fonts (DejaVu has all Turkish letters) --------------------------------------------
-ttf = Path(matplotlib.get_data_path()) / "fonts" / "ttf"
-pdfmetrics.registerFont(TTFont("DV", str(ttf / "DejaVuSans.ttf")))
-pdfmetrics.registerFont(TTFont("DVB", str(ttf / "DejaVuSans-Bold.ttf")))
-pdfmetrics.registerFont(TTFont("DVI", str(ttf / "DejaVuSans-Oblique.ttf")))
-pdfmetrics.registerFont(TTFont("DVM", str(ttf / "DejaVuSansMono.ttf")))
-pdfmetrics.registerFontFamily("DV", normal="DV", bold="DVB", italic="DVI", boldItalic="DVB")
-
-BLUE, INK, INK2 = colors.HexColor("#2a78d6"), colors.HexColor("#0b0b0b"), colors.HexColor("#52514e")
-TINT, NOTE_BG, WARN_BG = colors.HexColor("#eef4fc"), colors.HexColor("#f4f3ef"), colors.HexColor("#fdf1e9")
-
-S = {
-    "title": ParagraphStyle("title", fontName="DVB", fontSize=20, leading=25, textColor=INK, spaceAfter=6),
-    "sub": ParagraphStyle("sub", fontName="DV", fontSize=11, leading=15, textColor=INK2, spaceAfter=14),
-    "h1": ParagraphStyle("h1", fontName="DVB", fontSize=15, leading=19, textColor=BLUE, spaceBefore=10, spaceAfter=6),
-    "h2": ParagraphStyle("h2", fontName="DVB", fontSize=11.5, leading=15, textColor=INK, spaceBefore=8, spaceAfter=4),
-    "p": ParagraphStyle("p", fontName="DV", fontSize=9.5, leading=13.5, textColor=INK, spaceAfter=5, alignment=TA_LEFT),
-    "small": ParagraphStyle("small", fontName="DV", fontSize=8, leading=10.5, textColor=INK2),
-    "cell": ParagraphStyle("cell", fontName="DV", fontSize=7.8, leading=9.8, textColor=INK),
-    "cellb": ParagraphStyle("cellb", fontName="DVB", fontSize=7.8, leading=9.8, textColor=INK),
-    "code": ParagraphStyle("code", fontName="DVM", fontSize=8, leading=10.5, textColor=INK, backColor=NOTE_BG,
-                           borderPadding=4, spaceBefore=3, spaceAfter=7, leftIndent=4),
-}
-
-
-def P(t, s="p"):
-    return Paragraph(t, S[s])
-
-
-def box(text, bg=NOTE_BG, title=None):
-    content = [P(f"<b>{title}</b>")] if title else []
-    content.append(P(text))
-    t = Table([[content]], colWidths=[17 * cm])
-    t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), bg), ("BOX", (0, 0), (-1, -1), 0, bg),
-                           ("LEFTPADDING", (0, 0), (-1, -1), 8), ("RIGHTPADDING", (0, 0), (-1, -1), 8),
-                           ("TOPPADDING", (0, 0), (-1, -1), 6), ("BOTTOMPADDING", (0, 0), (-1, -1), 6)]))
-    return t
-
-
-def table(rows, widths, header=True):
-    data = [[P(str(c), "cellb" if (header and i == 0) else "cell") for c in r] for i, r in enumerate(rows)]
-    t = Table(data, colWidths=[w * cm for w in widths], repeatRows=1 if header else 0)
-    st = [("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#d9d8d3")),
-          ("VALIGN", (0, 0), (-1, -1), "TOP"),
-          ("LEFTPADDING", (0, 0), (-1, -1), 3), ("RIGHTPADDING", (0, 0), (-1, -1), 3)]
-    if header:
-        st.append(("BACKGROUND", (0, 0), (-1, 0), TINT))
-    t.setStyle(TableStyle(st))
-    return t
-
 
 def fig(name, width_cm=17):
-    p = FIG / f"{name}.png"
-    img = Image(str(p))
-    r = img.imageHeight / img.imageWidth
-    img.drawWidth, img.drawHeight = width_cm * cm, width_cm * cm * r
-    return img
-
-
-def n(x, d=0):
-    s = f"{x:,.{d}f}"
-    return s.replace(",", "X").replace(".", ",").replace("X", ".")
-
-
-def pct(a, b, d=1):
-    return n(100 * a / b, d) if b else "-"
+    return image(FIG, name, width_cm)
 
 
 # ---------- load numbers ---------------------------------------------------------------------
@@ -229,29 +156,12 @@ extra.update({
                              .select("file", "rows").to_dicts(),
 })
 
-try:
-    commit = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=REPO_ROOT, text=True).strip()
-    # generated outputs in reports/ do not count: only code/config changes make a result "uncommitted"
-    dirty = bool(subprocess.check_output(["git", "status", "--porcelain", "--", ".", ":(exclude)reports"],
-                                         cwd=REPO_ROOT, text=True).strip())
-except Exception:
-    commit, dirty = "?", True
+commit, dirty = git_state()
+
 
 def build_pdf(build_story, out, title, footer_label):
     """Render a document whose text comes from build_story(namespace) to the PDF file `out`."""
-    doc = SimpleDocTemplate(str(out), pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm,
-                            topMargin=1.8 * cm, bottomMargin=1.8 * cm, title=title)
-
-    def footer(canvas, doc_):
-        canvas.saveState()
-        canvas.setFont("DV", 7.5)
-        canvas.setFillColor(INK2)
-        canvas.drawString(2 * cm, 1.1 * cm, footer_label)
-        canvas.drawRightString(A4[0] - 2 * cm, 1.1 * cm, f"sayfa {doc_.page}")
-        canvas.restoreState()
-
-    doc.build(build_story(globals()), onFirstPage=footer, onLaterPages=footer)
-    print("written", out)
+    render(build_story(globals()), out, title, footer_label)
 
 
 if __name__ == "__main__":

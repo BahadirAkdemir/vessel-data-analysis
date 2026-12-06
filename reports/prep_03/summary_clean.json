@@ -22,11 +22,28 @@
     "pos_flag",
     "sog_flag",
     "frozen_pos",
-    "in_study_area"
+    "in_study_area",
+    "depth_m",
+    "on_land"
   ],
   "validity": {
-    "heading_360_510_nulled": 7,
+    "sentinel_values_nulled": {
+      "heading": 7,
+      "rot": 0,
+      "nav_status": 4064650
+    },
+    "invalid_positions": 0,
     "rows_outside_study_area": 96860
+  },
+  "depth": {
+    "land_margin_cells": 5,
+    "rows_without_tile": 38493,
+    "rows_positive_value": 4085903,
+    "rows_on_land": 2181,
+    "on_land_by_moving": {
+      "false": 1287,
+      "true": 894
+    }
   },
   "spikes": {
     "max_speed_kn": 30,
@@ -66,7 +83,22 @@
       "width": 208,
       "mobile_type": 204
     },
-    "vessels_without_valid_length": 80
+    "vessels_without_valid_length": 80,
+    "identity_flag_vessels": {
+      "two_positions": 26,
+      "jumps": 6,
+      "dimensions": 26,
+      "device_class": 27,
+      "ship_type": 100,
+      "names": 43
+    },
+    "vessels_with_any_identity_flag": 206,
+    "rows_of_flagged_vessels": 2953888,
+    "n_days_quantiles": {
+      "0.1": 1.0,
+      "0.5": 6.0,
+      "0.9": 199.0
+    }
   },
   "by_year": [
     {
@@ -178,5 +210,5 @@
       "sog_flagged": 87
     }
   ],
-  "seconds": 411
+  "seconds": 106
 }
