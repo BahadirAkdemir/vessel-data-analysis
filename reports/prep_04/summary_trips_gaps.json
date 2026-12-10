@@ -1,0 +1,193 @@
+{
+  "provenance": {
+    "code_commit": "165d5d7",
+    "uncommitted_changes": false,
+    "input": "<work_root>/clean_10min",
+    "period_start": "2024-03-01",
+    "period_end": "2026-07-19",
+    "window_min": 10,
+    "gap_classes_min": {
+      "short": [
+        10,
+        30
+      ],
+      "medium": [
+        40,
+        110
+      ],
+      "long": [
+        120,
+        360
+      ]
+    },
+    "trip_break_gap_min": 360,
+    "config": {
+      "run_id": "prep_04_trips_gaps",
+      "input_dir": "clean_10min",
+      "vessel_table": "vessels.parquet",
+      "output_dir": "trips_gaps",
+      "period_start": "2024-03-01",
+      "stop_link_max_min": 30,
+      "trip_min_points": 6,
+      "trip_min_moving_points": 3,
+      "stationary_max_dist_m": 500
+    },
+    "movement": {
+      "stopped_max_kn": 0.5,
+      "fishing_band_kn": [
+        1.5,
+        5.0
+      ],
+      "steaming_min_kn": 6.0,
+      "stop_min_points": 3,
+      "port_min_elevation_m": -2.0
+    }
+  },
+  "input": {
+    "rows_in_period": 15568260,
+    "rows_valid_mmsi": 15444413,
+    "rows_invalid_mmsi_left_out": 123847,
+    "usable_rows": 15441017,
+    "vessels": 1384,
+    "fleet_empty_windows": 33,
+    "windows_in_period": 125424
+  },
+  "trips": {
+    "count": 85978,
+    "vessels": 1383,
+    "share_of_usable_points_in_trips": 0.6931,
+    "share_of_usable_points_in_port": 0.305,
+    "hours": {
+      "0.1": 5.21,
+      "0.5": 13.56,
+      "0.9": 49.18
+    },
+    "points": {
+      "0.1": 31.0,
+      "0.5": 80.0,
+      "0.9": 287.0
+    },
+    "start_reason": {
+      "data_edge": 867,
+      "port": 61159,
+      "silence": 23952
+    },
+    "end_reason": {
+      "data_edge": 801,
+      "port": 64391,
+      "silence": 20786
+    },
+    "share_without_gaps": 0.7032
+  },
+  "gaps": {
+    "count": 212904,
+    "stationary": 50669,
+    "moving_in_trips": 131910,
+    "share_crossing_midnight": 0.2144,
+    "by_class": [
+      {
+        "gap_class": "short",
+        "n": 80472,
+        "moving": 63525,
+        "moving_in_trip": 62651,
+        "fishing_before": 27392,
+        "class_b": 5969,
+        "crosses_midnight": 606,
+        "with_unusable_rows": 276,
+        "during_fleet_outage": 687,
+        "implausible_speed": 32,
+        "identity_flagged_vessel": 10111,
+        "median_dist_km": 1.62
+      },
+      {
+        "gap_class": "undefined_30_40",
+        "n": 24423,
+        "moving": 20139,
+        "moving_in_trip": 19808,
+        "fishing_before": 8826,
+        "class_b": 1380,
+        "crosses_midnight": 258,
+        "with_unusable_rows": 83,
+        "during_fleet_outage": 95,
+        "implausible_speed": 12,
+        "identity_flagged_vessel": 3030,
+        "median_dist_km": 2.61
+      },
+      {
+        "gap_class": "medium",
+        "n": 44452,
+        "moving": 37146,
+        "moving_in_trip": 36069,
+        "fishing_before": 16148,
+        "class_b": 3223,
+        "crosses_midnight": 893,
+        "with_unusable_rows": 293,
+        "during_fleet_outage": 644,
+        "implausible_speed": 22,
+        "identity_flagged_vessel": 5579,
+        "median_dist_km": 3.93
+      },
+      {
+        "gap_class": "undefined_110_120",
+        "n": 1957,
+        "moving": 1663,
+        "moving_in_trip": 1597,
+        "fishing_before": 669,
+        "class_b": 128,
+        "crosses_midnight": 75,
+        "with_unusable_rows": 19,
+        "during_fleet_outage": 6,
+        "implausible_speed": 0,
+        "identity_flagged_vessel": 204,
+        "median_dist_km": 7.18
+      },
+      {
+        "gap_class": "long",
+        "n": 14501,
+        "moving": 12608,
+        "moving_in_trip": 11785,
+        "fishing_before": 4805,
+        "class_b": 883,
+        "crosses_midnight": 1000,
+        "with_unusable_rows": 149,
+        "during_fleet_outage": 43,
+        "implausible_speed": 0,
+        "identity_flagged_vessel": 1666,
+        "median_dist_km": 8.64
+      },
+      {
+        "gap_class": "over_360",
+        "n": 47099,
+        "moving": 27154,
+        "moving_in_trip": 0,
+        "fishing_before": 4869,
+        "class_b": 7333,
+        "crosses_midnight": 42806,
+        "with_unusable_rows": 100,
+        "during_fleet_outage": 3663,
+        "implausible_speed": 0,
+        "identity_flagged_vessel": 4858,
+        "median_dist_km": 1.6
+      }
+    ]
+  },
+  "gap_free_runs": {
+    "count": 223538,
+    "minutes": {
+      "0.1": 0.0,
+      "0.5": 128.68,
+      "0.9": 1097.28
+    },
+    "count_at_least_min": {
+      "60": 130777,
+      "120": 113471,
+      "360": 81943,
+      "720": 48365
+    },
+    "hours_in_runs_at_least_min": {
+      "120": 1696249.4,
+      "360": 1577869.4,
+      "720": 1272757.9
+    }
+  }
+}
