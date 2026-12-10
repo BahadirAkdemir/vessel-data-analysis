@@ -21,6 +21,7 @@ from pyproj import Geod
 from ais_eda import plotstyle as ps
 from ais_eda.features import USABLE, state_expr
 from ais_eda.paths import WORK_ROOT, figure_dir, load_config
+from ais_eda.segments import mark_stops
 
 plt = ps.plt
 cfg = load_config("eda_02")
@@ -36,15 +37,10 @@ rows = (pl.scan_parquet(str(WORK_ROOT / "clean_10min" / "*" / "*.parquet"))
           .collect())
 
 # ---- a) stops ---------------------------------------------------------------------------------------------------------
-stopped = pl.col("sog") < cfg["stopped_max_kn"]
-gap_ok = ((pl.col("timestamp") - pl.col("timestamp").shift(1).over("mmsi")).dt.total_minutes() <= 30).fill_null(False)
-r = rows.with_columns(stopped=stopped, link=gap_ok)
-r = r.with_columns(new=(~pl.col("stopped") | ~pl.col("link") | ~pl.col("stopped").shift(1).over("mmsi").fill_null(False)))
-r = r.with_columns(run=pl.col("new").cum_sum())
-stops = (r.filter(pl.col("stopped")).group_by("mmsi", "run")
+r = mark_stops(rows, cfg["stopped_max_kn"], cfg["stop_min_points"], link_max_min=30)
+stops = (r.filter(pl.col("stop_run").is_not_null()).group_by("mmsi", "stop_run")
           .agg(start=pl.col("timestamp").min(), end=pl.col("timestamp").max(), n=pl.len(),
                lat=pl.col("lat").median(), lon=pl.col("lon").median(), elev=pl.col("depth_m").median())
-          .filter(pl.col("n") >= cfg["stop_min_points"])
           .with_columns(hours=(pl.col("end") - pl.col("start")).dt.total_minutes() / 60,
                         cy=(pl.col("lat") / sg).floor().cast(pl.Int32), cx=(pl.col("lon") / sg).floor().cast(pl.Int32))
           .sort("mmsi", "start"))

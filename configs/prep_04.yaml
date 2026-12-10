@@ -1,0 +1,29 @@
+# Preprocessing step 4: trips and the gap inventory, on the clean layer (prep_03).
+# Rules are in src/ais_eda/segments.py. Definitions that already exist elsewhere are read from there, not repeated:
+#   reporting window     prep_01.yaml  thin_interval_minutes
+#   gap classes          eda_01.yaml   gap_classes_min (from yontem.docx, Module A)
+#   movement states,     eda_02.yaml   stopped_max_kn, fishing_band_kn, steaming_min_kn,
+#   stops and ports                    stop_min_points, port_min_elevation_m
+run_id: prep_04_trips_gaps
+input_dir: clean_10min        # from prep_03 (under work_root)
+vessel_table: vessels.parquet # from prep_03 (under work_root)
+output_dir: trips_gaps        # trips.parquet, gaps.parquet, runs.parquet (under work_root)
+
+# Continuous daily coverage starts here. Earlier files hold one day per month, so a "gap" across them is a gap in
+# the data package, not in the vessel's reporting.
+period_start: "2024-03-01"
+
+# Two points of a stop are neighbours only if they are at most this far apart (same value as prep_03 and eda_09).
+stop_link_max_min: 30
+
+# Trips. A trip ends at a port stay, and also at a silence of at least the upper bound of the longest gap class
+# (360 min; computed from the gap classes, not set here). Such a gap is outside the Module A scope, so the points on
+# its two sides are not one reconstructable track. A trip needs >= trip_min_points points (6 = 1 hour) and
+# >= trip_min_moving_points points at or above the stopped speed; shorter or motionless pieces (a vessel drifting at
+# a quay that reads as sea) are not trips.
+trip_min_points: 6
+trip_min_moving_points: 3
+
+# A gap is "stationary" when the vessel is stopped on both sides and the two positions are at most this far apart.
+# Reconstructing such a gap is trivial; the benchmark looks at moving gaps.
+stationary_max_dist_m: 500

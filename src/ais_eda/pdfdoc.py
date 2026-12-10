@@ -2,7 +2,6 @@
 
 DejaVu fonts ship with matplotlib, so every Turkish letter renders on macOS and Windows without extra installs.
 """
-import subprocess
 from pathlib import Path
 
 import matplotlib
@@ -15,7 +14,6 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Table, TableStyle
 
-from ais_eda.paths import REPO_ROOT
 
 _ttf = Path(matplotlib.get_data_path()) / "fonts" / "ttf"
 pdfmetrics.registerFont(TTFont("DV", str(_ttf / "DejaVuSans.ttf")))
@@ -82,17 +80,6 @@ def n(x, d=0):
 
 def pct(a, b, d=1):
     return n(100 * a / b, d) if b else "-"
-
-
-def git_state():
-    """Short commit hash and whether code/config differ from it (generated files in reports/ do not count)."""
-    try:
-        commit = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=REPO_ROOT, text=True).strip()
-        dirty = bool(subprocess.check_output(["git", "status", "--porcelain", "--", ".", ":(exclude)reports"],
-                                             cwd=REPO_ROOT, text=True).strip())
-    except Exception:
-        commit, dirty = "?", True
-    return commit, dirty
 
 
 def render(story, out, title, footer_label):

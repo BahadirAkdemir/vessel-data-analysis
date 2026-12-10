@@ -10,7 +10,8 @@ import polars as pl
 
 from ais_eda.paths import REPO_ROOT, REPORTS_DIR, figure_dir, load_config, work_dir
 # P, WARN_BG, box, pct and table look unused here: report_common.ctx() takes them from this module's globals().
-from ais_eda.pdfdoc import P, WARN_BG, box, git_state, image, n, pct, render, table
+from ais_eda.pdfdoc import P, WARN_BG, box, image, n, pct, render, table
+from ais_eda.provenance import git_state
 
 cfg = load_config("eda_01")
 FIG = figure_dir(cfg["run_id"])

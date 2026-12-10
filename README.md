@@ -183,6 +183,47 @@ Check of the depth sampler (no data change; needs the bathymetry tiles):
 python tests/test_depth.py               # 7 checks, a few seconds
 ```
 
+### Step 4: trips and the gap inventory (`prep_04`)
+
+```bash
+python scripts/prep_04_trips_gaps.py     # -> <work_root>/trips_gaps/{trips,gaps,runs}.parquet (under a minute)
+python tests/test_segments.py            # 18 checks on synthetic tracks, no data needed
+```
+
+Settings: `configs/prep_04.yaml`. Rules: `src/ais_eda/segments.py`. Definitions that already exist are read from
+their own config, not repeated: the 10-minute window (`prep_01.yaml`), the gap classes (`eda_01.yaml`), and the
+movement states, stops and ports (`eda_02.yaml`). The clean layer is not changed; this step only adds index tables.
+Continuous period only (from 2024-03-01). Records with an invalid MMSI (net buoys, markers) are left out.
+
+- **Gap:** two consecutive usable points of a vessel with at least one empty 10-minute window between them. It is
+  measured across midnight and across day files. EDA-01 measured within one day file only.
+- **Port stay:** a stop (>= 3 points below 0.5 kn) whose median EMODnet value is >= -2 m. This is the same rule as
+  the EDA-02 port map; `eda_09` uses the same function.
+- **Trip:** the points of a vessel between two port stays. A silence of at least 360 min (the upper bound of the
+  longest gap class) also ends a trip, because such a gap is outside the Module A scope. A trip needs >= 6 points
+  and >= 3 moving points. Trip id = `<mmsi>_<first timestamp>`, so it stays the same when more data is added.
+- **Gap-free run:** a stretch of a trip with no empty window. Synthetic benchmark gaps will be cut from these.
+
+| Table | One row per | Main columns |
+|---|---|---|
+| `trips.parquet` | trip | `trip_id`, `mmsi`, `start`, `end`, `hours`, `n_points`, `n_gaps`, `start_reason` / `end_reason` (`port`, `silence`, `data_edge`), `fishing_share` |
+| `gaps.parquet` | gap | `t0`, `t1`, `dt_min`, `missing_windows`, `gap_class`, `trip_id` (null if the gap is not inside one trip), `stationary`, `dist_m` (geodesic), `implied_kn`, `implausible_speed`, the state, speed, depth and port flag on both sides, `crosses_midnight`, `n_unusable_inside`, `fleet_empty_windows`, `identity_flagged` |
+| `runs.parquet` | gap-free run | `trip_id`, `run_start`, `run_end`, `n_points`, `minutes` |
+
+Gap classes (minutes, lower bound inclusive): `short` 10-30, `medium` 40-110, `long` 120-360. The bands between
+them (`undefined_30_40`, `undefined_110_120`) and `over_360` are reported separately. A gap is `stationary` when the
+vessel is stopped on both sides and has moved <= 500 m.
+
+Result on 15.4 M usable rows of 1,384 vessels:
+
+- 85,978 trips; median 13.6 h; 70% have no gap.
+- 212,904 gaps. Of these, 131,910 are moving gaps inside trips: short 62,651, medium 36,069, long 11,785, and
+  21,405 in the undefined bands.
+- About one in three gaps up to 360 min (35%) starts while the vessel is fishing.
+- 1.7% of the gaps up to 360 min cross midnight, so the within-day count of EDA-01 missed few gaps in scope.
+- The data source itself is silent in 33 of 125,424 windows; gaps that overlap these windows are flagged.
+- Summary and provenance (code commit, configs): `reports/prep_04/summary_trips_gaps.json`.
+
 ## Second data analysis (EDA-02)
 
 Runs on raw sample days (quality) and on the clean layer from `prep_03`. Settings: `configs/eda_02.yaml`

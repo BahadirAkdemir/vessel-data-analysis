@@ -10,7 +10,8 @@ from math import cos, radians
 from reportlab.platypus import PageBreak, Spacer
 
 from ais_eda.paths import REPORTS_DIR, figure_dir, load_config
-from ais_eda.pdfdoc import WARN_BG, P, box, git_state, image, n, render, table
+from ais_eda.pdfdoc import WARN_BG, P, box, image, n, render, table
+from ais_eda.provenance import git_state
 
 cfg = load_config("eda_02")
 c3 = load_config("prep_03")
