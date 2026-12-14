@@ -1,0 +1,190 @@
+{
+  "provenance": {
+    "code_commit": "980f2d3",
+    "uncommitted_changes": false,
+    "input": "<work_root>/trips_gaps/trips.parquet",
+    "config": {
+      "run_id": "bench_01",
+      "salt": "bench_01",
+      "fractions": {
+        "train": 0.7,
+        "val": 0.15,
+        "test": 0.15
+      },
+      "time_blocks": {
+        "train": [
+          "2024-03-01",
+          "2025-09-01"
+        ],
+        "val": [
+          "2025-09-01",
+          "2026-01-01"
+        ],
+        "test": [
+          "2026-01-01",
+          "2026-07-20"
+        ]
+      },
+      "exclude_identity_flags": [
+        "two_positions",
+        "jumps"
+      ],
+      "context_points": 6,
+      "classes": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "regimes": {
+        "random": {},
+        "fishing": {
+          "state_before": "avcılık"
+        }
+      },
+      "tasks_per_cell": 500,
+      "max_tasks_per_trip": 1,
+      "seed": 42
+    },
+    "manifest_sha256": "e393fc784de0dca8c8e5405b373fe2e47751187737cf5fad347b4e499d591042"
+  },
+  "trips": 85978,
+  "vessels": 1383,
+  "excluded_vessels": 7,
+  "parts": {
+    "vessel": {
+      "train": {
+        "trips": 61871,
+        "vessels": 980,
+        "hours": 1334018.0
+      },
+      "val": {
+        "trips": 13220,
+        "vessels": 212,
+        "hours": 284294.0
+      },
+      "test": {
+        "trips": 10555,
+        "vessels": 184,
+        "hours": 238227.0
+      },
+      "excluded": {
+        "trips": 332,
+        "vessels": 7,
+        "hours": 4450.0
+      }
+    },
+    "time": {
+      "train": {
+        "trips": 57391,
+        "vessels": 1248,
+        "hours": 1252303.0
+      },
+      "val": {
+        "trips": 10761,
+        "vessels": 712,
+        "hours": 239003.0
+      },
+      "test": {
+        "trips": 17390,
+        "vessels": 826,
+        "hours": 361100.0
+      },
+      "excluded": {
+        "trips": 436,
+        "vessels": 111,
+        "hours": 8583.0
+      }
+    },
+    "strict": {
+      "train": {
+        "trips": 41366,
+        "vessels": 888,
+        "hours": 900505.0
+      },
+      "val": {
+        "trips": 1591,
+        "vessels": 105,
+        "hours": 35362.0
+      },
+      "test": {
+        "trips": 2036,
+        "vessels": 115,
+        "hours": 43850.0
+      },
+      "excluded": {
+        "trips": 40985,
+        "vessels": 1069,
+        "hours": 881272.0
+      }
+    },
+    "trip": {
+      "train": {
+        "trips": 59887,
+        "vessels": 1293,
+        "hours": 1300786.0
+      },
+      "val": {
+        "trips": 12952,
+        "vessels": 975,
+        "hours": 282635.0
+      },
+      "test": {
+        "trips": 12807,
+        "vessels": 968,
+        "hours": 273117.0
+      },
+      "excluded": {
+        "trips": 332,
+        "vessels": 7,
+        "hours": 4450.0
+      }
+    }
+  },
+  "audit": [
+    {
+      "check": "manifest has no missing values",
+      "passed": true,
+      "detail": "0 missing"
+    },
+    {
+      "check": "every trip appears once",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "vessel: no vessel in two parts",
+      "passed": true,
+      "detail": "0 vessels in more than one part"
+    },
+    {
+      "check": "strict: no vessel in two parts",
+      "passed": true,
+      "detail": "0 vessels in more than one part"
+    },
+    {
+      "check": "time: every trip lies inside its time block",
+      "passed": true,
+      "detail": "0 trips outside their block"
+    },
+    {
+      "check": "strict: every trip lies inside its time block",
+      "passed": true,
+      "detail": "0 trips outside their block"
+    },
+    {
+      "check": "strict = vessel part AND time part",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "excluded vessels are in no part",
+      "passed": true,
+      "detail": "7 vessels"
+    },
+    {
+      "check": "trip: leaky by design (reported, not a failure)",
+      "passed": true,
+      "detail": "99.6% of test trips belong to a vessel that also has train trips"
+    }
+  ]
+}

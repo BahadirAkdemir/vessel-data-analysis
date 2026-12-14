@@ -1,0 +1,614 @@
+{
+  "provenance": {
+    "code_commit": "980f2d3",
+    "uncommitted_changes": false,
+    "config": {
+      "run_id": "bench_01",
+      "salt": "bench_01",
+      "fractions": {
+        "train": 0.7,
+        "val": 0.15,
+        "test": 0.15
+      },
+      "time_blocks": {
+        "train": [
+          "2024-03-01",
+          "2025-09-01"
+        ],
+        "val": [
+          "2025-09-01",
+          "2026-01-01"
+        ],
+        "test": [
+          "2026-01-01",
+          "2026-07-20"
+        ]
+      },
+      "exclude_identity_flags": [
+        "two_positions",
+        "jumps"
+      ],
+      "context_points": 6,
+      "classes": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "regimes": {
+        "random": {},
+        "fishing": {
+          "state_before": "avcılık"
+        }
+      },
+      "tasks_per_cell": 500,
+      "max_tasks_per_trip": 1,
+      "seed": 42
+    },
+    "manifest_sha256": "e393fc784de0dca8c8e5405b373fe2e47751187737cf5fad347b4e499d591042",
+    "tasks_val_sha256": "35d8458386216921b7d5f237f2565f0779f19938b81ea43ff09671f30ce6edda",
+    "context_val_sha256": "58f094755eb5b148e84e9db846b0e68787f3ed515974e80552853affe6f933c1",
+    "queries_val_sha256": "1756b1c905176498a78c1f906684a508ec615dc72a219e763aea03af83bc149f",
+    "truth_val_sha256": "7d24770a5bd1a133e075d05f44329f47b1693f10098ff52233439ac44c23a5c1",
+    "tasks_test_sha256": "44521f16dc9b5b4a45a7434ff307550e2227a6403945f0e5b45be29738a7cddb",
+    "context_test_sha256": "b06d72c3db5ab555abd5b121d77507da8d4918e3d4485bab336bac2e1d77ce0e",
+    "queries_test_sha256": "58e02aa5252bf987a9876ac50e9cc76b24134083eed4cfec198c66de0d6953eb",
+    "truth_test_sha256": "c5216848861dd9458eeb08cda7c45079966fb4bf3b43ec19f01fcb584607f673"
+  },
+  "tasks": 24000,
+  "hidden_points": 198261,
+  "short_cells": [],
+  "cells": [
+    {
+      "mode": "vessel",
+      "part": "val",
+      "regime": "random",
+      "gap_class": "short",
+      "tasks": 500,
+      "pool_size": 47011,
+      "pool_median_windows": 1.0,
+      "task_median_windows": 1.0
+    },
+    {
+      "mode": "vessel",
+      "part": "val",
+      "regime": "random",
+      "gap_class": "medium",
+      "tasks": 500,
+      "pool_size": 26899,
+      "pool_median_windows": 5.0,
+      "task_median_windows": 5.0
+    },
+    {
+      "mode": "vessel",
+      "part": "val",
+      "regime": "random",
+      "gap_class": "long",
+      "tasks": 500,
+      "pool_size": 8853,
+      "pool_median_windows": 17.0,
+      "task_median_windows": 17.0
+    },
+    {
+      "mode": "vessel",
+      "part": "val",
+      "regime": "fishing",
+      "gap_class": "short",
+      "tasks": 500,
+      "pool_size": 47011,
+      "pool_median_windows": 1.0,
+      "task_median_windows": 1.0
+    },
+    {
+      "mode": "vessel",
+      "part": "val",
+      "regime": "fishing",
+      "gap_class": "medium",
+      "tasks": 500,
+      "pool_size": 26899,
+      "pool_median_windows": 5.0,
+      "task_median_windows": 5.0
+    },
+    {
+      "mode": "vessel",
+      "part": "val",
+      "regime": "fishing",
+      "gap_class": "long",
+      "tasks": 500,
+      "pool_size": 8853,
+      "pool_median_windows": 17.0,
+      "task_median_windows": 16.0
+    },
+    {
+      "mode": "vessel",
+      "part": "test",
+      "regime": "random",
+      "gap_class": "short",
+      "tasks": 500,
+      "pool_size": 47011,
+      "pool_median_windows": 1.0,
+      "task_median_windows": 1.0
+    },
+    {
+      "mode": "vessel",
+      "part": "test",
+      "regime": "random",
+      "gap_class": "medium",
+      "tasks": 500,
+      "pool_size": 26899,
+      "pool_median_windows": 5.0,
+      "task_median_windows": 5.0
+    },
+    {
+      "mode": "vessel",
+      "part": "test",
+      "regime": "random",
+      "gap_class": "long",
+      "tasks": 500,
+      "pool_size": 8853,
+      "pool_median_windows": 17.0,
+      "task_median_windows": 16.0
+    },
+    {
+      "mode": "vessel",
+      "part": "test",
+      "regime": "fishing",
+      "gap_class": "short",
+      "tasks": 500,
+      "pool_size": 47011,
+      "pool_median_windows": 1.0,
+      "task_median_windows": 1.0
+    },
+    {
+      "mode": "vessel",
+      "part": "test",
+      "regime": "fishing",
+      "gap_class": "medium",
+      "tasks": 500,
+      "pool_size": 26899,
+      "pool_median_windows": 5.0,
+      "task_median_windows": 5.0
+    },
+    {
+      "mode": "vessel",
+      "part": "test",
+      "regime": "fishing",
+      "gap_class": "long",
+      "tasks": 500,
+      "pool_size": 8853,
+      "pool_median_windows": 17.0,
+      "task_median_windows": 17.0
+    },
+    {
+      "mode": "time",
+      "part": "val",
+      "regime": "random",
+      "gap_class": "short",
+      "tasks": 500,
+      "pool_size": 43227,
+      "pool_median_windows": 1.0,
+      "task_median_windows": 1.0
+    },
+    {
+      "mode": "time",
+      "part": "val",
+      "regime": "random",
+      "gap_class": "medium",
+      "tasks": 500,
+      "pool_size": 24726,
+      "pool_median_windows": 5.0,
+      "task_median_windows": 5.0
+    },
+    {
+      "mode": "time",
+      "part": "val",
+      "regime": "random",
+      "gap_class": "long",
+      "tasks": 500,
+      "pool_size": 8127,
+      "pool_median_windows": 17.0,
+      "task_median_windows": 17.0
+    },
+    {
+      "mode": "time",
+      "part": "val",
+      "regime": "fishing",
+      "gap_class": "short",
+      "tasks": 500,
+      "pool_size": 43227,
+      "pool_median_windows": 1.0,
+      "task_median_windows": 1.0
+    },
+    {
+      "mode": "time",
+      "part": "val",
+      "regime": "fishing",
+      "gap_class": "medium",
+      "tasks": 500,
+      "pool_size": 24726,
+      "pool_median_windows": 5.0,
+      "task_median_windows": 5.0
+    },
+    {
+      "mode": "time",
+      "part": "val",
+      "regime": "fishing",
+      "gap_class": "long",
+      "tasks": 500,
+      "pool_size": 8127,
+      "pool_median_windows": 17.0,
+      "task_median_windows": 17.0
+    },
+    {
+      "mode": "time",
+      "part": "test",
+      "regime": "random",
+      "gap_class": "short",
+      "tasks": 500,
+      "pool_size": 43227,
+      "pool_median_windows": 1.0,
+      "task_median_windows": 1.0
+    },
+    {
+      "mode": "time",
+      "part": "test",
+      "regime": "random",
+      "gap_class": "medium",
+      "tasks": 500,
+      "pool_size": 24726,
+      "pool_median_windows": 5.0,
+      "task_median_windows": 5.0
+    },
+    {
+      "mode": "time",
+      "part": "test",
+      "regime": "random",
+      "gap_class": "long",
+      "tasks": 500,
+      "pool_size": 8127,
+      "pool_median_windows": 17.0,
+      "task_median_windows": 16.0
+    },
+    {
+      "mode": "time",
+      "part": "test",
+      "regime": "fishing",
+      "gap_class": "short",
+      "tasks": 500,
+      "pool_size": 43227,
+      "pool_median_windows": 1.0,
+      "task_median_windows": 1.0
+    },
+    {
+      "mode": "time",
+      "part": "test",
+      "regime": "fishing",
+      "gap_class": "medium",
+      "tasks": 500,
+      "pool_size": 24726,
+      "pool_median_windows": 5.0,
+      "task_median_windows": 5.0
+    },
+    {
+      "mode": "time",
+      "part": "test",
+      "regime": "fishing",
+      "gap_class": "long",
+      "tasks": 500,
+      "pool_size": 8127,
+      "pool_median_windows": 17.0,
+      "task_median_windows": 17.0
+    },
+    {
+      "mode": "strict",
+      "part": "val",
+      "regime": "random",
+      "gap_class": "short",
+      "tasks": 500,
+      "pool_size": 32316,
+      "pool_median_windows": 1.0,
+      "task_median_windows": 1.0
+    },
+    {
+      "mode": "strict",
+      "part": "val",
+      "regime": "random",
+      "gap_class": "medium",
+      "tasks": 500,
+      "pool_size": 18484,
+      "pool_median_windows": 5.0,
+      "task_median_windows": 5.0
+    },
+    {
+      "mode": "strict",
+      "part": "val",
+      "regime": "random",
+      "gap_class": "long",
+      "tasks": 500,
+      "pool_size": 6007,
+      "pool_median_windows": 17.0,
+      "task_median_windows": 17.0
+    },
+    {
+      "mode": "strict",
+      "part": "val",
+      "regime": "fishing",
+      "gap_class": "short",
+      "tasks": 500,
+      "pool_size": 32316,
+      "pool_median_windows": 1.0,
+      "task_median_windows": 1.0
+    },
+    {
+      "mode": "strict",
+      "part": "val",
+      "regime": "fishing",
+      "gap_class": "medium",
+      "tasks": 500,
+      "pool_size": 18484,
+      "pool_median_windows": 5.0,
+      "task_median_windows": 5.0
+    },
+    {
+      "mode": "strict",
+      "part": "val",
+      "regime": "fishing",
+      "gap_class": "long",
+      "tasks": 500,
+      "pool_size": 6007,
+      "pool_median_windows": 17.0,
+      "task_median_windows": 16.0
+    },
+    {
+      "mode": "strict",
+      "part": "test",
+      "regime": "random",
+      "gap_class": "short",
+      "tasks": 500,
+      "pool_size": 32316,
+      "pool_median_windows": 1.0,
+      "task_median_windows": 1.0
+    },
+    {
+      "mode": "strict",
+      "part": "test",
+      "regime": "random",
+      "gap_class": "medium",
+      "tasks": 500,
+      "pool_size": 18484,
+      "pool_median_windows": 5.0,
+      "task_median_windows": 5.0
+    },
+    {
+      "mode": "strict",
+      "part": "test",
+      "regime": "random",
+      "gap_class": "long",
+      "tasks": 500,
+      "pool_size": 6007,
+      "pool_median_windows": 17.0,
+      "task_median_windows": 16.0
+    },
+    {
+      "mode": "strict",
+      "part": "test",
+      "regime": "fishing",
+      "gap_class": "short",
+      "tasks": 500,
+      "pool_size": 32316,
+      "pool_median_windows": 1.0,
+      "task_median_windows": 1.0
+    },
+    {
+      "mode": "strict",
+      "part": "test",
+      "regime": "fishing",
+      "gap_class": "medium",
+      "tasks": 500,
+      "pool_size": 18484,
+      "pool_median_windows": 5.0,
+      "task_median_windows": 5.0
+    },
+    {
+      "mode": "strict",
+      "part": "test",
+      "regime": "fishing",
+      "gap_class": "long",
+      "tasks": 500,
+      "pool_size": 6007,
+      "pool_median_windows": 17.0,
+      "task_median_windows": 17.0
+    },
+    {
+      "mode": "trip",
+      "part": "val",
+      "regime": "random",
+      "gap_class": "short",
+      "tasks": 500,
+      "pool_size": 43563,
+      "pool_median_windows": 1.0,
+      "task_median_windows": 1.0
+    },
+    {
+      "mode": "trip",
+      "part": "val",
+      "regime": "random",
+      "gap_class": "medium",
+      "tasks": 500,
+      "pool_size": 24861,
+      "pool_median_windows": 5.0,
+      "task_median_windows": 5.0
+    },
+    {
+      "mode": "trip",
+      "part": "val",
+      "regime": "random",
+      "gap_class": "long",
+      "tasks": 500,
+      "pool_size": 8333,
+      "pool_median_windows": 17.0,
+      "task_median_windows": 17.0
+    },
+    {
+      "mode": "trip",
+      "part": "val",
+      "regime": "fishing",
+      "gap_class": "short",
+      "tasks": 500,
+      "pool_size": 43563,
+      "pool_median_windows": 1.0,
+      "task_median_windows": 1.0
+    },
+    {
+      "mode": "trip",
+      "part": "val",
+      "regime": "fishing",
+      "gap_class": "medium",
+      "tasks": 500,
+      "pool_size": 24861,
+      "pool_median_windows": 5.0,
+      "task_median_windows": 5.0
+    },
+    {
+      "mode": "trip",
+      "part": "val",
+      "regime": "fishing",
+      "gap_class": "long",
+      "tasks": 500,
+      "pool_size": 8333,
+      "pool_median_windows": 17.0,
+      "task_median_windows": 17.0
+    },
+    {
+      "mode": "trip",
+      "part": "test",
+      "regime": "random",
+      "gap_class": "short",
+      "tasks": 500,
+      "pool_size": 43563,
+      "pool_median_windows": 1.0,
+      "task_median_windows": 1.0
+    },
+    {
+      "mode": "trip",
+      "part": "test",
+      "regime": "random",
+      "gap_class": "medium",
+      "tasks": 500,
+      "pool_size": 24861,
+      "pool_median_windows": 5.0,
+      "task_median_windows": 5.0
+    },
+    {
+      "mode": "trip",
+      "part": "test",
+      "regime": "random",
+      "gap_class": "long",
+      "tasks": 500,
+      "pool_size": 8333,
+      "pool_median_windows": 17.0,
+      "task_median_windows": 18.0
+    },
+    {
+      "mode": "trip",
+      "part": "test",
+      "regime": "fishing",
+      "gap_class": "short",
+      "tasks": 500,
+      "pool_size": 43563,
+      "pool_median_windows": 1.0,
+      "task_median_windows": 1.0
+    },
+    {
+      "mode": "trip",
+      "part": "test",
+      "regime": "fishing",
+      "gap_class": "medium",
+      "tasks": 500,
+      "pool_size": 24861,
+      "pool_median_windows": 5.0,
+      "task_median_windows": 5.0
+    },
+    {
+      "mode": "trip",
+      "part": "test",
+      "regime": "fishing",
+      "gap_class": "long",
+      "tasks": 500,
+      "pool_size": 8333,
+      "pool_median_windows": 17.0,
+      "task_median_windows": 17.0
+    }
+  ],
+  "audit": [
+    {
+      "check": "task ids are unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no task in train or excluded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "every task's trip is in the task's part for its mode",
+      "passed": true,
+      "detail": "0 tasks"
+    },
+    {
+      "check": "every hidden point belongs to a task",
+      "passed": true,
+      "detail": "0 points"
+    },
+    {
+      "check": "hidden point count = n_masked",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "hidden points lie strictly inside the gap",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "hidden points fill consecutive windows and the gap is exactly n_masked windows",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "gap class matches the real duration",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "observed context on both sides of the gap",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no context point lies inside the gap (a method never sees a hidden point)",
+      "passed": true,
+      "detail": "0 points"
+    },
+    {
+      "check": "context and hidden points share no timestamp",
+      "passed": true,
+      "detail": "0 points"
+    },
+    {
+      "check": "each task has context_points observed points on each side, ending at the gap",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "strict: no task vessel has a strict train trip",
+      "passed": true,
+      "detail": "0 tasks"
+    },
+    {
+      "check": "strict: task and context lie inside the part's time block",
+      "passed": true,
+      "detail": "0 tasks"
+    }
+  ]
+}
