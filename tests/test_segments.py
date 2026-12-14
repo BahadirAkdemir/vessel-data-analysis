@@ -6,8 +6,8 @@ from datetime import datetime, timedelta
 import numpy as np
 import polars as pl
 
-from ais_eda.segments import (assign_trips, empty_windows_between, find_gaps, gap_bins, gap_class_expr,
-                              gap_free_runs, mark_port, mark_stops)
+from ais_eda.segments import (assign_trips, attach_trips, empty_windows_between, find_gaps, gap_bins,
+                              gap_class_expr, gap_free_runs, mark_port, mark_runs, mark_stops)
 
 CLASSES = {"short": [10, 30], "medium": [40, 110], "long": [120, 360]}
 T0 = datetime(2025, 6, 1)
@@ -98,6 +98,20 @@ def run():
     runs = gap_free_runs(tt, 10)
     r.append(check("a gap inside a trip splits it into two runs",
                    runs["n_points"].to_list() == [3, 4] and runs["minutes"].to_list() == [20.0, 30.0]))
+
+    r.append(check("run id = vessel + first timestamp of the run", runs["run_id"].to_list()
+                   == ["11_20250601T000000", "11_20250601T005000"]))
+    mr = mark_runs(tt, 10)
+    r.append(check("position inside a run counts from 0", mr["pos"].to_list() == [0, 1, 2, 0, 1, 2, 3]))
+
+    # trip points back from the trips table -----------------------------------------------------------------------------
+    raw = pl.concat([tt.drop("trip_id", "stop_run", "in_port"), track(13, [0, 10, 20])])   # vessel 13 has no trip
+    trips = (tt.filter(pl.col("trip_id").is_not_null()).group_by("trip_id")
+               .agg(mmsi=pl.col("mmsi").first(), start=pl.col("timestamp").min(), end=pl.col("timestamp").max()))
+    back = attach_trips(raw, trips)
+    r.append(check("attach_trips gives back exactly the trip of every point",
+                   back.filter(pl.col("mmsi") == 11)["trip_id"].to_list() == tt["trip_id"].to_list()
+                   and back.filter(pl.col("mmsi") == 13)["trip_id"].is_null().all()))
 
     # data-source outages ----------------------------------------------------------------------------------------------------
     n = empty_windows_between(np.array([0, 10]), np.array([5, 12]), np.array([2, 3, 11, 20]))

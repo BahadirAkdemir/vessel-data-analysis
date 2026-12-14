@@ -187,7 +187,7 @@ python tests/test_depth.py               # 7 checks, a few seconds
 
 ```bash
 python scripts/prep_04_trips_gaps.py     # -> <work_root>/trips_gaps/{trips,gaps,runs}.parquet (under a minute)
-python tests/test_segments.py            # 18 checks on synthetic tracks, no data needed
+python tests/test_segments.py            # 21 checks on synthetic tracks, no data needed
 ```
 
 Settings: `configs/prep_04.yaml`. Rules: `src/ais_eda/segments.py`. Definitions that already exist are read from
@@ -208,7 +208,7 @@ Continuous period only (from 2024-03-01). Records with an invalid MMSI (net buoy
 |---|---|---|
 | `trips.parquet` | trip | `trip_id`, `mmsi`, `start`, `end`, `hours`, `n_points`, `n_gaps`, `start_reason` / `end_reason` (`port`, `silence`, `data_edge`), `fishing_share` |
 | `gaps.parquet` | gap | `t0`, `t1`, `dt_min`, `missing_windows`, `gap_class`, `trip_id` (null if the gap is not inside one trip), `stationary`, `dist_m` (geodesic), `implied_kn`, `implausible_speed`, the state, speed, depth and port flag on both sides, `crosses_midnight`, `n_unusable_inside`, `fleet_empty_windows`, `identity_flagged` |
-| `runs.parquet` | gap-free run | `trip_id`, `run_start`, `run_end`, `n_points`, `minutes` |
+| `runs.parquet` | gap-free run | `run_id` (`<mmsi>_<first timestamp>`), `trip_id`, `run_start`, `run_end`, `n_points`, `minutes` |
 
 Gap classes (minutes, lower bound inclusive): `short` 10-30, `medium` 40-110, `long` 120-360. The bands between
 them (`undefined_30_40`, `undefined_110_120`) and `over_360` are reported separately. A gap is `stationary` when the
@@ -240,3 +240,79 @@ python scripts/eda_10_report_pdf.py             # report -> reports/derin_analiz
 Figures and summary JSON files go to `reports/figures/eda_02_deep/`. Movement states used throughout: stopped
 SOG < 0.5 kn; fishing = declared fishing and 1.5-5 kn; steaming >= 6 kn; the rest "other". Port names in the
 stop figures are matched to hand-entered approximate coordinates and are labelled as not verified.
+
+## Module A benchmark (`bench_01`)
+
+Gap filling is measured on synthetic gaps cut from complete tracks, so the hidden positions are known. Settings:
+`configs/bench_01.yaml`. Rules: `src/ais_eda/bench.py` (split, tasks, audits), `src/ais_eda/methods.py` (methods),
+`src/ais_eda/harness.py` (evaluation). Runs after `prep_04`.
+
+```bash
+python scripts/bench_01_split.py                              # split manifest + leakage audit (seconds)
+python scripts/bench_02_tasks.py                              # synthetic gap tasks + audit (about a minute)
+python scripts/bench_03_evaluate.py --method linear_geodesic  # one method on the validation tasks
+python scripts/bench_03_evaluate.py --method hermite
+python scripts/bench_04_compare.py                            # -> reports/bench_01/comparison_val.md
+python tests/test_bench.py                                    # 20 checks, synthetic, no data needed
+python tests/test_methods.py                                  # 12 checks, synthetic, no data needed
+```
+
+**Split.** Every trip gets a part (train / val / test, or excluded) in four modes:
+
+- `vessel`: by vessel (unseen vessels).
+- `time`: by time block. Train is 2024-03-01 to 2025-09-01, val is to 2026-01-01, test is to 2026-07-20. Trips
+  that cross a block border are excluded.
+- `strict`: vessel and time agree, so test means unseen vessels in an unseen period. This is the main benchmark.
+- `trip`: each trip on its own. It is leaky on purpose: the same vessel is on both sides. It is kept only to show
+  how much a learned method gains from having seen the vessel.
+
+Vessel and trip parts come from a SHA-256 hash of `salt:id` (70 / 15 / 15%). The same vessel always lands in the
+same part on every computer, and adding vessels does not move the others. The 7 vessels whose identity flags point
+at two devices (`two_positions`, `jumps`) are excluded. Both scripts run a leakage audit first and write nothing if
+any check fails. The audit checks that:
+
+- no vessel is in two parts;
+- every trip lies inside its time block;
+- the hidden points lie strictly inside their gap;
+- no context point is a hidden point;
+- no strict test vessel has a train trip.
+
+**Tasks.** A task hides `m` consecutive points of a gap-free run and keeps 6 observed points (1 hour) on each side.
+`m` is drawn from the real moving gaps inside train trips of the same mode and class, so task lengths follow the
+real distribution. A task is kept only if its real duration falls in its class. There are 500 tasks per mode x part
+(val, test) x regime x class: 24,000 tasks in all. The regimes are:
+
+- `random`: anywhere in a run.
+- `fishing`: the last observed point is fishing, where a deliberate switch-off is most likely.
+
+Files per part, under `<work_root>/bench_01/`:
+
+| File | Content | Read by |
+|---|---|---|
+| `tasks_<part>` | One row per task: ids, class, regime, the two observed points around the gap | method and evaluation |
+| `context_<part>` | The observed points around each gap (`side` -1 before, +1 after) | method |
+| `queries_<part>` | The times at which a position is needed (no positions) | method |
+| `truth_<part>` | The hidden points | evaluation only (`harness.py`) |
+
+Test tasks are for the final evaluation only. `bench_03_evaluate.py` refuses `--part test` without `--final`.
+
+**Metrics.** All are geodesic, in metres:
+
+- ADE: the mean error over the hidden points of a task.
+- FDE: the error at the last hidden point.
+- RMSE: pooled per group.
+- Speed: the predicted path needs more than 30 kn somewhere.
+- Land: a predicted point is on land (EMODnet, same rule as `prep_03`).
+
+Groups are mode x regime x class. Mean ADE has a 95% interval from a vessel bootstrap, because tasks of one vessel are
+not independent.
+
+**Methods so far.**
+
+- `linear_geodesic`: constant speed on the shortest path between the two ends.
+- `hermite`: a cubic curve that matches position and SOG/COG velocity at both ends. It is computed in metres in an
+  azimuthal equidistant projection centred on the gap.
+
+On the strict validation tasks, `hermite` has a lower ADE than the line on 56-75% of the same tasks. Its mean ADE is
+34-44% lower in every class. On 2-8% of tasks, however, it is much worse (ADE above twice the line's plus 100 m):
+following the end velocity overshoots. Full table: `reports/bench_01/comparison_val.md`.

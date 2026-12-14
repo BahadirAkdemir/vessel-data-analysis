@@ -1,0 +1,44 @@
+# Module A benchmark, version 1: the split manifest (bench_01_split.py) and the synthetic gap tasks
+# (bench_02_tasks.py). Rules: src/ais_eda/bench.py. Input: the prep_04 tables (trips, runs) and the clean layer.
+# Project rules (knowledge/README.md 6.2): never split by random AIS point; masks are made AFTER the split;
+# masked ground truth never enters anything a method may read; nothing is accepted before the leakage audit passes.
+run_id: bench_01             # output folder under work_root, and the report folder reports/bench_01
+
+# --- split ------------------------------------------------------------------------------------------------------
+# Every trip gets a part (train / val / test, or excluded) in four modes:
+#   vessel   by vessel: a vessel is in exactly one part (unseen vessels)
+#   time     by time block: a trip is in the block that holds all of it (unseen period)
+#   strict   vessel AND time agree; otherwise excluded. The main benchmark: unseen vessels in an unseen period
+#            (data brief: split by MMSI and keep a separate test period).
+#   trip     each trip on its own. Leaky on purpose (the same vessel is on both sides); used only to show how much
+#            a result improves when the vessel was seen in training.
+# Vessel and trip parts come from a SHA-256 hash of "<salt>:<id>", not from a random generator: the same vessel
+# always lands in the same part, on every computer, and a vessel added later does not move the others.
+salt: "bench_01"
+fractions: {train: 0.70, val: 0.15, test: 0.15}
+
+# Time blocks [from, to). The last block is the test period (data brief, IP5: a period never used in training).
+# Train covers every calendar month at least once. A trip that crosses a block border is excluded in the time and
+# strict modes, so no trip is cut in two (99% of trips last < 4.4 days; the longest, 16 days).
+time_blocks:
+  train: ["2024-03-01", "2025-09-01"]
+  val:   ["2025-09-01", "2026-01-01"]
+  test:  ["2026-01-01", "2026-07-20"]
+
+# Vessels with these identity flags (prep_03) are excluded from the benchmark: the track may mix two devices,
+# so the "ground truth" itself is not reliable. Other flags (names, ship_type, ...) do not affect positions.
+exclude_identity_flags: [two_positions, jumps]
+
+# --- synthetic gap tasks --------------------------------------------------------------------------------------------
+# A task hides `m` consecutive points inside a gap-free run of a val or test trip, keeping `context_points`
+# observed points on each side (in the same run). m is drawn from the real moving gaps inside train trips of the
+# same mode and class (prep_04), so task lengths follow the real gap distribution. A drawn task is kept only if its
+# real duration (last observed point -> next observed point) falls in the class it was drawn for.
+context_points: 6            # 6 x 10 min = 1 hour of track on each side
+classes: [short, medium, long]   # names from eda_01.yaml gap_classes_min
+regimes:
+  random: {}                     # anywhere in a run
+  fishing: {state_before: "avcılık"}  # the last observed point is fishing (deliberate switch-off is most likely here)
+tasks_per_cell: 500          # per mode x part x regime x class
+max_tasks_per_trip: 1        # per cell: spreads tasks over many trips and vessels
+seed: 42                     # numpy random generator for drawing positions and lengths

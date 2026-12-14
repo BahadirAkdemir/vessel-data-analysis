@@ -114,16 +114,43 @@ def find_gaps(df: pl.DataFrame, window_min: int) -> pl.DataFrame:
     return g.with_columns(implied_kn=pl.col("dist_m") / (pl.col("dt_min") * 60) / 0.514444)
 
 
-def gap_free_runs(df: pl.DataFrame, window_min: int) -> pl.DataFrame:
-    """Gap-free runs inside trips: mmsi, trip_id, run_start, run_end, n_points, minutes (rows need trip_id)."""
+def attach_trips(points: pl.DataFrame, trips: pl.DataFrame) -> pl.DataFrame:
+    """Add trip_id to usable points from a trips table (mmsi, trip_id, start, end); null outside every trip.
+
+    A trip holds every usable point of its vessel from its first to its last timestamp, so an as-of join on the start
+    time, then a check against the end time, gives back exactly the trip points of prep_04.
+    """
+    t = trips.select("mmsi", "trip_id", pl.col("start").alias("_start"), pl.col("end").alias("_end")).sort("_start")
+    # both sides are sorted by time just above; polars cannot verify that itself when `by` is given
+    r = points.sort("timestamp").join_asof(t, left_on="timestamp", right_on="_start", by="mmsi", strategy="backward",
+                                           check_sortedness=False)
+    return (r.with_columns(trip_id=pl.when(pl.col("timestamp") <= pl.col("_end")).then(pl.col("trip_id")))
+             .drop("_start", "_end").sort("mmsi", "timestamp"))
+
+
+def mark_runs(df: pl.DataFrame, window_min: int) -> pl.DataFrame:
+    """Trip rows only, with run_id ("<mmsi>_<YYYYMMDDTHHMMSS of the run's first point>") and pos (0, 1, ... in run).
+
+    A run is a gap-free stretch of a trip: consecutive rows lie in consecutive windows. The id, like trip_id, does not
+    change when more data is added.
+    """
     t = df.filter(pl.col("trip_id").is_not_null()).with_columns(_w=window_index(window_min))
     brk = (pl.col("_w") - pl.col("_w").shift(1).over("trip_id") != 1).fill_null(True)
     t = t.with_columns(_run=brk.cum_sum())
-    return (t.group_by("_run")
-             .agg(mmsi=pl.col("mmsi").first(), trip_id=pl.col("trip_id").first(),
-                  run_start=pl.col("timestamp").min(), run_end=pl.col("timestamp").max(), n_points=pl.len())
-             .with_columns(minutes=(pl.col("run_end") - pl.col("run_start")).dt.total_seconds() / 60)
-             .drop("_run").sort("mmsi", "run_start"))
+    first = pl.col("timestamp").min().over("_run")
+    return (t.with_columns(run_id=pl.concat_str([pl.col("mmsi").cast(pl.Utf8), first.dt.strftime("%Y%m%dT%H%M%S")],
+                                                separator="_"),
+                           pos=pl.int_range(pl.len()).over("_run"))
+             .drop("_w", "_run"))
+
+
+def gap_free_runs(df: pl.DataFrame, window_min: int) -> pl.DataFrame:
+    """One row per run: run_id, mmsi, trip_id, run_start, run_end, n_points, minutes (rows need trip_id)."""
+    return (mark_runs(df, window_min).group_by("run_id")
+            .agg(mmsi=pl.col("mmsi").first(), trip_id=pl.col("trip_id").first(),
+                 run_start=pl.col("timestamp").min(), run_end=pl.col("timestamp").max(), n_points=pl.len())
+            .with_columns(minutes=(pl.col("run_end") - pl.col("run_start")).dt.total_seconds() / 60)
+            .sort("mmsi", "run_start"))
 
 
 def empty_windows_between(w0: np.ndarray, w1: np.ndarray, empty: np.ndarray) -> np.ndarray:
