@@ -1,0 +1,860 @@
+{
+  "method": "kalman_rts",
+  "part": "val",
+  "mode": "strict",
+  "tasks": 3000,
+  "score": "mean over regime x class cells of (method mean ADE / geodesic line mean ADE); lower is better",
+  "provenance": {
+    "code_commit": "17bfd2f",
+    "uncommitted_changes": false,
+    "tasks_sha256": "e950e56466ebf6d839eece0795b10b2bbb54f08faac7bb4eeac8f486bf8f510b"
+  },
+  "ranked": [
+    {
+      "params": {
+        "q": 0.0003,
+        "pos_sigma_m": 10.0,
+        "vel_sigma_ms": 0.1
+      },
+      "score": 0.6232940967589972,
+      "seconds": 19.6,
+      "cells": [
+        {
+          "regime": "fishing",
+          "gap_class": "long",
+          "ade": 1403.9957096134438,
+          "line_ade": 2296.7736571041096
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "medium",
+          "ade": 290.52216015017933,
+          "line_ade": 516.5539297208594
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "short",
+          "ade": 69.1760841793153,
+          "line_ade": 114.26301907523427
+        },
+        {
+          "regime": "random",
+          "gap_class": "long",
+          "ade": 1478.1708479923277,
+          "line_ade": 2242.0531326349965
+        },
+        {
+          "regime": "random",
+          "gap_class": "medium",
+          "ade": 366.1136426544759,
+          "line_ade": 565.6794368317494
+        },
+        {
+          "regime": "random",
+          "gap_class": "short",
+          "ade": 99.40515028571916,
+          "line_ade": 151.96411651575733
+        }
+      ]
+    },
+    {
+      "params": {
+        "q": 0.01,
+        "pos_sigma_m": 10.0,
+        "vel_sigma_ms": 0.5
+      },
+      "score": 0.6233628235097529,
+      "seconds": 15.9,
+      "cells": [
+        {
+          "regime": "fishing",
+          "gap_class": "long",
+          "ade": 1403.1599921135003,
+          "line_ade": 2296.7736571041096
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "medium",
+          "ade": 290.17469982257063,
+          "line_ade": 516.5539297208594
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "short",
+          "ade": 69.18638676130078,
+          "line_ade": 114.26301907523427
+        },
+        {
+          "regime": "random",
+          "gap_class": "long",
+          "ade": 1478.679771714911,
+          "line_ade": 2242.0531326349965
+        },
+        {
+          "regime": "random",
+          "gap_class": "medium",
+          "ade": 366.8126026219586,
+          "line_ade": 565.6794368317494
+        },
+        {
+          "regime": "random",
+          "gap_class": "short",
+          "ade": 99.38936273997996,
+          "line_ade": 151.96411651575733
+        }
+      ]
+    },
+    {
+      "params": {
+        "q": 0.003,
+        "pos_sigma_m": 10.0,
+        "vel_sigma_ms": 0.25
+      },
+      "score": 0.6235611208252948,
+      "seconds": 14.0,
+      "cells": [
+        {
+          "regime": "fishing",
+          "gap_class": "long",
+          "ade": 1402.576178384818,
+          "line_ade": 2296.7736571041096
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "medium",
+          "ade": 289.998640596968,
+          "line_ade": 516.5539297208594
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "short",
+          "ade": 69.18616568180941,
+          "line_ade": 114.26301907523427
+        },
+        {
+          "regime": "random",
+          "gap_class": "long",
+          "ade": 1479.0142548764054,
+          "line_ade": 2242.0531326349965
+        },
+        {
+          "regime": "random",
+          "gap_class": "medium",
+          "ade": 367.34545268068103,
+          "line_ade": 565.6794368317494
+        },
+        {
+          "regime": "random",
+          "gap_class": "short",
+          "ade": 99.49506756773927,
+          "line_ade": 151.96411651575733
+        }
+      ]
+    },
+    {
+      "params": {
+        "q": 0.001,
+        "pos_sigma_m": 10.0,
+        "vel_sigma_ms": 0.1
+      },
+      "score": 0.6251326851814617,
+      "seconds": 14.5,
+      "cells": [
+        {
+          "regime": "fishing",
+          "gap_class": "long",
+          "ade": 1401.787037715817,
+          "line_ade": 2296.7736571041096
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "medium",
+          "ade": 289.8776757302424,
+          "line_ade": 516.5539297208594
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "short",
+          "ade": 69.39120802697678,
+          "line_ade": 114.26301907523427
+        },
+        {
+          "regime": "random",
+          "gap_class": "long",
+          "ade": 1481.117764422412,
+          "line_ade": 2242.0531326349965
+        },
+        {
+          "regime": "random",
+          "gap_class": "medium",
+          "ade": 369.25426521137393,
+          "line_ade": 565.6794368317494
+        },
+        {
+          "regime": "random",
+          "gap_class": "short",
+          "ade": 100.08774194686958,
+          "line_ade": 151.96411651575733
+        }
+      ]
+    },
+    {
+      "params": {
+        "q": 0.03,
+        "pos_sigma_m": 10.0,
+        "vel_sigma_ms": 0.5
+      },
+      "score": 0.6253881527713894,
+      "seconds": 14.0,
+      "cells": [
+        {
+          "regime": "fishing",
+          "gap_class": "long",
+          "ade": 1401.8729555410837,
+          "line_ade": 2296.7736571041096
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "medium",
+          "ade": 289.90653484259707,
+          "line_ade": 516.5539297208594
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "short",
+          "ade": 69.43283085460476,
+          "line_ade": 114.26301907523427
+        },
+        {
+          "regime": "random",
+          "gap_class": "long",
+          "ade": 1481.620496804555,
+          "line_ade": 2242.0531326349965
+        },
+        {
+          "regime": "random",
+          "gap_class": "medium",
+          "ade": 369.5458941963149,
+          "line_ade": 565.6794368317494
+        },
+        {
+          "regime": "random",
+          "gap_class": "short",
+          "ade": 100.13872450321853,
+          "line_ade": 151.96411651575733
+        }
+      ]
+    },
+    {
+      "params": {
+        "q": 0.001,
+        "pos_sigma_m": 10.0,
+        "vel_sigma_ms": 0.25
+      },
+      "score": 0.6256905949821242,
+      "seconds": 14.5,
+      "cells": [
+        {
+          "regime": "fishing",
+          "gap_class": "long",
+          "ade": 1409.4370245920022,
+          "line_ade": 2296.7736571041096
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "medium",
+          "ade": 293.0928111947234,
+          "line_ade": 516.5539297208594
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "short",
+          "ade": 69.81866275266158,
+          "line_ade": 114.26301907523427
+        },
+        {
+          "regime": "random",
+          "gap_class": "long",
+          "ade": 1481.093265884492,
+          "line_ade": 2242.0531326349965
+        },
+        {
+          "regime": "random",
+          "gap_class": "medium",
+          "ade": 365.050142161816,
+          "line_ade": 565.6794368317494
+        },
+        {
+          "regime": "random",
+          "gap_class": "short",
+          "ade": 99.70698793687933,
+          "line_ade": 151.96411651575733
+        }
+      ]
+    },
+    {
+      "params": {
+        "q": 0.01,
+        "pos_sigma_m": 10.0,
+        "vel_sigma_ms": 0.25
+      },
+      "score": 0.6259695793314192,
+      "seconds": 14.6,
+      "cells": [
+        {
+          "regime": "fishing",
+          "gap_class": "long",
+          "ade": 1401.775588096932,
+          "line_ade": 2296.7736571041096
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "medium",
+          "ade": 289.9761041491558,
+          "line_ade": 516.5539297208594
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "short",
+          "ade": 69.53227038598878,
+          "line_ade": 114.26301907523427
+        },
+        {
+          "regime": "random",
+          "gap_class": "long",
+          "ade": 1482.3593000430612,
+          "line_ade": 2242.0531326349965
+        },
+        {
+          "regime": "random",
+          "gap_class": "medium",
+          "ade": 370.0421584077949,
+          "line_ade": 565.6794368317494
+        },
+        {
+          "regime": "random",
+          "gap_class": "short",
+          "ade": 100.33919473265183,
+          "line_ade": 151.96411651575733
+        }
+      ]
+    },
+    {
+      "params": {
+        "q": 0.003,
+        "pos_sigma_m": 10.0,
+        "vel_sigma_ms": 0.1
+      },
+      "score": 0.6269920664828597,
+      "seconds": 14.3,
+      "cells": [
+        {
+          "regime": "fishing",
+          "gap_class": "long",
+          "ade": 1401.7822999392536,
+          "line_ade": 2296.7736571041096
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "medium",
+          "ade": 290.13551902124505,
+          "line_ade": 516.5539297208594
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "short",
+          "ade": 69.71239727612665,
+          "line_ade": 114.26301907523427
+        },
+        {
+          "regime": "random",
+          "gap_class": "long",
+          "ade": 1483.6052342119413,
+          "line_ade": 2242.0531326349965
+        },
+        {
+          "regime": "random",
+          "gap_class": "medium",
+          "ade": 370.827103812968,
+          "line_ade": 565.6794368317494
+        },
+        {
+          "regime": "random",
+          "gap_class": "short",
+          "ade": 100.68926512655301,
+          "line_ade": 151.96411651575733
+        }
+      ]
+    },
+    {
+      "params": {
+        "q": 0.1,
+        "pos_sigma_m": 10.0,
+        "vel_sigma_ms": 0.5
+      },
+      "score": 0.6272373137149294,
+      "seconds": 14.2,
+      "cells": [
+        {
+          "regime": "fishing",
+          "gap_class": "long",
+          "ade": 1401.8814042327986,
+          "line_ade": 2296.7736571041096
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "medium",
+          "ade": 290.18591181795597,
+          "line_ade": 516.5539297208594
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "short",
+          "ade": 69.75283930858996,
+          "line_ade": 114.26301907523427
+        },
+        {
+          "regime": "random",
+          "gap_class": "long",
+          "ade": 1483.9925634860037,
+          "line_ade": 2242.0531326349965
+        },
+        {
+          "regime": "random",
+          "gap_class": "medium",
+          "ade": 371.0342858833951,
+          "line_ade": 565.6794368317494
+        },
+        {
+          "regime": "random",
+          "gap_class": "short",
+          "ade": 100.75579961135658,
+          "line_ade": 151.96411651575733
+        }
+      ]
+    },
+    {
+      "params": {
+        "q": 0.03,
+        "pos_sigma_m": 10.0,
+        "vel_sigma_ms": 0.25
+      },
+      "score": 0.6274053720014675,
+      "seconds": 14.3,
+      "cells": [
+        {
+          "regime": "fishing",
+          "gap_class": "long",
+          "ade": 1401.862595385273,
+          "line_ade": 2296.7736571041096
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "medium",
+          "ade": 290.21780493727334,
+          "line_ade": 516.5539297208594
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "short",
+          "ade": 69.78333762504884,
+          "line_ade": 114.26301907523427
+        },
+        {
+          "regime": "random",
+          "gap_class": "long",
+          "ade": 1484.2019692796136,
+          "line_ade": 2242.0531326349965
+        },
+        {
+          "regime": "random",
+          "gap_class": "medium",
+          "ade": 371.15793592021095,
+          "line_ade": 565.6794368317494
+        },
+        {
+          "regime": "random",
+          "gap_class": "short",
+          "ade": 100.81292257603349,
+          "line_ade": 151.96411651575733
+        }
+      ]
+    },
+    {
+      "params": {
+        "q": 0.01,
+        "pos_sigma_m": 10.0,
+        "vel_sigma_ms": 0.1
+      },
+      "score": 0.6278787494653572,
+      "seconds": 14.0,
+      "cells": [
+        {
+          "regime": "fishing",
+          "gap_class": "long",
+          "ade": 1401.8898558081416,
+          "line_ade": 2296.7736571041096
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "medium",
+          "ade": 290.3091688889984,
+          "line_ade": 516.5539297208594
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "short",
+          "ade": 69.8678548315498,
+          "line_ade": 114.26301907523427
+        },
+        {
+          "regime": "random",
+          "gap_class": "long",
+          "ade": 1484.773748441147,
+          "line_ade": 2242.0531326349965
+        },
+        {
+          "regime": "random",
+          "gap_class": "medium",
+          "ade": 371.4911567285706,
+          "line_ade": 565.6794368317494
+        },
+        {
+          "regime": "random",
+          "gap_class": "short",
+          "ade": 100.97518431468573,
+          "line_ade": 151.96411651575733
+        }
+      ]
+    },
+    {
+      "params": {
+        "q": 0.1,
+        "pos_sigma_m": 10.0,
+        "vel_sigma_ms": 0.25
+      },
+      "score": 0.6280222554476425,
+      "seconds": 14.0,
+      "cells": [
+        {
+          "regime": "fishing",
+          "gap_class": "long",
+          "ade": 1401.9268842399838,
+          "line_ade": 2296.7736571041096
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "medium",
+          "ade": 290.34018701944757,
+          "line_ade": 516.5539297208594
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "short",
+          "ade": 69.89230952077959,
+          "line_ade": 114.26301907523427
+        },
+        {
+          "regime": "random",
+          "gap_class": "long",
+          "ade": 1484.9754105836669,
+          "line_ade": 2242.0531326349965
+        },
+        {
+          "regime": "random",
+          "gap_class": "medium",
+          "ade": 371.59941726185986,
+          "line_ade": 565.6794368317494
+        },
+        {
+          "regime": "random",
+          "gap_class": "short",
+          "ade": 101.01918066413421,
+          "line_ade": 151.96411651575733
+        }
+      ]
+    },
+    {
+      "params": {
+        "q": 0.03,
+        "pos_sigma_m": 10.0,
+        "vel_sigma_ms": 0.1
+      },
+      "score": 0.6281601380624745,
+      "seconds": 15.7,
+      "cells": [
+        {
+          "regime": "fishing",
+          "gap_class": "long",
+          "ade": 1401.9315043780964,
+          "line_ade": 2296.7736571041096
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "medium",
+          "ade": 290.36810359770527,
+          "line_ade": 516.5539297208594
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "short",
+          "ade": 69.91723602240722,
+          "line_ade": 114.26301907523427
+        },
+        {
+          "regime": "random",
+          "gap_class": "long",
+          "ade": 1485.1400834348813,
+          "line_ade": 2242.0531326349965
+        },
+        {
+          "regime": "random",
+          "gap_class": "medium",
+          "ade": 371.69406715160005,
+          "line_ade": 565.6794368317494
+        },
+        {
+          "regime": "random",
+          "gap_class": "short",
+          "ade": 101.0666423945584,
+          "line_ade": 151.96411651575733
+        }
+      ]
+    },
+    {
+      "params": {
+        "q": 0.1,
+        "pos_sigma_m": 10.0,
+        "vel_sigma_ms": 0.1
+      },
+      "score": 0.628261317649453,
+      "seconds": 14.1,
+      "cells": [
+        {
+          "regime": "fishing",
+          "gap_class": "long",
+          "ade": 1401.945262338533,
+          "line_ade": 2296.7736571041096
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "medium",
+          "ade": 290.3897507218761,
+          "line_ade": 516.5539297208594
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "short",
+          "ade": 69.93507925081222,
+          "line_ade": 114.26301907523427
+        },
+        {
+          "regime": "random",
+          "gap_class": "long",
+          "ade": 1485.2718713660154,
+          "line_ade": 2242.0531326349965
+        },
+        {
+          "regime": "random",
+          "gap_class": "medium",
+          "ade": 371.7665807542928,
+          "line_ade": 565.6794368317494
+        },
+        {
+          "regime": "random",
+          "gap_class": "short",
+          "ade": 101.09947466826742,
+          "line_ade": 151.96411651575733
+        }
+      ]
+    },
+    {
+      "params": {
+        "q": 0.003,
+        "pos_sigma_m": 10.0,
+        "vel_sigma_ms": 0.5
+      },
+      "score": 0.6287854219629179,
+      "seconds": 13.7,
+      "cells": [
+        {
+          "regime": "fishing",
+          "gap_class": "long",
+          "ade": 1413.8563573096935,
+          "line_ade": 2296.7736571041096
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "medium",
+          "ade": 295.24715291840965,
+          "line_ade": 516.5539297208594
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "short",
+          "ade": 70.49209615752228,
+          "line_ade": 114.26301907523427
+        },
+        {
+          "regime": "random",
+          "gap_class": "long",
+          "ade": 1484.7741878719485,
+          "line_ade": 2242.0531326349965
+        },
+        {
+          "regime": "random",
+          "gap_class": "medium",
+          "ade": 365.21429917741114,
+          "line_ade": 565.6794368317494
+        },
+        {
+          "regime": "random",
+          "gap_class": "short",
+          "ade": 100.4133990639681,
+          "line_ade": 151.96411651575733
+        }
+      ]
+    },
+    {
+      "params": {
+        "q": 0.0003,
+        "pos_sigma_m": 10.0,
+        "vel_sigma_ms": 0.25
+      },
+      "score": 0.6464455269338603,
+      "seconds": 18.6,
+      "cells": [
+        {
+          "regime": "fishing",
+          "gap_class": "long",
+          "ade": 1436.110990530087,
+          "line_ade": 2296.7736571041096
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "medium",
+          "ade": 305.80884119578127,
+          "line_ade": 516.5539297208594
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "short",
+          "ade": 74.03873690274693,
+          "line_ade": 114.26301907523427
+        },
+        {
+          "regime": "random",
+          "gap_class": "long",
+          "ade": 1506.2648857308095,
+          "line_ade": 2242.0531326349965
+        },
+        {
+          "regime": "random",
+          "gap_class": "medium",
+          "ade": 369.25623532135967,
+          "line_ade": 565.6794368317494
+        },
+        {
+          "regime": "random",
+          "gap_class": "short",
+          "ade": 104.67672932740615,
+          "line_ade": 151.96411651575733
+        }
+      ]
+    },
+    {
+      "params": {
+        "q": 0.001,
+        "pos_sigma_m": 10.0,
+        "vel_sigma_ms": 0.5
+      },
+      "score": 0.6525076829323493,
+      "seconds": 15.1,
+      "cells": [
+        {
+          "regime": "fishing",
+          "gap_class": "long",
+          "ade": 1442.9760534192023,
+          "line_ade": 2296.7736571041096
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "medium",
+          "ade": 309.0340926955082,
+          "line_ade": 516.5539297208594
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "short",
+          "ade": 75.25422901861137,
+          "line_ade": 114.26301907523427
+        },
+        {
+          "regime": "random",
+          "gap_class": "long",
+          "ade": 1514.2595472204146,
+          "line_ade": 2242.0531326349965
+        },
+        {
+          "regime": "random",
+          "gap_class": "medium",
+          "ade": 371.30834173610594,
+          "line_ade": 565.6794368317494
+        },
+        {
+          "regime": "random",
+          "gap_class": "short",
+          "ade": 106.09136613874544,
+          "line_ade": 151.96411651575733
+        }
+      ]
+    },
+    {
+      "params": {
+        "q": 0.0003,
+        "pos_sigma_m": 10.0,
+        "vel_sigma_ms": 0.5
+      },
+      "score": 0.6846770240680041,
+      "seconds": 19.2,
+      "cells": [
+        {
+          "regime": "fishing",
+          "gap_class": "long",
+          "ade": 1481.718688617419,
+          "line_ade": 2296.7736571041096
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "medium",
+          "ade": 326.7581302507118,
+          "line_ade": 516.5539297208594
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "short",
+          "ade": 81.09762338749148,
+          "line_ade": 114.26301907523427
+        },
+        {
+          "regime": "random",
+          "gap_class": "long",
+          "ade": 1555.9946620391797,
+          "line_ade": 2242.0531326349965
+        },
+        {
+          "regime": "random",
+          "gap_class": "medium",
+          "ade": 384.1803073211727,
+          "line_ade": 565.6794368317494
+        },
+        {
+          "regime": "random",
+          "gap_class": "short",
+          "ade": 113.58718866044578,
+          "line_ade": 151.96411651575733
+        }
+      ]
+    }
+  ]
+}
