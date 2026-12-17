@@ -1,0 +1,149 @@
+{
+  "method": "kalman_rts",
+  "part": "val",
+  "mode": "strict",
+  "params": {
+    "q": 0.01,
+    "pos_sigma_m": 10.0,
+    "vel_sigma_ms": 0.5
+  },
+  "points": 24680,
+  "provenance": {
+    "code_commit": "eaa81a4",
+    "uncommitted_changes": false
+  },
+  "candidates": [
+    {
+      "name": "raw",
+      "cov_scale": 1.0,
+      "cover95": 0.9989465153970827,
+      "nll": 18.0911244871776,
+      "cells": [
+        {
+          "regime": "fishing",
+          "gap_class": "long",
+          "cover95": 1.0,
+          "nll": 18.851565651890734
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "medium",
+          "cover95": 0.9992280972597453,
+          "nll": 16.03806034958497
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "short",
+          "cover95": 1.0,
+          "nll": 13.491287422735063
+        },
+        {
+          "regime": "random",
+          "gap_class": "long",
+          "cover95": 0.9989350372736954,
+          "nll": 18.994239208851617
+        },
+        {
+          "regime": "random",
+          "gap_class": "medium",
+          "cover95": 0.9966480446927374,
+          "nll": 16.160666733531738
+        },
+        {
+          "regime": "random",
+          "gap_class": "short",
+          "cover95": 0.9904942965779467,
+          "nll": 13.589835263773429
+        }
+      ]
+    },
+    {
+      "name": "NLL-optimal",
+      "cov_scale": 0.07044997400225304,
+      "cover95": 0.9255672609400324,
+      "nll": 16.367822103513745,
+      "cells": [
+        {
+          "regime": "fishing",
+          "gap_class": "long",
+          "cover95": 0.943198303760741,
+          "nll": 16.903560360154785
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "medium",
+          "cover95": 0.9262832883056735,
+          "nll": 14.30358007617858
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "short",
+          "cover95": 0.905123339658444,
+          "nll": 11.70913855995084
+        },
+        {
+          "regime": "random",
+          "gap_class": "long",
+          "cover95": 0.9292864749733759,
+          "nll": 17.255298169339977
+        },
+        {
+          "regime": "random",
+          "gap_class": "medium",
+          "cover95": 0.8737430167597765,
+          "nll": 15.027218039710982
+        },
+        {
+          "regime": "random",
+          "gap_class": "short",
+          "cover95": 0.8403041825095057,
+          "nll": 13.076849585880296
+        }
+      ]
+    },
+    {
+      "name": "95%-exact",
+      "cov_scale": 0.09906052392103727,
+      "cover95": 0.95,
+      "nll": 16.41983136675565,
+      "cells": [
+        {
+          "regime": "fishing",
+          "gap_class": "long",
+          "cover95": 0.9656288360674032,
+          "nll": 17.025386675965922
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "medium",
+          "cover95": 0.9478965650328058,
+          "nll": 14.359062402241358
+        },
+        {
+          "regime": "fishing",
+          "gap_class": "short",
+          "cover95": 0.9316888045540797,
+          "nll": 11.779431911109144
+        },
+        {
+          "regime": "random",
+          "gap_class": "long",
+          "cover95": 0.9531416400425985,
+          "nll": 17.312166492336846
+        },
+        {
+          "regime": "random",
+          "gap_class": "medium",
+          "cover95": 0.9080074487895717,
+          "nll": 14.895954881490852
+        },
+        {
+          "regime": "random",
+          "gap_class": "short",
+          "cover95": 0.870722433460076,
+          "nll": 12.752803435343985
+        }
+      ]
+    }
+  ]
+}
