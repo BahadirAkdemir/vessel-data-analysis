@@ -119,7 +119,7 @@ def _kalman_rts_track(t: np.ndarray, z: np.ndarray, has_pos: np.ndarray, has_vel
     z        (n, 4) measured [x, y, vx, vy]; rows without a measurement are ignored
     has_pos  a position was observed at t[k] (context point); False at query times (prediction only)
     has_vel  SOG and COG were also reported at t[k]
-    Returns the smoothed states (n, 4).
+    Returns the smoothed states (n, 4) and their covariances (n, 4, 4).
     """
     n = len(t)
     H_pos, H_all = np.eye(4)[:2], np.eye(4)
@@ -145,11 +145,11 @@ def _kalman_rts_track(t: np.ndarray, z: np.ndarray, has_pos: np.ndarray, has_vel
         C = np.linalg.solve(Pp[k + 1], Fs[k + 1] @ Pf[k]).T     # = Pf[k] F' Pp[k+1]^-1 (Pp is symmetric)
         xs[k] = xf[k] + C @ (xs[k + 1] - xp[k + 1])
         Ps[k] = Pf[k] + C @ (Ps[k + 1] - Pp[k + 1]) @ C.T
-    return xs
+    return xs, Ps
 
 
 def kalman_rts(tasks: pl.DataFrame, context: pl.DataFrame, queries: pl.DataFrame, q: float = 1e-3,
-               pos_sigma_m: float = 10.0, vel_sigma_ms: float = 0.5) -> pl.DataFrame:
+               pos_sigma_m: float = 10.0, vel_sigma_ms: float = 0.5, cov_scale: float = 1.0) -> pl.DataFrame:
     """Constant-velocity Kalman filter + RTS smoother over all context points on both sides of the gap.
 
     Each task is solved in metres in an azimuthal equidistant projection centred on the gap (as in hermite).
@@ -158,6 +158,12 @@ def kalman_rts(tasks: pl.DataFrame, context: pl.DataFrame, queries: pl.DataFrame
     Query times get no measurement: the filter only predicts there, and the smoother pulls the track towards the
     context after the gap. Parameters: q process noise (m^2/s^3), pos_sigma_m AIS position error (m),
     vel_sigma_ms SOG/COG velocity error (m/s). Tune them on validation tasks only.
+
+    Besides lat/lon it returns the smoothed position covariance of every prediction in square metres: var_e (east),
+    var_n (north) and cov_en. The projection's axes are east and north at its centre; a few km away they turn by a
+    fraction of a degree, which is small next to the uncertainty itself. ais_eda.harness scores these columns
+    (coverage of the 95% region, negative log-likelihood). cov_scale multiplies the returned covariance only (the
+    positions do not change): a calibration factor chosen on validation tasks (bench_03_calibrate.py).
     """
     ends = tasks.select("task_id", "lat_before", "lon_before", "lat_after", "lon_after")
     obs = context.select("task_id", "timestamp", "lat", "lon", "sog", "cog").with_columns(is_query=pl.lit(False))
@@ -179,10 +185,12 @@ def kalman_rts(tasks: pl.DataFrame, context: pl.DataFrame, queries: pl.DataFrame
         ang = np.radians(g["cog"].fill_null(0).to_numpy())
         z = np.column_stack([x, y, v * np.sin(ang), v * np.cos(ang)])
         t = (g["timestamp"] - g["timestamp"][0]).dt.total_seconds().to_numpy()
-        xs = _kalman_rts_track(t, z, ~is_q, has_vel, q, pos_sigma_m, vel_sigma_ms)
+        xs, Ps = _kalman_rts_track(t, z, ~is_q, has_vel, q, pos_sigma_m, vel_sigma_ms)
         lon, lat = proj.transform(xs[is_q, 0], xs[is_q, 1], direction="INVERSE")
         out.append(pl.DataFrame({"task_id": tid, "timestamp": g["timestamp"].filter(pl.Series(is_q)),
-                                 "lat": np.asarray(lat, dtype=float), "lon": np.asarray(lon, dtype=float)}))
+                                 "lat": np.asarray(lat, dtype=float), "lon": np.asarray(lon, dtype=float),
+                                 "var_e": cov_scale * Ps[is_q, 0, 0], "var_n": cov_scale * Ps[is_q, 1, 1],
+                                 "cov_en": cov_scale * Ps[is_q, 0, 1]}))
     return pl.concat(out)
 
 

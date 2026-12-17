@@ -20,7 +20,7 @@ import polars as pl
 
 from ais_eda.bench import table_hash
 from ais_eda.depth import DepthSampler
-from ais_eda.harness import evaluate, summarize
+from ais_eda.harness import UNCERTAINTY, evaluate, evaluate_uncertainty, summarize
 from ais_eda.methods import METHODS
 from ais_eda.paths import RAW_ROOT, REPORTS_DIR, load_config, work_dir
 from ais_eda.provenance import git_state
@@ -52,6 +52,8 @@ run_s = time.time() - t0
 truth = pl.read_parquet(d / f"truth_{args.part}.parquet")
 sampler = DepthSampler(RAW_ROOT / p3["bathymetry_dir"], p3["land_margin_cells"])
 per_task = evaluate(pred, truth, tasks, p3["max_speed_kn"], sampler)
+if all(c in pred.columns for c in UNCERTAINTY):                  # probabilistic method: score its uncertainty too
+    per_task = per_task.join(evaluate_uncertainty(pred, truth), on="task_id", how="left")
 per_task.write_parquet(res_dir / f"{args.method}_{args.part}.parquet")
 
 by = ["mode", "regime", "gap_class"]
@@ -62,7 +64,8 @@ out = {
     "provenance": {"code_commit": commit, "uncommitted_changes": dirty,
                    "tasks_sha256": table_hash(tasks), "predictions_sha256": table_hash(pred.sort("task_id", "timestamp"))},
     "method_seconds": round(run_s, 1),
-    "metric_units": "metres (geodesic, WGS-84); shares 0-1; CI = 95% vessel bootstrap of the mean ADE",
+    "metric_units": "metres (geodesic, WGS-84); shares 0-1; CI = 95% vessel bootstrap of the mean ADE; "
+                    "cover95 = share of hidden points inside the predicted 95% ellipse; nll in nats per point",
     "by_mode_regime_class": table.to_dicts(),
 }
 (rep / f"{args.method}_{args.part}.json").write_text(json.dumps(out, indent=2, ensure_ascii=False, default=str),
@@ -70,5 +73,5 @@ out = {
 with pl.Config(tbl_rows=40, tbl_cols=12, tbl_width_chars=160):
     print(table.filter(pl.col("mode") == "strict").select(
         *by, "tasks", "vessels", "ade_mean", "ade_mean_ci_lo", "ade_mean_ci_hi", "ade_median", "ade_p95", "rmse",
-        "speed_viol_share", "on_land_share"))
+        "speed_viol_share", "on_land_share", *[c for c in ("cover95", "nll_mean") if c in table.columns]))
 print(f"{args.method} on {args.part}: {per_task.height} tasks, method {run_s:.0f} s")

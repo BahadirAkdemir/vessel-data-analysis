@@ -33,6 +33,9 @@ for f in files:
         if x["mode"] == args.mode:
             rows.append({"method": r["method"], **x})
 t = pl.DataFrame(rows)
+for c in ("cover95", "nll_mean"):
+    if c not in t.columns:
+        t = t.with_columns(pl.lit(None, dtype=pl.Float64).alias(c))
 
 base = pl.read_parquet(WORK_ROOT / cfg["run_id"] / "results" / f"{BASE}_{args.part}.parquet").select(
     "task_id", base_ade="ade")
@@ -51,14 +54,18 @@ lines = [f"# Module A benchmark: {args.part} tasks, mode `{args.mode}`", "",
          "Errors in metres (geodesic, WGS-84). ADE: mean error over the hidden points of a task. CI: 95% vessel "
          "bootstrap of the mean ADE. P95: 95th percentile of task ADE. Beats line: share of the same tasks on which "
          "the method has a lower ADE than the geodesic line. Speed: share of tasks whose predicted path needs "
-         "> 30 kn. Land: share of tasks with a predicted point on land.", "",
+         "> 30 kn. Land: share of tasks with a predicted point on land. Cover95 and NLL only for methods that "
+         "return a covariance: share of hidden points inside the predicted 95% ellipse (calibrated: 95%), and the "
+         "mean negative log-likelihood per point (lower is better).", "",
          "| Regime | Class | Method | Tasks | Vessels | Mean ADE (CI) | Median ADE | P95 ADE | RMSE | Beats line "
-         "| Speed | Land |", "|---|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|"]
+         "| Speed | Land | Cover95 | NLL |", "|---|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
 for x in t.iter_rows(named=True):
     lines.append(f"| {x['regime']} | {x['gap_class']} | {x['method']} | {x['tasks']} | {x['vessels']} | "
                  f"{x['ade_mean']:,.0f} ({x['ade_mean_ci_lo']:,.0f}-{x['ade_mean_ci_hi']:,.0f}) | "
                  f"{x['ade_median']:,.0f} | {x['ade_p95']:,.0f} | {x['rmse']:,.0f} | {x['beats_line']:.0%} | "
-                 f"{x['speed_viol_share']:.1%} | {x['on_land_share']:.1%} |")
+                 f"{x['speed_viol_share']:.1%} | {x['on_land_share']:.1%} | "
+                 + ("-" if x["cover95"] is None else f"{x['cover95']:.1%}") + " | "
+                 + ("-" if x["nll_mean"] is None else f"{x['nll_mean']:.2f}") + " |")
 lines += ["", "Code version of each result: " + ", ".join(f"`{k}` {v}" for k, v in sorted(commits.items())), ""]
 out = rep / f"comparison_{args.part}.md"
 out.write_text("\n".join(lines), encoding="utf-8")

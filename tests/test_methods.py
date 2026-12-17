@@ -7,7 +7,8 @@ import numpy as np
 import polars as pl
 from pyproj import Geod
 
-from ais_eda.harness import check_predictions, evaluate, summarize, vessel_bootstrap
+from ais_eda.harness import (check_predictions, evaluate, evaluate_uncertainty, gauss2_scores, summarize,
+                             vessel_bootstrap)
 from ais_eda.methods import hermite, kalman_rts, linear_geodesic
 
 GEOD = Geod(ellps="WGS84")
@@ -137,6 +138,28 @@ def run():
     eh = evaluate(hermite(task, bad, q), truth, task, 30)["ade"][0]
     r.append(check(f"kalman_rts: one wrong COG at the gap end hurts less than in hermite, which trusts the end "
                    f"velocity alone ({ek:.0f} m < {eh:.0f} m)", ek < eh))
+
+    # --- uncertainty: the scores themselves, then the covariance kalman_rts returns
+    rng = np.random.default_rng(0)
+    cov = np.array([[400.0, 150.0], [150.0, 100.0]])                    # m^2, correlated east / north
+    e = rng.multivariate_normal([0, 0], cov, size=20000)
+    d2, nll = gauss2_scores(e[:, 0], e[:, 1], cov[0, 0], cov[1, 1], cov[0, 1])
+    share = float(np.mean(d2 <= -2 * np.log(0.05)))
+    expect = 1 + 0.5 * np.log(np.linalg.det(cov)) + np.log(2 * np.pi)   # E[d2] = 2 for 2-D
+    r.append(check(f"uncertainty: errors drawn from the predicted Gaussian fall in its 95% ellipse {share:.1%} of "
+                   f"the time, with the expected mean NLL", 0.94 < share < 0.96 and abs(nll.mean() - expect) < 0.03))
+    r.append(check("uncertainty: a covariance that is not positive definite is refused",
+                   raises(lambda: gauss2_scores(np.ones(1), np.ones(1), 1.0, 1.0, 2.0))))
+    task, ctx, q, truth = straight("u1", n_hidden=9)
+    p = kalman_rts(task, ctx, q)
+    sd = np.sqrt(p["var_e"].to_numpy() + p["var_n"].to_numpy())
+    r.append(check(f"kalman_rts: returns a covariance per point, largest mid-gap ({sd.max():.0f} m) and smaller near "
+                   f"the ends ({sd[0]:.0f} m, {sd[-1]:.0f} m)", np.all(sd > 0) and np.argmax(sd) == 4
+                   and sd[4] > sd[0] and sd[4] > sd[-1]))
+    perfect = truth.with_columns(var_e=pl.lit(100.0), var_n=pl.lit(100.0), cov_en=pl.lit(0.0))
+    u = evaluate_uncertainty(perfect, truth)
+    r.append(check("uncertainty: perfect positions are all inside the ellipse, NLL = log(2 pi sigma^2)",
+                   u["cover95"][0] == 1.0 and abs(u["nll"][0] - np.log(2 * np.pi * 100.0)) < 1e-9))
 
     pt = pl.DataFrame({"mmsi": [1, 1, 2, 3], "ade": [10.0, 10.0, 10.0, 10.0]})
     lo, hi = vessel_bootstrap(pt, "ade", 200, 0)

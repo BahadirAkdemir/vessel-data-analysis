@@ -47,9 +47,10 @@ seed: 42                     # numpy random generator for drawing positions and 
 # Passed to a method by bench_03_evaluate.py and written into its result file. Chosen on validation tasks only, with
 # bench_03_tune.py (score table: reports/bench_01/tuning/); test tasks never take part in a choice.
 # kalman_rts: q process noise (m^2/s^3, how freely the vessel may leave a straight constant-speed line), AIS position
-# error (m), SOG/COG velocity error (m/s).
+# error (m), SOG/COG velocity error (m/s); cov_scale multiplies the returned covariance only (calibration, chosen by
+# bench_03_calibrate.py: the value that puts 95% of the hidden validation points inside the 95% ellipse).
 method_params:
-  kalman_rts: {q: 1.0e-2, pos_sigma_m: 10.0, vel_sigma_ms: 0.5}
+  kalman_rts: {q: 1.0e-2, pos_sigma_m: 10.0, vel_sigma_ms: 0.5, cov_scale: 0.1}
 
 # Grid searched by bench_03_tune.py, on the validation tasks of one mode. Parameters not listed keep the values above.
 tuning:
@@ -57,3 +58,10 @@ tuning:
   kalman_rts:
     q: [3.0e-4, 1.0e-3, 3.0e-3, 1.0e-2, 3.0e-2, 1.0e-1]
     vel_sigma_ms: [0.1, 0.25, 0.5]
+
+# --- results by regime (bench_05_regimes.py) ------------------------------------------------------------------------
+# Project rule 5: report by gap regime, not only by duration. Groupings read from every task (the last observed point
+# before the gap): motion state (random-regime tasks only, since fishing-regime tasks are all fishing by construction),
+# seabed depth there (EMODnet, sea negative), and the AIS transponder class. Traffic density is not computed yet.
+regime_breakdown:
+  depth_zones_m: {coast: [-20, 1], shelf: [-100, -20], deep: [-10000, -100]}   # [from, to) in metres

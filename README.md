@@ -251,12 +251,16 @@ Gap filling is measured on synthetic gaps cut from complete tracks, so the hidde
 python scripts/bench_01_split.py                              # split manifest + leakage audit (seconds)
 python scripts/bench_02_tasks.py                              # synthetic gap tasks + audit (about a minute)
 python scripts/bench_03_tune.py --method kalman_rts          # choose parameters on validation (about 10 min)
+python scripts/bench_03_calibrate.py --method kalman_rts     # calibrate its uncertainty on validation (1 min)
 python scripts/bench_03_evaluate.py --method linear_geodesic  # one method on the validation tasks
 python scripts/bench_03_evaluate.py --method hermite
 python scripts/bench_03_evaluate.py --method kalman_rts
 python scripts/bench_04_compare.py                            # -> reports/bench_01/comparison_val.md
+python scripts/bench_05_regimes.py                            # -> reports/bench_01/regimes_val.md
+python scripts/bench_03_evaluate.py --method kalman_rts --part test --final   # once, at the very end (all methods)
+python scripts/bench_04_compare.py --part test                # -> reports/bench_01/comparison_test.md
 python tests/test_bench.py                                    # 20 checks, synthetic, no data needed
-python tests/test_methods.py                                  # 17 checks, synthetic, no data needed
+python tests/test_methods.py                                  # 21 checks, synthetic, no data needed
 ```
 
 **Split.** Every trip gets a part (train / val / test, or excluded) in four modes:
@@ -318,7 +322,7 @@ not independent.
   Rauch-Tung-Striebel smoother run backward. It uses every context point on both sides of the gap: the position,
   and the SOG/COG velocity where both are reported. At the query times it only predicts, and the backward pass pulls
   the track towards the context after the gap. Time steps may be uneven. It works in the same projection as
-  `hermite`.
+  `hermite`. It also returns the position covariance of every prediction (`var_e`, `var_n`, `cov_en`, in m²).
 
 **Method parameters.** Parameters live in `configs/bench_01.yaml` under `method_params` and are written into each
 result file. They are chosen on the validation tasks only:
@@ -331,6 +335,16 @@ result file. They are chosen on the validation tasks only:
 
 If the best value sits at the edge of the grid, widen the grid and run again. Test tasks never take part in a choice.
 
+**Uncertainty.** For a method that returns a covariance, the harness also scores:
+
+- Cover95: the share of hidden points inside the predicted 95% ellipse. It should be close to 95%.
+- NLL: the mean negative log-likelihood per point. Lower is better.
+
+The error vector is geodesic, split into east and north by its azimuth. `bench_03_calibrate.py` then fixes the size
+of the covariance with one factor `cov_scale`. The factor that minimises the NLL has a closed form, `mean(d²) / 2`,
+where d² is the squared Mahalanobis distance. The script also reports the factor that makes the coverage exactly 95%.
+Positions do not change, so ADE does not change.
+
 On the strict validation tasks, `hermite` has a lower ADE than the line on 56-75% of the same tasks. Its mean ADE is
 34-44% lower in every class. On 2-8% of tasks, however, it is much worse (ADE above twice the line's plus 100 m):
 following the end velocity overshoots.
@@ -340,3 +354,55 @@ cell, the 95% intervals overlap almost completely, and it is lower on 54% of the
 constant-velocity smoother that trusts the reported velocity draws nearly the same cubic curve. Its gain is
 robustness: one wrong COG at a gap end hurts it much less than hermite (`tests/test_methods.py`). The tuning table is
 flat near the top: many (q, velocity error) pairs score within 1%. Full table: `reports/bench_01/comparison_val.md`.
+
+**Final evaluation on test.** The three methods were run once on the strict test tasks (unseen vessels in an
+unseen period) after every choice had been fixed on validation. The test results repeat the validation results:
+
+| | Validation | Test |
+|---|---|---|
+| `hermite` mean ADE below the line | 34-44% | 30-46% |
+| `kalman_rts` mean ADE below the line | 34-44% | 31-45% |
+| `kalman_rts` vs `hermite` mean ADE | -2.0% to 0.0% | -2.2% to +0.7% |
+
+Nothing was tuned on test, and the gap between validation and test is small, so the validation choices did not
+overfit. Full table: `reports/bench_01/comparison_test.md`.
+
+**Uncertainty of `kalman_rts` on validation.** The raw covariance was far too wide: 99.9% of the hidden points fell
+inside the 95% ellipse. The tuned `q` gives room for manoeuvres that most gaps do not contain. `cov_scale = 0.1` puts
+95.0% of the points inside overall, and the mean NLL drops from 18.1 to 16.4. Per cell, the coverage is 90-96%, except
+short random gaps, where it is 87-89%: a few sharp turns make the tails heavier than a Gaussian. The test results
+above were produced before calibration and hold positions only. The calibrated uncertainty has not been scored on
+test.
+
+**By regime** (`bench_05_regimes.py`, validation). For medium and long gaps, both smooth methods gain most over the
+line far from the coast and least near it:
+
+| ADE below the line | Medium gaps | Long gaps |
+|---|---|---|
+| Deep water (deeper than 100 m) | 49-50% | 44% |
+| Coast (shallower than 20 m) | 17-18% | 7% |
+
+The gain shrinks with gap length near the coast, but not in deep water. Other regimes:
+
+- Short gaps: 23-26% in both zones.
+- Stopped vessels: much the same as the line. Few tasks, so the intervals are wide.
+- Stopped vessels: much the same as the line. Few tasks, so the intervals are wide.
+
+A constant-velocity model knows nothing about the coastline or harbour approaches. This is where a historical-route
+method should help most. Class B transponders show no clear gain either, but there are only 9-12 vessels.
+
+## Open work
+
+The test tasks of `bench_01` have now been used once. A new method compared on them is no longer a blind test: give
+it a new benchmark run (`run_id`) with a later test period, or report it as a validation result only.
+
+1. **Historical-graph baseline** (project rule 3). Not built yet. Build its route index from train trips only, and
+   extend the leakage audit so that no validation or test point, and no masked truth, enters the index.
+2. **Calibration by regime** (project rule 5). One `cov_scale` is calibrated overall, not per cell: short random
+   gaps stay under-covered (87-89%). Options include a scale per gap class or a heavier-tailed error model. Score
+   the calibrated uncertainty on a test set that has not been used.
+3. **Traffic density** (project rule 5). Motion state, depth zone and transponder class are reported
+   (`bench_05_regimes.py`). Traffic density around the gap is not computed yet.
+4. **BAGIS data.** Point `configs/paths.yaml` at the new data, rerun `prep_01` to `prep_04` and `bench_01` to
+   `bench_04`, and tune again on its validation tasks. The parameters in `method_params` were chosen on the Danish
+   data and do not carry over.

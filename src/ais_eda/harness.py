@@ -7,6 +7,9 @@ Per task (errors are geodesic distances on WGS-84, in metres, between predicted 
   sq_sum      sum of squared errors (pooled into RMSE per group)
   speed_viol  the predicted path (observed end -> predictions -> observed end) needs a speed above vmax_kn somewhere
   on_land     at least one predicted point is on land (EMODnet, same rule as prep_03); null if no sampler is given
+Probabilistic methods (prediction columns var_e, var_n, cov_en: position covariance in m^2, east / north), per task:
+  cover95     share of hidden points inside the predicted 95% ellipse (calibrated: about 0.95 over many tasks)
+  nll         mean negative log-likelihood of the hidden points under the predicted 2-D Gaussian (lower is better)
 Per group: task count, vessel count, mean / median / 95th percentile of ADE, median FDE, pooled RMSE, violation
 shares, and a vessel-level bootstrap interval for the mean ADE (tasks of one vessel are not independent).
 """
@@ -72,6 +75,33 @@ def evaluate(pred: pl.DataFrame, truth: pl.DataFrame, tasks: pl.DataFrame, vmax_
     return tasks.select(keep).join(per, on="task_id", how="left").sort("task_id")
 
 
+CHI2_2_95 = -2 * np.log(0.05)    # 95% quantile of chi-square with 2 degrees of freedom (= 5.991)
+UNCERTAINTY = ("var_e", "var_n", "cov_en")
+
+
+def gauss2_scores(de, dn, var_e, var_n, cov_en) -> tuple[np.ndarray, np.ndarray]:
+    """Squared Mahalanobis distance and negative log-likelihood of errors (de, dn) under N(0, [[ve, c], [c, vn]])."""
+    det = var_e * var_n - cov_en**2
+    if np.any(~np.isfinite(det)) or np.any(det <= 0) or np.any(var_e <= 0):
+        raise ValueError("a predicted covariance is not positive definite")
+    d2 = (var_n * de**2 - 2 * cov_en * de * dn + var_e * dn**2) / det
+    return d2, 0.5 * (d2 + np.log(det)) + np.log(2 * np.pi)
+
+
+def evaluate_uncertainty(pred: pl.DataFrame, truth: pl.DataFrame) -> pl.DataFrame:
+    """Per task: cover95 and nll (module docstring). The error vector predicted -> hidden is geodesic, split into
+    east and north components by its azimuth."""
+    check_predictions(pred, truth)
+    j = (truth.select("task_id", "timestamp", "lat", "lon")
+              .join(pred.select("task_id", "timestamp", pl.col("lat").alias("plat"), pl.col("lon").alias("plon"),
+                                *UNCERTAINTY), on=["task_id", "timestamp"]))
+    az, _, d = GEOD.inv(j["plon"].to_numpy(), j["plat"].to_numpy(), j["lon"].to_numpy(), j["lat"].to_numpy())
+    az, d = np.radians(np.asarray(az)), np.asarray(d)
+    d2, nll = gauss2_scores(d * np.sin(az), d * np.cos(az), *(j[c].to_numpy() for c in UNCERTAINTY))
+    return (j.with_columns(inside=pl.Series(d2 <= CHI2_2_95), nll=pl.Series(nll))
+             .group_by("task_id").agg(cover95=pl.col("inside").mean(), nll=pl.col("nll").mean()))
+
+
 def vessel_bootstrap(per_task: pl.DataFrame, col: str, n_boot: int, seed: int, level: float = 0.95) -> tuple:
     """Interval for the mean of `col`, resampling VESSELS with replacement (all tasks of a drawn vessel count)."""
     v = per_task.group_by("mmsi").agg(s=pl.col(col).sum(), n=pl.len()).sort("mmsi")
@@ -99,6 +129,9 @@ def summarize(per_task: pl.DataFrame, by: list[str], n_boot: int = 1000, seed: i
         lo.append(a)
         hi.append(b)
     g = g.with_columns(ade_mean_ci_lo=pl.Series(lo), ade_mean_ci_hi=pl.Series(hi))
+    if "cover95" in per_task.columns:                  # probabilistic method: calibration and likelihood
+        u = per_task.group_by(by).agg(cover95=pl.col("cover95").mean().round(4), nll_mean=pl.col("nll").mean().round(3))
+        g = g.join(u, on=by, how="left")
     m = [c for c in g.columns if c.startswith(("ade", "fde", "rmse"))]
     return g.with_columns([pl.col(c).round(0) for c in m] + [pl.col(c).round(4) for c in ("speed_viol_share",
                                                                                           "on_land_share")])
