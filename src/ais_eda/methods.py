@@ -91,4 +91,99 @@ def hermite(tasks: pl.DataFrame, context: pl.DataFrame, queries: pl.DataFrame) -
     return pl.concat(out)
 
 
-METHODS = {"linear_geodesic": linear_geodesic, "hermite": hermite}
+def _cv_model(dt: float, q: float) -> tuple[np.ndarray, np.ndarray]:
+    """Constant-velocity model for the state [x, y, vx, vy] (metres, m/s) over dt seconds.
+
+    F moves the state forward; Q is the process noise of a white-noise acceleration of density q (m^2/s^3),
+    i.e. how far the vessel may drift from a straight constant-speed line.
+    """
+    f1 = np.array([[1.0, dt], [0.0, 1.0]])
+    q1 = q * np.array([[dt**3 / 3, dt**2 / 2], [dt**2 / 2, dt]])
+    return np.kron(f1, np.eye(2)), np.kron(q1, np.eye(2))
+
+
+def _kf_update(x: np.ndarray, P: np.ndarray, z: np.ndarray, H: np.ndarray, R: np.ndarray):
+    """Kalman measurement update (S is symmetric, so K = P H' S^-1 is solved, not inverted)."""
+    S = H @ P @ H.T + R
+    K = np.linalg.solve(S, H @ P).T
+    x = x + K @ (z - H @ x)
+    P = (np.eye(len(x)) - K @ H) @ P
+    return x, (P + P.T) / 2
+
+
+def _kalman_rts_track(t: np.ndarray, z: np.ndarray, has_pos: np.ndarray, has_vel: np.ndarray, q: float,
+                      pos_sigma: float, vel_sigma: float) -> np.ndarray:
+    """Forward Kalman filter then backward Rauch-Tung-Striebel smoother on one task's timeline.
+
+    t        seconds, sorted; context times and query times together
+    z        (n, 4) measured [x, y, vx, vy]; rows without a measurement are ignored
+    has_pos  a position was observed at t[k] (context point); False at query times (prediction only)
+    has_vel  SOG and COG were also reported at t[k]
+    Returns the smoothed states (n, 4).
+    """
+    n = len(t)
+    H_pos, H_all = np.eye(4)[:2], np.eye(4)
+    R_pos = np.eye(2) * pos_sigma**2
+    R_all = np.diag([pos_sigma**2, pos_sigma**2, vel_sigma**2, vel_sigma**2])
+    xp, Pp, xf, Pf, Fs = (np.zeros((n, 4)), np.zeros((n, 4, 4)), np.zeros((n, 4)), np.zeros((n, 4, 4)),
+                          np.zeros((n, 4, 4)))
+    # prior at the first point: its position, unknown velocity (+-15 m/s covers any vessel)
+    x, P = np.r_[z[0, :2], 0.0, 0.0], np.diag([pos_sigma**2, pos_sigma**2, 15.0**2, 15.0**2])
+    for k in range(n):
+        if k > 0:
+            F, Q = _cv_model(t[k] - t[k - 1], q)    # step length varies: F and Q are rebuilt at every step
+            x, P = F @ x, F @ P @ F.T + Q
+            Fs[k] = F
+        xp[k], Pp[k] = x, P
+        if has_pos[k]:
+            x, P = (_kf_update(x, P, z[k], H_all, R_all) if has_vel[k]
+                    else _kf_update(x, P, z[k, :2], H_pos, R_pos))
+        xf[k], Pf[k] = x, P
+    xs = xf.copy()
+    Ps = Pf.copy()
+    for k in range(n - 2, -1, -1):
+        C = np.linalg.solve(Pp[k + 1], Fs[k + 1] @ Pf[k]).T     # = Pf[k] F' Pp[k+1]^-1 (Pp is symmetric)
+        xs[k] = xf[k] + C @ (xs[k + 1] - xp[k + 1])
+        Ps[k] = Pf[k] + C @ (Ps[k + 1] - Pp[k + 1]) @ C.T
+    return xs
+
+
+def kalman_rts(tasks: pl.DataFrame, context: pl.DataFrame, queries: pl.DataFrame, q: float = 1e-3,
+               pos_sigma_m: float = 10.0, vel_sigma_ms: float = 0.5) -> pl.DataFrame:
+    """Constant-velocity Kalman filter + RTS smoother over all context points on both sides of the gap.
+
+    Each task is solved in metres in an azimuthal equidistant projection centred on the gap (as in hermite).
+    Measurements: position at every context point, plus velocity from SOG/COG where both are reported
+    (east = SOG sin COG, north = SOG cos COG; the projection's grid north is true north at its centre).
+    Query times get no measurement: the filter only predicts there, and the smoother pulls the track towards the
+    context after the gap. Parameters: q process noise (m^2/s^3), pos_sigma_m AIS position error (m),
+    vel_sigma_ms SOG/COG velocity error (m/s). Tune them on validation tasks only.
+    """
+    ends = tasks.select("task_id", "lat_before", "lon_before", "lat_after", "lon_after")
+    obs = context.select("task_id", "timestamp", "lat", "lon", "sog", "cog").with_columns(is_query=pl.lit(False))
+    qry = queries.select("task_id", "timestamp").with_columns(
+        lat=pl.lit(None, dtype=pl.Float64), lon=pl.lit(None, dtype=pl.Float64), sog=pl.lit(None, dtype=pl.Float64),
+        cog=pl.lit(None, dtype=pl.Float64), is_query=pl.lit(True))
+    line = (pl.concat([obs.cast({"sog": pl.Float64, "cog": pl.Float64}), qry])
+              .join(ends, on="task_id", how="inner").sort("task_id", "timestamp"))
+    out = []
+    for (tid,), g in line.group_by("task_id", maintain_order=True):
+        r = g.row(0, named=True)
+        lat_c, lon_c = (r["lat_before"] + r["lat_after"]) / 2, (r["lon_before"] + r["lon_after"]) / 2
+        proj = Transformer.from_crs("EPSG:4326", f"+proj=aeqd +lat_0={lat_c} +lon_0={lon_c} +datum=WGS84 +units=m",
+                                    always_xy=True)
+        is_q = g["is_query"].to_numpy()
+        x, y = proj.transform(g["lon"].fill_null(lon_c).to_numpy(), g["lat"].fill_null(lat_c).to_numpy())
+        has_vel = (~is_q) & (g["sog"].is_not_null() & g["cog"].is_not_null()).to_numpy()
+        v = g["sog"].fill_null(0).to_numpy() * KN
+        ang = np.radians(g["cog"].fill_null(0).to_numpy())
+        z = np.column_stack([x, y, v * np.sin(ang), v * np.cos(ang)])
+        t = (g["timestamp"] - g["timestamp"][0]).dt.total_seconds().to_numpy()
+        xs = _kalman_rts_track(t, z, ~is_q, has_vel, q, pos_sigma_m, vel_sigma_ms)
+        lon, lat = proj.transform(xs[is_q, 0], xs[is_q, 1], direction="INVERSE")
+        out.append(pl.DataFrame({"task_id": tid, "timestamp": g["timestamp"].filter(pl.Series(is_q)),
+                                 "lat": np.asarray(lat, dtype=float), "lon": np.asarray(lon, dtype=float)}))
+    return pl.concat(out)
+
+
+METHODS = {"linear_geodesic": linear_geodesic, "hermite": hermite, "kalman_rts": kalman_rts}

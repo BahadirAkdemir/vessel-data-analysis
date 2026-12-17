@@ -42,3 +42,18 @@ regimes:
 tasks_per_cell: 500          # per mode x part x regime x class
 max_tasks_per_trip: 1        # per cell: spreads tasks over many trips and vessels
 seed: 42                     # numpy random generator for drawing positions and lengths
+
+# --- method parameters --------------------------------------------------------------------------------------------
+# Passed to a method by bench_03_evaluate.py and written into its result file. Chosen on validation tasks only, with
+# bench_03_tune.py (score table: reports/bench_01/tuning/); test tasks never take part in a choice.
+# kalman_rts: q process noise (m^2/s^3, how freely the vessel may leave a straight constant-speed line), AIS position
+# error (m), SOG/COG velocity error (m/s).
+method_params:
+  kalman_rts: {q: 1.0e-2, pos_sigma_m: 10.0, vel_sigma_ms: 0.5}
+
+# Grid searched by bench_03_tune.py, on the validation tasks of one mode. Parameters not listed keep the values above.
+tuning:
+  mode: strict
+  kalman_rts:
+    q: [3.0e-4, 1.0e-3, 3.0e-3, 1.0e-2, 3.0e-2, 1.0e-1]
+    vel_sigma_ms: [0.1, 0.25, 0.5]

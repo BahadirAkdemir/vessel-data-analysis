@@ -3,7 +3,8 @@
     python scripts/bench_03_evaluate.py --method linear_geodesic            # validation tasks (default)
     python scripts/bench_03_evaluate.py --method hermite --part test --final  # test tasks: final evaluation only
 
-The method gets tasks, context and queries only (src/ais_eda/methods.py); the harness alone reads the truth file
+The method gets tasks, context and queries only (src/ais_eda/methods.py), with its parameters from
+configs/bench_01.yaml (method_params, chosen on validation by bench_03_tune.py); the harness alone reads the truth file
 (src/ais_eda/harness.py). Test tasks are refused unless --final is given: tune and compare on validation, look at
 test once at the end (data brief, rule 1).
 
@@ -43,8 +44,9 @@ tasks = pl.read_parquet(d / f"tasks_{args.part}.parquet")
 context = pl.read_parquet(d / f"context_{args.part}.parquet")
 queries = pl.read_parquet(d / f"queries_{args.part}.parquet")
 
+params = cfg.get("method_params", {}).get(args.method, {})   # chosen on validation (bench_03_tune.py)
 t0 = time.time()
-pred = METHODS[args.method](tasks, context, queries)          # the method never sees the truth
+pred = METHODS[args.method](tasks, context, queries, **params)  # the method never sees the truth
 run_s = time.time() - t0
 
 truth = pl.read_parquet(d / f"truth_{args.part}.parquet")
@@ -56,7 +58,7 @@ by = ["mode", "regime", "gap_class"]
 table = summarize(per_task, by, n_boot=1000, seed=cfg["seed"])
 commit, dirty = git_state()
 out = {
-    "method": args.method, "part": args.part,
+    "method": args.method, "part": args.part, "params": params,
     "provenance": {"code_commit": commit, "uncommitted_changes": dirty,
                    "tasks_sha256": table_hash(tasks), "predictions_sha256": table_hash(pred.sort("task_id", "timestamp"))},
     "method_seconds": round(run_s, 1),

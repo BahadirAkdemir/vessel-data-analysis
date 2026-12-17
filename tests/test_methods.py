@@ -8,7 +8,7 @@ import polars as pl
 from pyproj import Geod
 
 from ais_eda.harness import check_predictions, evaluate, summarize, vessel_bootstrap
-from ais_eda.methods import hermite, linear_geodesic
+from ais_eda.methods import hermite, kalman_rts, linear_geodesic
 
 GEOD = Geod(ellps="WGS84")
 T0 = datetime(2025, 6, 1)
@@ -110,6 +110,33 @@ def run():
     e = evaluate(hermite(task, no_sog, q), truth, task, 30)
     r.append(check(f"hermite: without SOG/COG it falls back to the context points' own motion "
                    f"({e['max_err'][0]:.1f} m < 5 m)", e["max_err"][0] < 5.0))
+
+    # --- kalman_rts: the same tracks, plus the cases a filter is built for (gaps in the context, a bad report)
+    task, ctx, q, truth = straight("k1")
+    e = evaluate(kalman_rts(task, ctx, q), truth, task, 30)
+    r.append(check(f"kalman_rts: straight track within 5 m ({e['max_err'][0]:.1f} m)", e["max_err"][0] < 5.0))
+    task, ctx, q, truth = circle("k2")
+    ek = evaluate(kalman_rts(task, ctx, q), truth, task, 30)["ade"][0]
+    el = evaluate(linear_geodesic(task, ctx, q), truth, task, 30)["ade"][0]
+    r.append(check(f"kalman_rts: turning track beats the straight line ({ek:.0f} m < {el:.0f} m)", ek < el))
+    task, ctx, q, truth = straight("k3")
+    no_sog = ctx.with_columns(sog=pl.lit(None, dtype=pl.Float64), cog=pl.lit(None, dtype=pl.Float64))
+    e = evaluate(kalman_rts(task, no_sog, q), truth, task, 30)
+    r.append(check(f"kalman_rts: without SOG/COG it uses positions only ({e['max_err'][0]:.1f} m < 5 m)",
+                   e["max_err"][0] < 5.0))
+    task, ctx, q, truth = straight("k4")
+    drop = ctx.sort("timestamp")["timestamp"][[1, 4]].implode()         # one inner context point on each side
+    e = evaluate(kalman_rts(task, ctx.filter(~pl.col("timestamp").is_in(drop)), q), truth, task, 30)
+    r.append(check(f"kalman_rts: uneven time steps in the context ({e['max_err'][0]:.1f} m < 5 m)",
+                   e["max_err"][0] < 5.0))
+    task, ctx, q, truth = straight("k5")
+    t_end = ctx.filter(pl.col("side") == -1)["timestamp"].max()        # the last report before the gap ...
+    bad = ctx.with_columns(cog=pl.when(pl.col("timestamp") == t_end).then((pl.col("cog") + 90) % 360)
+                           .otherwise(pl.col("cog")))                   # ... has a COG 90 degrees off
+    ek = evaluate(kalman_rts(task, bad, q), truth, task, 30)["ade"][0]
+    eh = evaluate(hermite(task, bad, q), truth, task, 30)["ade"][0]
+    r.append(check(f"kalman_rts: one wrong COG at the gap end hurts less than in hermite, which trusts the end "
+                   f"velocity alone ({ek:.0f} m < {eh:.0f} m)", ek < eh))
 
     pt = pl.DataFrame({"mmsi": [1, 1, 2, 3], "ade": [10.0, 10.0, 10.0, 10.0]})
     lo, hi = vessel_bootstrap(pt, "ade", 200, 0)

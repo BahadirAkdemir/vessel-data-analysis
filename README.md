@@ -250,11 +250,13 @@ Gap filling is measured on synthetic gaps cut from complete tracks, so the hidde
 ```bash
 python scripts/bench_01_split.py                              # split manifest + leakage audit (seconds)
 python scripts/bench_02_tasks.py                              # synthetic gap tasks + audit (about a minute)
+python scripts/bench_03_tune.py --method kalman_rts          # choose parameters on validation (about 10 min)
 python scripts/bench_03_evaluate.py --method linear_geodesic  # one method on the validation tasks
 python scripts/bench_03_evaluate.py --method hermite
+python scripts/bench_03_evaluate.py --method kalman_rts
 python scripts/bench_04_compare.py                            # -> reports/bench_01/comparison_val.md
 python tests/test_bench.py                                    # 20 checks, synthetic, no data needed
-python tests/test_methods.py                                  # 12 checks, synthetic, no data needed
+python tests/test_methods.py                                  # 17 checks, synthetic, no data needed
 ```
 
 **Split.** Every trip gets a part (train / val / test, or excluded) in four modes:
@@ -312,7 +314,29 @@ not independent.
 - `linear_geodesic`: constant speed on the shortest path between the two ends.
 - `hermite`: a cubic curve that matches position and SOG/COG velocity at both ends. It is computed in metres in an
   azimuthal equidistant projection centred on the gap.
+- `kalman_rts`: a constant-velocity Kalman filter run forward over the whole timeline of a task, then a
+  Rauch-Tung-Striebel smoother run backward. It uses every context point on both sides of the gap: the position,
+  and the SOG/COG velocity where both are reported. At the query times it only predicts, and the backward pass pulls
+  the track towards the context after the gap. Time steps may be uneven. It works in the same projection as
+  `hermite`.
+
+**Method parameters.** Parameters live in `configs/bench_01.yaml` under `method_params` and are written into each
+result file. They are chosen on the validation tasks only:
+
+1. `bench_03_tune.py` runs every combination in `tuning.<method>` on the validation tasks of the `strict` mode.
+2. It ranks the combinations by the method's mean ADE divided by the line's mean ADE in each regime x class cell,
+   averaged over the cells. Dividing by the line keeps long gaps from deciding alone.
+3. The table goes to `reports/bench_01/tuning/<method>_val.md`.
+4. You copy the chosen values into `method_params` yourself, so the choice is visible in the config and in git.
+
+If the best value sits at the edge of the grid, widen the grid and run again. Test tasks never take part in a choice.
 
 On the strict validation tasks, `hermite` has a lower ADE than the line on 56-75% of the same tasks. Its mean ADE is
 34-44% lower in every class. On 2-8% of tasks, however, it is much worse (ADE above twice the line's plus 100 m):
-following the end velocity overshoots. Full table: `reports/bench_01/comparison_val.md`.
+following the end velocity overshoots.
+
+`kalman_rts` (q = 0.01, chosen on validation) ties with `hermite`. Its mean ADE is within 2% of hermite's in every
+cell, the 95% intervals overlap almost completely, and it is lower on 54% of the same tasks. This is expected: a
+constant-velocity smoother that trusts the reported velocity draws nearly the same cubic curve. Its gain is
+robustness: one wrong COG at a gap end hurts it much less than hermite (`tests/test_methods.py`). The tuning table is
+flat near the top: many (q, velocity error) pairs score within 1%. Full table: `reports/bench_01/comparison_val.md`.
